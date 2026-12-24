@@ -5,6 +5,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>꾸물꾸물 색칠 스튜디오 · 갤럭시 탭 S8 어린이 색칠 놀이</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="꾸물꾸물 색칠">
+<meta name="theme-color" content="#fbeeda">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <!--
   꾸물꾸물 색칠 스튜디오 — 완전 오프라인 단일 HTML (외부 CDN/이미지/URL 없음)
   · 갤럭시 탭 S8 가로(1280x800) 최적화, S펜 필압 지원
@@ -26,7 +34,7 @@ body {
 button { font-family: inherit; }
 [hidden] { display: none !important; }
 
-#app { width: 100vw; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+#app { width: 100vw; height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
 
 /* ============ 상단 바 ============ */
 #topbar { height: 58px; flex: 0 0 58px; display: flex; align-items: center; gap: 12px; padding: 0 16px; }
@@ -57,7 +65,7 @@ button { font-family: inherit; }
 /* ============ 본문 3단 ============ */
 main {
   flex: 1; min-height: 0; display: grid;
-  grid-template-columns: 204px 1fr 286px; gap: 10px;
+  grid-template-columns: minmax(0, 1fr) 286px; gap: 10px;
   padding: 4px 12px 10px 12px;
 }
 .panel {
@@ -66,10 +74,33 @@ main {
   padding: 10px; display: flex; flex-direction: column; min-height: 0; min-width: 0;
 }
 
-/* ---- 왼쪽: 도안 목록 ---- */
+/* ---- 왼쪽: 도안 선택 드로어 (기본 숨김 · 📚 도안 버튼으로 열고 닫음) ---- */
+#drawerBackdrop {
+  position: fixed; left: 0; right: 0; top: 134px; bottom: 0; z-index: 55; background: rgba(80, 52, 24, .34);
+  opacity: 0; pointer-events: none; transition: opacity .22s ease;
+}
+#drawerBackdrop.open { opacity: 1; pointer-events: auto; }
+#pagesPanel {
+  position: fixed; left: 0; top: 134px; bottom: 10px; z-index: 60;
+  width: 272px; max-width: 86vw; border-radius: 0 26px 26px 0;
+  border-left: 0; padding: 12px 12px 12px;
+  box-shadow: 10px 0 34px rgba(110, 72, 34, .30), 0 4px 0 #f0dfc9;
+  transform: translateX(-112%); visibility: hidden;
+  transition: transform .24s cubic-bezier(.2, .8, .25, 1), visibility 0s linear .24s;
+}
+#pagesPanel.open {
+  transform: translateX(0); visibility: visible;
+  transition: transform .24s cubic-bezier(.2, .8, .25, 1), visibility 0s;
+}
 .panel-title {
   display: flex; align-items: center; justify-content: center; gap: 6px;
   font-size: 14.5px; font-weight: 900; color: #8b6a49; margin: 1px 0 7px; flex: 0 0 auto;
+}
+.drawer-head { justify-content: space-between; padding: 0 0 0 8px; margin: 0 0 8px; }
+.drawer-close {
+  width: 34px; height: 34px; border-radius: 50%; border: 2px solid #eed6b6;
+  background: #fff9ef; color: #8b6a49; font-size: 16px; font-weight: 900; line-height: 1;
+  cursor: pointer; box-shadow: 0 2px 0 #ecd7bc; flex: 0 0 34px;
 }
 .add-page-btn {
   flex: 0 0 auto; width: 100%; height: 60px; border-radius: 16px; cursor: pointer;
@@ -139,6 +170,12 @@ main {
 }
 .tool-btn .ico { font-size: 22px; line-height: 1; }
 .tool-btn.active {
+  background: linear-gradient(180deg, #ffddbd, #ffbf98); border-color: #ff9a5c; color: #6b3410;
+  box-shadow: 0 2px 0 #e08a50, inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+.tool-btn.extra { flex: 0 0 auto; padding: 0 14px; background: #fff7e9; border-color: #f1d4ab; color: #8a5a2c; }
+.tool-btn.extra .ico { font-size: 18px; }
+.tool-btn.extra.open, .tool-btn.extra[aria-pressed="true"] {
   background: linear-gradient(180deg, #ffddbd, #ffbf98); border-color: #ff9a5c; color: #6b3410;
   box-shadow: 0 2px 0 #e08a50, inset 0 1px 0 rgba(255, 255, 255, .55);
 }
@@ -287,10 +324,11 @@ main {
     <button id="soundBtn" class="round-btn" title="소리 켜기 / 끄기" aria-label="소리 켜기 끄기">🔊</button>
   </header>
 
+  <div id="drawerBackdrop"></div>
   <main>
-    <!-- 왼쪽: 도안 고르기 -->
-    <aside class="panel" id="pagesPanel">
-      <div class="panel-title"><span>🖼️ 도안 고르기</span></div>
+    <!-- 왼쪽: 도안 고르기 (드로어 · 기본 숨김) -->
+    <aside class="panel" id="pagesPanel" aria-label="도안 고르기">
+      <div class="panel-title drawer-head"><span>🖼️ 도안 고르기</span><button type="button" id="drawerCloseBtn" class="drawer-close" title="도안창 닫기" aria-label="도안창 닫기">✕</button></div>
       <button id="addPageBtn" class="add-page-btn" title="내 사진 · PDF로 도안 만들기">
         <span class="add-ico">＋</span>
         <span class="add-txt"><b>내 도안</b><small>사진 · PDF 불러오기</small></span>
@@ -307,10 +345,12 @@ main {
     <!-- 가운데: 도구 막대 + 도화지 -->
     <section id="stagePanel">
       <div id="toolbar">
+        <button class="tool-btn extra" id="drawerBtn" type="button" aria-expanded="false" aria-controls="pagesPanel" title="도안 고르기 열기 · 닫기"><span class="ico">📚</span><span>도안</span></button>
         <button class="tool-btn" data-tool="fill"><span class="ico">🪣</span><span>채우기</span></button>
         <button class="tool-btn" data-tool="crayon"><span class="ico">🖍️</span><span>크레파스</span></button>
         <button class="tool-btn" data-tool="pen"><span class="ico">✏️</span><span>매직펜</span></button>
         <button class="tool-btn" data-tool="eraser"><span class="ico">🧽</span><span>지우개</span></button>
+        <button class="tool-btn extra" id="fullscreenBtn" type="button" aria-pressed="false" title="전체화면 켜기 · 끄기"><span class="ico">⛶</span><span>전체화면</span></button>
       </div>
       <div id="stageWrap">
         <div id="paper">
@@ -1143,7 +1183,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
         del.addEventListener('click', (ev) => { ev.stopPropagation(); deletePage(i); });
         card.appendChild(del);
       }
-      card.addEventListener('click', () => { if (state.pageIndex !== i) { selectPage(i); snd.click(); } });
+      card.addEventListener('click', () => { if (state.pageIndex !== i) { selectPage(i); snd.click(); } closeDrawer(); });
       list.appendChild(card);
     });
   }
@@ -1516,7 +1556,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
       sk.appendChild(b);
     });
     // 도구 버튼
-    document.querySelectorAll('.tool-btn').forEach((b) => {
+    document.querySelectorAll('.tool-btn[data-tool]').forEach((b) => {
       b.addEventListener('click', () => {
         state.tool = b.dataset.tool;
         if (state.tool === 'sticker' && !state.sticker) state.sticker = STICKERS[0].id;
@@ -1547,7 +1587,13 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
     });
     // 파일 선택
     const fi = $('#fileInput');
-    $('#addPageBtn').addEventListener('click', () => { snd.click(); fi.value = ''; fi.click(); });
+    $('#addPageBtn').addEventListener('click', () => { snd.click(); closeDrawer(); fi.value = ''; fi.click(); });
+    // 도안 드로어 · 전체화면 버튼
+    $('#drawerBtn').addEventListener('click', () => { toggleDrawer(); snd.click(); });
+    $('#drawerCloseBtn').addEventListener('click', () => { closeDrawer(); snd.click(); });
+    $('#drawerBackdrop').addEventListener('click', closeDrawer);
+    $('#fullscreenBtn').addEventListener('click', () => { snd.click(); toggleFullscreen(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pagesPanel.classList.contains('open')) closeDrawer(); });
     fi.addEventListener('change', () => {
       const f = fi.files && fi.files[0];
       if (!f) return;
@@ -1561,7 +1607,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
     document.querySelectorAll('.swatch').forEach((el) => el.classList.toggle('active', !state.special && +el.dataset.i === state.colorIdx));
     document.querySelectorAll('.size-btn').forEach((el) => el.classList.toggle('active', +el.dataset.i === state.sizeIdx));
     document.querySelectorAll('.sticker-btn').forEach((el) => el.classList.toggle('active', el.dataset.id === state.sticker));
-    document.querySelectorAll('.tool-btn').forEach((el) => el.classList.toggle('active', el.dataset.tool === state.tool));
+    document.querySelectorAll('.tool-btn[data-tool]').forEach((el) => el.classList.toggle('active', el.dataset.tool === state.tool));
     $('#rainbowBtn').classList.toggle('active', state.special === 'rainbow');
     $('#glitterBtn').classList.toggle('active', state.special === 'glitter');
     $('#colorName').textContent = state.special === 'rainbow' ? '🌈 무지개' : state.special === 'glitter' ? '✨ 반짝이' : COLORS[state.colorIdx].name;
@@ -1570,6 +1616,58 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
     $('#stickerName').textContent = st ? st.name : '';
     updateUndoBtn();
   }
+
+  /* ============================================================
+     도안 드로어 (왼쪽 도안 선택창 숨김 / 📚 도안 버튼으로 열고 닫기)
+     ============================================================ */
+  const pagesPanel = $('#pagesPanel'), drawerBackdrop = $('#drawerBackdrop'), drawerBtn = $('#drawerBtn');
+  function openDrawer() {
+    pagesPanel.classList.add('open'); drawerBackdrop.classList.add('open');
+    drawerBtn.classList.add('open'); drawerBtn.setAttribute('aria-expanded', 'true');
+  }
+  function closeDrawer() {
+    if (!pagesPanel.classList.contains('open')) return;
+    pagesPanel.classList.remove('open'); drawerBackdrop.classList.remove('open');
+    drawerBtn.classList.remove('open'); drawerBtn.setAttribute('aria-expanded', 'false');
+  }
+  function toggleDrawer() {
+    if (pagesPanel.classList.contains('open')) closeDrawer(); else openDrawer();
+  }
+
+  /* ============================================================
+     전체화면 토글 (⛶ 전체화면 ↔ ⛶ 나가기)
+     ============================================================ */
+  const fsBtn = $('#fullscreenBtn');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function updateFsBtn() {
+    const on = !!fsElement();
+    const lbl = fsBtn.querySelector('span:last-child');
+    if (lbl) lbl.textContent = on ? '나가기' : '전체화면';
+    fsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    fsBtn.title = on ? '전체화면 나가기' : '전체화면 켜기';
+  }
+  async function toggleFullscreen() {
+    try {
+      if (fsElement()) {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      } else if (document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+      } else if (document.documentElement.webkitRequestFullscreen) {
+        document.documentElement.webkitRequestFullscreen();
+      } else {
+        showToast('이 브라우저는 전체화면 버튼을 지원하지 않아요. 홈 화면에 추가하면 진짜 전체화면으로 열려요!');
+        return;
+      }
+    } catch (err) {
+      showToast('전체화면을 켜지 못했어요. 홈 화면에 추가하면 진짜 전체화면으로 열려요!');
+      updateFsBtn();
+      return;
+    }
+    setTimeout(() => { updateFsBtn(); fitPaper(); }, 150);
+  }
+  document.addEventListener('fullscreenchange', () => { updateFsBtn(); setTimeout(fitPaper, 60); });
+  document.addEventListener('webkitfullscreenchange', () => { updateFsBtn(); setTimeout(fitPaper, 60); });
 
   /* ============================================================
      레이아웃 (도화지 4:3 꽉 채우기)
@@ -1583,6 +1681,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
     paper.style.height = Math.floor(w * 0.75) + 'px';
   }
   window.addEventListener('resize', fitPaper);
+  window.addEventListener('orientationchange', () => setTimeout(fitPaper, 120));
 
   /* ============================================================
      작품 저장 (PNG)
@@ -1770,10 +1869,12 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
   selectPage(0);
   // 폰트/레이아웃 안정화 후 한 번 더 맞춤
   setTimeout(fitPaper, 60);
+  updateFsBtn();
 
   // 테스트/디버그용 핸들 (내부 상태 확인)
   window.__app = {
     state, pages, selectPage, doFill, undo, clearAll, savePng,
+    fitPaper, openDrawer, closeDrawer, toggleDrawer, toggleFullscreen, updateFsBtn,
     get undoCount() { return undoStack.length; },
     get lineMaskCount() { let c = 0; for (let i = 0; i < lineMask.length; i += 17) if (lineMask[i]) c++; return c; },
     convertSourceToLineArt
