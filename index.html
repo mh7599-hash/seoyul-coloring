@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>문서율의 꾸물꾸물 색칠 스튜디오 · v3</title>
+<title>문서율의 꾸물꾸물 색칠 스튜디오 · v5</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -853,11 +853,11 @@ body.no-number #uploadAddNumberBtn, body.no-number .up-num, body.no-number #numb
       </button>
       <div class="brand-text">
         <h1 id="brandTitle">문서율의 꾸물꾸물 색칠 스튜디오</h1>
-        <p id="brandSub">S펜으로 쓱쓱 · 물감으로 콕! · v4</p>
+        <p id="brandSub">S펜으로 쓱쓱 · 물감으로 콕! · v5</p>
       </div>
     </div>
     <div class="top-chips">
-      <div class="chip v3chip"><span class="led" style="background:#e6789a"></span>v4</div>
+      <div class="chip v3chip"><span class="led" style="background:#e6789a"></span>v5</div>
       <div class="chip" id="pressureChip"><span class="led"></span><span class="chip-txt" id="pressureTxt">S펜 필압 지원</span></div>
       <div class="chip hide-md"><span class="led" style="background:#3ec36a"></span>완전 오프라인</div>
       <div class="chip palm-chip" id="palmChip" hidden><span class="led" style="background:#ef8fb0"></span>🖐️ S펜 전용</div>
@@ -955,7 +955,7 @@ body.no-number #uploadAddNumberBtn, body.no-number .up-num, body.no-number #numb
   <div class="modal-card v3-card">
     <div class="modal-head v3-head">
       <div>
-        <h2>🖼️ 내 도안 만들기 <span class="v3-badge">v4</span></h2>
+        <h2>🖼️ 내 도안 만들기 <span class="v3-badge">v5</span></h2>
         <p id="uploadSub">사진에서 색깔을 지우고 깔끔한 선화 도안을 만들어요</p>
       </div>
       <div class="v3-filebadge" id="uploadFileBadge">PNG · sample.png</div>
@@ -1074,7 +1074,7 @@ body.no-number #uploadAddNumberBtn, body.no-number .up-num, body.no-number #numb
         <h2>⚙️ 설정</h2>
         <p>바꾼 테마·사진·이름·기능은 이 기기에만 <b>자동 저장</b>돼요 (오프라인 · localStorage)</p>
       </div>
-      <span class="v3-filebadge">v4 · 자동 저장 · 오프라인</span>
+      <span class="v3-filebadge">v5 · 자동 저장 · 오프라인</span>
     </div>
     <div class="set-top">
       <div class="set-section">
@@ -1921,6 +1921,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
     else window.ColoringArt.drawOpsToCanvas(lctx, pg.ops, 2);
     lineMask = buildLineMask();
     pctx.clearRect(0, 0, W, H);
+    if (window.__v5PageBase) window.__v5PageBase(pg);
     undoStack = [];
     updateUndoBtn();
     renderPages();
@@ -1943,7 +1944,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
       card.className = 'page-card' + (i === state.pageIndex ? ' active' : '') + (pg.custom ? ' custom' : '');
       card.dataset.i = i;
       const thumb = document.createElement('div'); thumb.className = 'thumb';
-      if (pg.custom) thumb.appendChild(customThumbCanvas(pg.lineData));
+      if (pg.custom) thumb.appendChild(((pg.base || pg.blank) && window.__v5Thumb) ? window.__v5Thumb(pg) : customThumbCanvas(pg.lineData));
       else thumb.innerHTML = `<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet">${window.ColoringArt.opsToSvg(pg.ops)}</svg>`;
       card.appendChild(thumb);
       const nm = document.createElement('div'); nm.className = 'page-name'; nm.textContent = pg.name; card.appendChild(nm);
@@ -1981,6 +1982,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
   function updateUndoBtn() { $('#undoBtn').classList.toggle('disabled', undoStack.length === 0); }
   function undo() {
     if (!undoStack.length) return;
+    if (window.__v5BeforeUndo) window.__v5BeforeUndo();
     const snap = undoStack.pop();
     pctx.save();
     pctx.globalCompositeOperation = 'source-over';
@@ -2083,6 +2085,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
      그리기 도구 (크레파스 · 매직펜 · 지우개 · 스티커)
      ============================================================ */
   function toArt(e) {
+    if (window.__v5Map) { const p = window.__v5Map(e); if (p) return p; }
     const r = paint.getBoundingClientRect();
     return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H };
   }
@@ -2151,7 +2154,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
     const w = pressureWidth(e, base);
     const alphaMul = pressureAlpha(e);
     const sym = symTransforms();
-    const clip = (isFeat('helper') && tool !== 'eraser' && tool !== 'sticker' && sym.length === 1) ? computeClipRegion(pt) : null;
+    const clip = ((isFeat('helper') || (window.__v5 && window.__v5.magnetActive && window.__v5.magnetActive())) && tool !== 'eraser' && tool !== 'sticker' && sym.length === 1) ? (window.__v5Clip ? window.__v5Clip(pt) : computeClipRegion(pt)) : null;
     active = {
       id: e.pointerId, tool, prev: pt, lastMid: pt, dist: 0, baseW: base, alphaMul: alphaMul,
       colorHex: COLORS[state.colorIdx].c, special: state.special, hue0: Math.random() * 360,
@@ -2316,6 +2319,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
   /* ---- 포인터 이벤트 ---- */
   paint.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (window.__v5Down && window.__v5Down(e)) return;
     if (typeof isFeat === 'function' && isFeat('palm') && e.pointerType !== 'pen') { palmBlocked(e); return; }
     e.preventDefault();
     if (actives.has(e.pointerId)) return;
@@ -2338,7 +2342,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
     if (!evs || !evs.length) evs = [e];
     const r = paint.getBoundingClientRect();
     const prevA = active; active = cur;
-    for (const ev of evs) addPointAt(ev, { x: (ev.clientX - r.left) / r.width * W, y: (ev.clientY - r.top) / r.height * H });
+    for (const ev of evs) addPointAt(ev, window.__v5Map ? (window.__v5Map(ev) || { x: (ev.clientX - r.left) / r.width * W, y: (ev.clientY - r.top) / r.height * H }) : { x: (ev.clientX - r.left) / r.width * W, y: (ev.clientY - r.top) / r.height * H });
     active = prevA;
   });
   paint.addEventListener('pointerup', endStroke);
@@ -2443,6 +2447,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
     const st = STICKERS.find((s) => s.id === state.sticker);
     $('#stickerName').textContent = st ? st.name : '';
     updateUndoBtn();
+    if (window.__v5Sync) window.__v5Sync();
   }
 
   /* ============================================================
@@ -2501,6 +2506,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
      레이아웃 (도화지 4:3 꽉 채우기)
      ============================================================ */
   function fitPaper() {
+    if (window.__v5 && window.__v5.fitPaper && window.__v5.fitPaper() === true) return;
     const wrap = $('#stageWrap'), paper = $('#paper');
     const aw = wrap.clientWidth, ah = wrap.clientHeight;
     if (!aw || !ah) return;
@@ -3043,6 +3049,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
   function handleFileForUpload(file) {
     if (!file) return;
     const ext = readExt(file.name);
+    if (window.__v5Direct && window.__v5Direct.mode && window.__v5Direct.handle && window.__v5Direct.handle(file)) return;
     if (ext === 'pdf' || file.type === 'application/pdf') { openPdfFlow(file); return; }
     if (!isSupportedFile(file)) {
       showToast('지원하지 않는 형식이에요: .' + (ext || '?') + ' — PDF·JPG·PNG·BMP·ICO·CUR·WEBP·GIF·SVG·AVIF·TIFF·HEIC 등 19가지를 지원해요', 4200);
@@ -3556,6 +3563,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
       await page.render({ canvasContext: ctx, viewport: vp }).promise;
       $('#pdfModal').hidden = true;
       upload.source = { kind: 'canvas', canvas: cv, w: cv.width, h: cv.height, name: pdfName + ' · ' + pageNum + '쪽' };
+      if (window.__v5Direct && window.__v5Direct.takePdf && window.__v5Direct.takePdf(cv, pdfName + ' · ' + pageNum + '쪽')) { upload.source = null; return; }
       openUploadModal();
     } catch (err) { showToast('이 페이지를 그리지 못했어요 😢'); }
   }
@@ -3622,7 +3630,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
     const ai = document.getElementById('avatarImg'), sp = document.getElementById('setAvatarPreview');
     if (ai) ai.src = settings.face; if (sp) sp.src = settings.face;
     const bt = document.getElementById('brandTitle'); if (bt) bt.textContent = settings.name;
-    document.title = settings.name + ' · v4';
+    document.title = settings.name + ' · v5';
     const ni = document.getElementById('nameInput'); if (ni && document.activeElement !== ni) ni.value = settings.name;
     document.querySelectorAll('#themeGrid .theme-card').forEach((c) => c.classList.toggle('active', c.dataset.theme === settings.theme));
     document.querySelectorAll('#themeDots .theme-dot').forEach((c) => c.classList.toggle('active', c.dataset.theme === settings.theme));
@@ -4626,6 +4634,11 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
     get lastFrameDataUrl() { return lastFrameDataUrl; },
     get lastWebmBlob() { return lastWebmBlob; },
     get face() { return settings.face; },
+    v5SetLineMask: function (m) { lineMask = m; },
+    v5CancelActive: function (pid) { if (pid === undefined) { active = null; actives.clear(); } else { actives.delete(pid); if (active && active.id === pid) active = null; } },
+    v5GetActive: function () { return active; },
+    get pageList() { return pages; },
+    get stateRef() { return state; },
     get faceDefault() { return DEFAULT_FACE; }
   };
 })();
@@ -7120,7 +7133,7 @@ body.has-v4 .v4-grid .v4-btn { height: 31px; }
   /* ============================================================
      DOM 주입: 미션 칩 · 우측 v4 놀이 그룹 · 설정 v4 섹션
      ============================================================ */
-  doc.body.classList.add('has-v4');
+  doc.body.classList.add('has-v4'); doc.body.classList.add('has-v5');
 
   // 1) 상단 바 별 스티커 미션 칩
   var topChips = $('.top-chips');
@@ -7204,9 +7217,9 @@ body.has-v4 .v4-grid .v4-btn { height: 31px; }
   if (sBtn) sBtn.addEventListener('click', function () { setTimeout(function () { syncV4Settings(); applySettingsExtra(); }, 0); });
   function applySettingsExtra() {
     var badge = $('#settingsModal .v3-filebadge');
-    if (badge) badge.textContent = 'v4 · 자동 저장 · 오프라인';
-    var sub = $('#brandSub'); if (sub) sub.textContent = sub.textContent.replace(/v3/g, 'v4');
-    var vchip = $('.v3chip'); if (vchip) vchip.lastChild.textContent = 'v4';
+    if (badge) badge.textContent = 'v5 · 자동 저장 · 오프라인';
+    var sub = $('#brandSub'); if (sub) sub.textContent = sub.textContent.replace(/v[0-9]/g, 'v5');
+    var vchip = $('.v3chip'); if (vchip) vchip.lastChild.textContent = 'v5';
   }
 
   /* ============================================================
@@ -7375,6 +7388,7 @@ body.has-v4 .v4-grid .v4-btn { height: 31px; }
   }
   function trackUp(pid) { trackers.delete(pid); }
   function mainArtPt(e) {
+    if (window.__v5Map) { var p = window.__v5Map(e); if (p) return p; }
     var r = paint.getBoundingClientRect();
     return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H };
   }
@@ -8711,6 +8725,2049 @@ body.has-v4 .v4-grid .v4-btn { height: 31px; }
   window.__v4.v4feat = v4feat;
   window.__v4.toggle = toggleV4Feat;
   window.__v4.apply = applyV4Feats;
+})();
+
+</script>
+
+<style id="v5-style">
+/* ============================================================
+   [v5] 꾸물꾸물 색칠 스튜디오 v5 추가 스타일
+   — 도화지 극대화 & 슬림 팔레트 · 세로 모드 · 14가지 새 기능
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1) v5 극대화 레이아웃 (body.v5-max 일 때만 v4 흐름 레이아웃을 덮어씀)
+   ------------------------------------------------------------ */
+#v5ArtWrap { position: absolute; transform-origin: 50% 50%; will-change: transform; }
+body:not(.v5-max) #v5ArtWrap { left: 0; top: 0; width: 100%; height: 100%; }
+#v5ArtWrap > canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+#v5ArtWrap > .sym-guide { position: absolute; inset: 0; }
+
+body.v5-max #app { display: block; position: relative; overflow: hidden; }
+body.v5-max main { position: static; display: block; padding: 0; gap: 0; }
+body.v5-max #stagePanel { position: fixed; inset: 0; display: block; }
+body.v5-max #stageWrap { position: fixed; inset: 0; display: block; }
+body.v5-max #paper { position: absolute; border-radius: 14px; border: 2px solid #fff; box-shadow: 0 0 0 3px #fff, 0 0 0 5.5px var(--accent-hi), 0 14px 30px var(--paper-shadow); }
+body.v5-max #paper::after { display: none; }
+body.v5-max #paper::before { border-radius: 10px; }
+body.v5-max #drawerBackdrop { top: 0; }
+body.v5-max #pagesPanel { top: 0; bottom: 0; border-radius: 0 22px 22px 0; z-index: 70; }
+body.v5-max #drawerBackdrop { z-index: 65; }
+
+/* ---- 상단 바: 좌상단(서율이 액자) + 우상단(칩·설정·소리) 로 나눠 스트립에 배치 ---- */
+body.v5-max #topbar { position: static; display: contents; }
+body.v5-max #topbar .brand { position: fixed; left: 3px; top: 3px; width: 62px; height: 32px; z-index: 44; justify-content: center; gap: 0; }
+body.v5-max #topbar .brand-text { display: none; }
+body.v5-max #topbar .avatar { width: 30px; height: 30px; flex: 0 0 30px; }
+body.v5-max #topbar .avatar .av-cam, body.v5-max #topbar .avatar .av-spark { display: none; }
+body.v5-max #topbar .top-chips { position: fixed; right: 3px; top: 3px; width: 100px; height: 32px; margin: 0; z-index: 44; display: flex; justify-content: flex-end; align-items: center; gap: 3px; }
+body.v5-max #topbar .top-chips .chip.v3chip,
+body.v5-max #topbar .top-chips #pressureChip,
+body.v5-max #topbar .top-chips .chip.hide-md,
+body.v5-max #topbar .top-chips .theme-dots { display: none !important; }
+body.v5-max #topbar .chip { height: 30px; padding: 0 6px; font-size: 11px; gap: 2px; }
+body.v5-max #topbar .chip.v4-star-chip { min-width: 34px; justify-content: center; padding: 0 5px; }
+body.v5-max #topbar .chip.v4-star-chip .m-prog { display: none; }
+body.v5-max #topbar .chip.v4-star-chip .star-ico { font-size: 12px; }
+body.v5-max #topbar #settingsBtn { width: 30px; height: 30px; padding: 0; justify-content: center; font-size: 0; gap: 0; }
+body.v5-max #topbar #settingsBtn > span:first-child { font-size: 15px; line-height: 1; }
+body.v5-max #topbar #soundBtn { width: 30px; height: 30px; font-size: 14px; }
+
+/* ---- 왼쪽 툴바: 세로 슬림 스트립 ---- */
+body.v5-max #toolbar {
+  position: fixed; left: 3px; top: 38px; bottom: 3px; width: 62px; height: auto; z-index: 40;
+  flex-direction: column; gap: 3px; padding: 4px 3px; border-radius: 16px;
+  overflow-y: auto; overflow-x: hidden; scrollbar-width: none;
+}
+body.v5-max #toolbar::-webkit-scrollbar { display: none; }
+body.v5-max #toolbar .tool-btn { flex: 1 1 0; min-height: 40px; flex-direction: column; gap: 0; padding: 2px 0; font-size: 9.5px; border-radius: 11px; }
+body.v5-max #toolbar .tool-btn .ico { width: 24px; height: 24px; flex-basis: 24px; }
+body.v5-max #toolbar .tool-btn .ico svg { width: 24px; height: 24px; }
+body.v5-max #toolbar .tool-btn.extra { flex: 1 1 0; padding: 0; font-size: 9.5px; gap: 0; }
+body.v5-max #toolbar .tool-btn.extra .ico { width: 22px; height: 22px; flex-basis: 22px; }
+body.v5-max #toolbar .tool-btn.extra .ico svg { width: 22px; height: 22px; }
+body.v5-max #toolbar .tool-btn.v5-toggle.on { background: linear-gradient(180deg, #ffe6ef 0%, #ffb9d0 100%); border-color: var(--btn-on-border); color: var(--btn-on-ink); box-shadow: 0 2px 0 var(--btn-on-shadow); }
+
+/* ---- 오른쪽 팔레트: 슬림 스트립 ---- */
+body.v5-max #toolsPanel {
+  position: fixed; right: 3px; top: 38px; bottom: 3px; width: 100px; padding: 5px 4px; z-index: 40;
+  border-radius: 16px; overflow-y: auto; overflow-x: hidden; gap: 0; scrollbar-width: none;
+}
+body.v5-max #toolsPanel::-webkit-scrollbar { display: none; }
+body.v5-max #toolsPanel .tool-group { margin-bottom: 4px; }
+body.v5-max #toolsPanel .group-head { font-size: 9.5px; margin: 0 1px 2px; }
+body.v5-max #toolsPanel .group-head .cur-color { font-size: 8.5px; padding: 1px 5px; }
+body.v5-max #palette { grid-template-columns: repeat(4, 1fr); gap: 3px; }
+body.v5-max .swatch { height: 20px; border-radius: 7px; border-width: 2px; box-shadow: 0 1px 0 rgba(120, 80, 40, .22), inset 0 -2px 0 rgba(0, 0, 0, .1); }
+body.v5-max .swatch.active { outline-width: 2.5px; }
+body.v5-max .swatch.active::after { font-size: 12px; }
+body.v5-max #brushSizes { gap: 3px; }
+body.v5-max .size-btn { height: 24px; border-width: 2px; border-radius: 8px; }
+body.v5-max .size-btn .dot { transform: scale(.6); }
+body.v5-max #pOpGroup { display: none !important; }
+body.v5-max #toolsPanel #stickerGroup { display: none !important; }
+body.v5-max #toolsPanel .group-head .cur-color { display: none; }
+body.v5-max #toolsPanel .group-head { justify-content: center; }
+body.v5-max #v4Group .v4-grid, body.v5-max #v5Group .v5-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+body.v5-max #v4Group .v4-btn, body.v5-max #v5Group .v5-btn { height: 32px; min-height: 0; font-size: 8.5px; padding: 0 1px; gap: 1px; border-radius: 9px; white-space: nowrap; overflow: hidden; }
+body.v5-max .action-row { display: grid; grid-template-columns: 1fr; gap: 3px; }
+body.v5-max .action-btn { height: 27px; font-size: 9.5px; padding: 0 2px; border-radius: 9px; white-space: nowrap; }
+body.v5-max .action-btn.primary { grid-column: 1 / -1; height: 30px; font-size: 10.5px; }
+body.v5-max #v5SpecialBtn { width: 100%; height: 28px; border-radius: 9px; border: 2px solid var(--btn-border); background: linear-gradient(135deg, #fff0b5, #ffd86b); font-size: 9.5px; font-weight: 900; color: #6b4433; cursor: pointer; box-shadow: 0 2px 0 var(--btn-shadow); }
+body.v5-max #v5SpecialBtn.active { border-color: var(--btn-on-border); box-shadow: 0 0 0 2px var(--page-active-ring), 0 2px 0 var(--btn-shadow); }
+
+/* ---- 줌 바 ---- */
+#v5ZoomBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px; padding: 3px 2px; border-radius: 10px; background: var(--chip-bg); border: 1.5px solid var(--chip-border); }
+#v5ZoomBar .v5-mini { height: 24px; min-width: 22px; padding: 0 3px; border-radius: 7px; border: 1.5px solid var(--btn-border); background: #fff; color: var(--btn-ink); font-size: 11px; font-weight: 900; cursor: pointer; line-height: 1; }
+#v5ZoomBar .v5-mini:active { transform: translateY(1px); }
+#v5ZoomPct { font-size: 9px; font-weight: 900; color: var(--accent-lo); min-width: 32px; text-align: center; }
+body.v5-max #v5ZoomBar { margin-top: auto; }
+body.v5-max.v5-off-zoom #v5ZoomBar { display: none; }
+
+/* ---- 세로(portrait) 모드 ---- */
+body.v5-max.v5-portrait { --v5-bot-h: 176px; }
+body.v5-max.v5-portrait #topbar { display: flex; position: fixed; top: 0; left: 0; right: 0; height: 36px; align-items: center; gap: 6px; padding: 0 6px; z-index: 44; background: linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,.55) 100%); border-bottom: 1.5px solid rgba(255,255,255,.9); }
+body.v5-max.v5-portrait #topbar .brand { position: static; width: auto; height: 32px; justify-content: flex-start; gap: 6px; }
+body.v5-max.v5-portrait #topbar .brand-text { display: block; }
+body.v5-max.v5-portrait #topbar .brand h1 { font-size: 12px; max-width: 150px; }
+body.v5-max.v5-portrait #topbar .top-chips { position: static; width: auto; height: 32px; margin-left: auto; }
+body.v5-max.v5-portrait #toolbar {
+  left: 3px; right: 3px; top: auto; bottom: calc(var(--v5-bot-h) + 4px); width: auto; height: 44px;
+  flex-direction: row; padding: 3px 4px; gap: 3px; border-radius: 14px; overflow: visible;
+}
+body.v5-max.v5-portrait #toolbar .tool-btn { flex: 1 1 0; min-height: 0; height: 36px; flex-direction: row; font-size: 0; gap: 0; padding: 0; }
+body.v5-max.v5-portrait #toolbar .tool-btn span:last-child { display: none; }
+body.v5-max.v5-portrait #toolbar .tool-btn .ico, body.v5-max.v5-portrait #toolbar .tool-btn.extra .ico { width: 21px; height: 21px; flex-basis: 21px; }
+body.v5-max.v5-portrait #toolbar .tool-btn .ico svg, body.v5-max.v5-portrait #toolbar .tool-btn.extra .ico svg { width: 21px; height: 21px; }
+body.v5-max.v5-portrait #toolsPanel {
+  left: 3px; right: 3px; top: auto; bottom: 3px; width: auto; height: var(--v5-bot-h);
+  flex-direction: row; flex-wrap: wrap; align-content: flex-start; align-items: center; gap: 3px 5px;
+  padding: 4px 5px; border-radius: 14px; overflow-y: auto; overflow-x: hidden;
+}
+body.v5-max.v5-portrait #toolsPanel .group-head { display: none; }
+body.v5-max.v5-portrait #pOpGroup { display: none !important; }
+body.v5-max.v5-portrait #toolsPanel .tool-group { margin: 0; display: flex; align-items: center; }
+body.v5-max.v5-portrait #palette { display: grid; grid-template-columns: repeat(9, 16px); gap: 2px; }
+body.v5-max.v5-portrait .swatch { height: 16px; width: 16px; border-radius: 6px; border-width: 1.5px; }
+body.v5-max.v5-portrait .swatch.active::after { font-size: 9px; }
+body.v5-max.v5-portrait #brushSizes { gap: 2px; }
+body.v5-max.v5-portrait .size-btn { width: 26px; height: 24px; border-radius: 8px; }
+body.v5-max.v5-portrait #v5SpecialBtn { height: 26px; width: auto; padding: 0 8px; font-size: 10px; }
+body.v5-max.v5-portrait #v4Group, body.v5-max.v5-portrait #v5Group { flex: 0 1 auto; }
+body.v5-max.v5-portrait #v4Group .v4-grid, body.v5-max.v5-portrait #v5Group .v5-grid { display: flex; gap: 2px; }
+body.v5-max.v5-portrait #v4Group .v4-btn, body.v5-max.v5-portrait #v5Group .v5-btn { width: 44px; height: 30px; font-size: 8px; }
+body.v5-max.v5-portrait .action-group { flex: 1 1 100%; }
+body.v5-max.v5-portrait .action-row { display: flex; flex-wrap: wrap; gap: 2px; }
+body.v5-max.v5-portrait .action-btn { flex: 1 1 44px; height: 26px; font-size: 8.5px; white-space: normal; }
+body.v5-max.v5-portrait .action-btn.primary { flex: 2 1 84px; height: 26px; font-size: 9px; }
+body.v5-max.v5-portrait #v5ZoomBar { margin-top: 0; flex-wrap: nowrap; padding: 2px 3px; }
+body.v5-max.v5-portrait #v5ZoomBar .v5-mini { height: 22px; min-width: 20px; font-size: 10px; }
+body.v5-max.v5-portrait #v5ZoomPct { min-width: 28px; font-size: 8.5px; }
+@media (min-width: 600px) {
+  body.v5-max.v5-portrait { --v5-bot-h: 84px; }
+  body.v5-max.v5-portrait #palette { grid-template-columns: repeat(16, 18px); }
+  body.v5-max.v5-portrait .swatch { height: 18px; width: 18px; }
+  body.v5-max.v5-portrait #v4Group .v4-btn, body.v5-max.v5-portrait #v5Group .v5-btn { width: 44px; height: 30px; font-size: 8.5px; }
+  body.v5-max.v5-portrait .action-group { flex: 1 1 auto; }
+  body.v5-max.v5-portrait .action-row { flex-wrap: nowrap; }
+  body.v5-max.v5-portrait .action-btn { flex: 1 1 40px; height: 28px; font-size: 8px; }
+  body.v5-max.v5-portrait .action-btn.primary { flex: 1.6 1 60px; }
+}
+/* 아주 낮은 가로 화면(폰 가로 844×390 등): 스트립 더 압축 */
+@media (max-height: 520px) and (orientation: landscape) {
+  body.v5-max #toolbar .tool-btn { min-height: 30px; font-size: 8.5px; }
+  body.v5-max #toolbar .tool-btn .ico, body.v5-max #toolbar .tool-btn.extra .ico { width: 18px; height: 18px; flex-basis: 18px; }
+  body.v5-max #toolbar .tool-btn .ico svg, body.v5-max #toolbar .tool-btn.extra .ico svg { width: 18px; height: 18px; }
+  body.v5-max #toolsPanel { padding: 4px 3px; }
+  body.v5-max .swatch { height: 16px; border-radius: 6px; }
+  body.v5-max .size-btn { height: 20px; }
+  body.v5-max #v4Group .v4-btn, body.v5-max #v5Group .v5-btn { height: 26px; font-size: 8px; }
+  body.v5-max .action-btn { height: 24px; font-size: 8px; }
+  body.v5-max .action-row { grid-template-columns: 1fr 1fr; }
+  body.v5-max .action-btn { white-space: normal; line-height: 1.05; }
+  body.v5-max .action-btn.primary { height: 26px; }
+  body.v5-max #v5SpecialBtn { height: 24px; font-size: 9px; }
+  body.v5-max #v5ZoomBar .v5-mini { height: 20px; }
+  body.v5-max #v5ZoomBar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 4px; z-index: 43; flex-wrap: nowrap; background: rgba(255, 246, 250, .95); box-shadow: 0 4px 12px rgba(160, 90, 120, .28); }
+}
+@media (max-width: 520px) {
+  body.v5-max.v5-portrait #topbar .brand-text { display: none; }
+  body.v5-max.v5-portrait #topbar .brand { gap: 0; }
+  body.v5-max.v5-portrait #topbar .chip { padding: 0 5px; }
+}
+
+/* ------------------------------------------------------------
+   2) ✨ 특수 · 패턴 · 네온 팝오버
+   ------------------------------------------------------------ */
+#v5SpecialPop {
+  position: fixed; z-index: 75; width: 264px; max-width: 92vw; max-height: 72vh; overflow-y: auto;
+  background: var(--panel); border: 2.5px solid var(--panel-border); border-radius: 18px; padding: 8px 10px 10px;
+  box-shadow: 0 16px 38px rgba(91, 49, 72, .34), 0 3px 0 var(--panel-shadow);
+}
+body.v5-landscape #v5SpecialPop { right: 106px; top: 38px; }
+body.v5-portrait #v5SpecialPop { left: 50%; transform: translateX(-50%); bottom: calc(var(--v5-bot-h, 100px) + 54px); }
+.v5-pop-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.v5-pop-head b { font-size: 13px; color: var(--ink); }
+.v5-pop-head button { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--chip-border); background: #fff; font-weight: 900; cursor: pointer; color: var(--ink-soft); }
+.v5-pop-sec { margin-top: 6px; padding-top: 6px; border-top: 1.5px dashed var(--panel-border); }
+.v5-pop-sec:first-of-type { border-top: 0; padding-top: 0; }
+.v5-pop-label { font-size: 10.5px; font-weight: 900; color: var(--label); margin-bottom: 4px; }
+.v5-pop-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.v5-pop-row .special-btn { flex: 1 1 70px; height: 32px; font-size: 11px; border-radius: 10px; }
+.v5-pop-row .v5-pat-btn { background: #fff; }
+.v5-pop-row .v5-pat-btn.active, .v5-pop-row .special-btn.active { background: var(--btn-on-bg); color: var(--btn-on-ink); border-color: var(--btn-on-border); box-shadow: 0 0 0 2px var(--page-active-ring), 0 2px 0 var(--btn-shadow); }
+#v5NeonBtn.on { background: linear-gradient(135deg, #2a2358, #5a3fb8); color: #fff; border-color: #6c58a8; text-shadow: 0 0 8px #8be9ff; }
+#v5GradBtn.on { background: linear-gradient(90deg, #ffb4cc, #ffe08a, #9be3cd, #9bc8ff); color: #4b2f5e; border-color: var(--btn-on-border); }
+#v5NightBtn.on { background: linear-gradient(135deg, #1b2350, #3b2f6e); color: #fff; border-color: #6a5acd; }
+.v5-grad-row { display: flex; align-items: center; gap: 5px; margin-top: 5px; font-size: 11px; font-weight: 900; color: var(--ink-soft); }
+.v5-gchip { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 8px; border-radius: 9px; border: 2px solid var(--btn-border); background: #fff; font-size: 10px; font-weight: 900; color: var(--btn-ink); cursor: pointer; }
+.v5-gchip i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); background: #ffe066; }
+.v5-gchip.arm { border-color: var(--btn-on-border); box-shadow: 0 0 0 2px var(--page-active-ring); }
+#v5SpecialPop #stickerGroup { display: block; }
+#v5SpecialPop #stickerGroup .sticker-grid { grid-template-columns: repeat(6, 1fr); gap: 4px; }
+#v5SpecialPop #stickerGroup .sticker-btn { height: 32px; }
+#v5SpecialPop #stickerGroup .sticker-btn svg { width: 22px; height: 22px; }
+#v5SpecialPop #specialRow { margin-top: 0; }
+
+/* ------------------------------------------------------------
+   3) 🌙 밤 배경 (네온)
+   ------------------------------------------------------------ */
+body.v5-night #paper { background: radial-gradient(circle at 30% 18%, #1c2757 0%, #0b0f24 74%); border-color: #3a3f7a; box-shadow: 0 0 0 3px #1a1f45, 0 0 0 5.5px rgba(138, 116, 255, .55), 0 14px 30px rgba(0, 0, 0, .45); }
+body.v5-night #paper::before { display: none; }
+body.v5-night #lineCanvas { filter: invert(1) hue-rotate(180deg); }
+
+/* ------------------------------------------------------------
+   4) 도안 드로어 추가 버튼 (⚡ 원본 그대로 · ⬜ 빈 도화지)
+   ------------------------------------------------------------ */
+.add-page-btn.v5-direct-btn { height: 50px; border-style: solid; border-color: #f0b03c; background: linear-gradient(135deg, #fff6d6 0%, #ffe0a6 100%); margin-bottom: 6px; }
+.add-page-btn.v5-direct-btn .add-ico { background: linear-gradient(135deg, #ffd24d, #ff9f43); box-shadow: 0 2px 0 #d98a2b; font-size: 20px; line-height: 32px; }
+.add-page-btn.v5-blank-btn { height: 44px; border: 2px dashed var(--chip-border); background: #fff; color: var(--ink-soft); box-shadow: 0 2px 0 var(--btn-shadow); margin-bottom: 8px; }
+.add-page-btn.v5-blank-btn .add-ico { background: linear-gradient(135deg, #fff, #eaf2ff); color: #7a9ad0; border: 1.5px solid #c6d8f5; box-shadow: none; font-size: 18px; line-height: 30px; }
+.add-page-btn.v5-blank-btn .add-txt b { font-size: 14px; }
+#v5UploadDirectBtn { border-color: #f0b03c; background: linear-gradient(180deg, #fff3cf, #ffd98a); color: #6b4310; box-shadow: 0 3px 0 #d9a23a; }
+
+/* ------------------------------------------------------------
+   5) v5 놀이 버튼 그리드 (v4 그리드 스타일 재사용)
+   ------------------------------------------------------------ */
+.v5-group { margin-bottom: 6px; }
+.v5-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.v5-grid .v5-btn { height: 34px; font-size: 12px; font-weight: 900; padding: 0 6px; border-radius: 11px; display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
+.v5-btn.puzzle { color: #fff; border-color: #6fb0f0; background: linear-gradient(180deg, #9fd0ff 0%, #5b9bf0 100%); box-shadow: 0 3px 0 #3f7cd0, inset 0 1px 0 rgba(255,255,255,.5); }
+.v5-btn.card { color: #fff; border-color: #ef8fb0; background: linear-gradient(180deg, #ffc4d9 0%, #f07fa8 100%); box-shadow: 0 3px 0 #d0608a, inset 0 1px 0 rgba(255,255,255,.5); }
+.v5-btn.expo { color: #fff; border-color: #e6b24e; background: linear-gradient(180deg, #ffe08a 0%, #f0b23c 100%); box-shadow: 0 3px 0 #cf9226, inset 0 1px 0 rgba(255,255,255,.5); }
+.v5-btn.on { background: var(--btn-on-bg); border-color: var(--btn-on-border); color: var(--btn-on-ink); box-shadow: 0 2px 0 var(--btn-on-shadow); }
+
+/* ------------------------------------------------------------
+   6) v5 모달 공용 + 설정 v5 섹션
+   ------------------------------------------------------------ */
+.v5-card { width: 680px; max-height: 92vh; }
+.v5-card .modal-head p { margin: 4px 0 0; font-size: 12px; }
+.v5-set-label { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 900; color: var(--label); }
+.v5-set-label .v5-pill { font-size: 10px; font-weight: 900; color: #fff; background: linear-gradient(135deg, #ff9c6a, #f06f9a); border-radius: 999px; padding: 2px 8px; }
+.v5-feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.v5-feat-grid .feat-toggle.wide { grid-column: 1 / -1; }
+.v5-feat-grid .feat-toggle[aria-checked="true"] { background: var(--page-active); border-color: var(--btn-on-border); }
+.v5-feat-grid .feat-toggle[aria-checked="true"] .switch-track { background: var(--accent); }
+.v5-feat-grid .feat-toggle[aria-checked="true"] .switch-knob { left: 16px; }
+.v5-eye-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.v5-eye-row .feat-toggle { flex: 1 1 220px; }
+.v5-eye-state { font-size: 11px; font-weight: 900; color: var(--accent-lo); }
+
+/* ------------------------------------------------------------
+   7) 🧩 퍼즐 모달
+   ------------------------------------------------------------ */
+.puzzle-card { width: 760px; }
+.puzzle-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.puzzle-bar .seg-v3 { flex: 0 0 auto; }
+.puzzle-bar .seg-v3 button { height: 32px; padding: 0 12px; font-size: 11.5px; }
+.puzzle-bar .btn { height: 34px; padding: 0 12px; font-size: 12px; }
+.puzzle-bar .spacer { flex: 1; }
+.puzzle-stage { position: relative; display: flex; align-items: center; justify-content: center; background: var(--bg1); border: 2px solid var(--panel-border); border-radius: 16px; padding: 8px; min-height: 200px; }
+#v5PuzzleBoard { position: relative; display: grid; gap: 3px; width: min(100%, 560px); aspect-ratio: 4 / 3; background: #fff; border-radius: 12px; padding: 3px; box-shadow: 0 4px 0 var(--panel-shadow); touch-action: none; }
+#v5PuzzleBoard .v5-tile { position: relative; border: 2px solid #fff; border-radius: 8px; background-color: #fff; background-repeat: no-repeat; cursor: pointer; padding: 0; box-shadow: 0 2px 4px rgba(120, 80, 110, .2); touch-action: none; }
+#v5PuzzleBoard .v5-tile.sel { outline: 3.5px solid #ff8a4c; outline-offset: -2px; z-index: 2; transform: scale(1.03); }
+#v5PuzzleBoard .v5-tile.ok { border-color: rgba(126, 209, 88, .8); }
+#v5PuzzleBoard.ghost::before { content: ''; position: absolute; inset: 3px; border-radius: 10px; background-image: var(--ghost); background-size: 100% 100%; opacity: .28; pointer-events: none; z-index: 3; }
+.puzzle-msg { font-size: 12.5px; font-weight: 900; color: var(--accent-lo); }
+@media (max-width: 760px) {
+  .puzzle-card { width: 96vw; }
+  #v5PuzzleBoard { width: min(100%, 86vw); }
+}
+
+/* ------------------------------------------------------------
+   8) 💌 편지 카드 모달
+   ------------------------------------------------------------ */
+.card-card { width: 720px; }
+.card-wrap { display: flex; gap: 10px; align-items: flex-start; }
+.card-preview-box { flex: 0 0 46%; display: flex; justify-content: center; background: var(--bg1); border: 2px solid var(--panel-border); border-radius: 16px; padding: 8px; }
+#v5CardPreview { width: 100%; max-height: 46vh; aspect-ratio: 4 / 5; object-fit: contain; border-radius: 10px; background: #fff; box-shadow: 0 4px 12px rgba(120, 70, 100, .2); }
+.card-form { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.card-form .v4-field input[type="text"] { font-size: 15px; }
+.card-stk-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.card-stk-row button { width: 36px; height: 36px; border-radius: 10px; border: 2px solid var(--btn-border); background: #fff; font-size: 18px; cursor: pointer; box-shadow: 0 2px 0 var(--btn-shadow); }
+.card-stk-row button.on { border-color: var(--btn-on-border); background: var(--page-active); box-shadow: 0 0 0 2px var(--page-active-ring); }
+.card-style-row { display: flex; gap: 5px; }
+.card-style-row button { flex: 1; height: 32px; border-radius: 10px; border: 2px solid var(--btn-border); background: #fff; font-size: 11px; font-weight: 900; cursor: pointer; color: var(--btn-ink); box-shadow: 0 2px 0 var(--btn-shadow); }
+.card-style-row button.on { border-color: var(--btn-on-border); background: var(--btn-on-bg); color: var(--btn-on-ink); }
+@media (max-width: 760px) {
+  .card-card { width: 96vw; }
+  .card-wrap { flex-direction: column; }
+  .card-preview-box { flex: none; width: 100%; }
+  #v5CardPreview { max-height: 34vh; }
+}
+
+/* ------------------------------------------------------------
+   9) 🏛️ 월별 성장 전시관
+   ------------------------------------------------------------ */
+.expo-card { width: 900px; }
+.expo-body { max-height: 58vh; overflow-y: auto; padding: 2px; }
+.expo-empty { padding: 26px; text-align: center; font-size: 13px; font-weight: 800; color: var(--muted); background: var(--bg1); border: 2px dashed var(--panel-border); border-radius: 16px; }
+.expo-month { margin-bottom: 12px; }
+.expo-month-head { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 900; color: var(--ink); margin: 2px 0 6px; }
+.expo-month-head small { font-size: 11px; font-weight: 800; color: var(--muted); }
+.expo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.expo-item { position: relative; background: #fff; border: 2.5px solid var(--panel-border); border-radius: 14px; padding: 6px 6px 5px; cursor: pointer; box-shadow: 0 3px 0 var(--panel-shadow); text-align: center; }
+.expo-item img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 9px; display: block; border: 1px solid var(--panel-border); }
+.expo-item .expo-cap { font-size: 10.5px; font-weight: 900; color: var(--ink-soft); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.expo-item .expo-date { font-size: 10px; font-weight: 800; color: var(--muted); }
+.expo-item.sel { border-color: var(--btn-on-border); box-shadow: 0 0 0 3px var(--page-active-ring), 0 3px 0 var(--panel-shadow); }
+.expo-item.sel::after { content: '✓'; position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; font-weight: 900; line-height: 24px; border: 2px solid #fff; }
+.expo-compare { margin-top: 8px; padding: 9px 10px; border-radius: 16px; background: linear-gradient(135deg, #fff7da 0%, #ffe8f2 100%); border: 2px solid var(--btn-on-border); }
+.expo-compare-head { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 900; color: var(--ink); margin-bottom: 6px; }
+.expo-compare-head .spacer { flex: 1; }
+.expo-compare-head button { height: 28px; padding: 0 10px; border-radius: 9px; border: 1.5px solid var(--btn-border); background: #fff; font-size: 11px; font-weight: 900; cursor: pointer; color: var(--btn-ink); }
+.expo-compare-row { display: flex; gap: 10px; align-items: stretch; }
+.expo-compare-row figure { flex: 1; margin: 0; background: #fff; border-radius: 12px; padding: 6px; border: 2px solid var(--panel-border); text-align: center; }
+.expo-compare-row img { width: 100%; border-radius: 8px; display: block; }
+.expo-compare-row figcaption { font-size: 11px; font-weight: 900; color: var(--ink-soft); margin-top: 4px; }
+.expo-vs { align-self: center; font-size: 20px; }
+@media (max-width: 760px) {
+  .expo-card { width: 96vw; }
+  .expo-grid { grid-template-columns: repeat(2, 1fr); }
+  .expo-body { max-height: 50vh; }
+}
+
+/* ------------------------------------------------------------
+   10) 🎨 내 팔레트 모달
+   ------------------------------------------------------------ */
+.pal-card { width: 560px; }
+.pal-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.pal-chip { position: relative; width: 44px; height: 44px; border-radius: 13px; border: 3px solid #fff; cursor: pointer; box-shadow: 0 2px 0 rgba(120, 80, 40, .22), 0 0 0 1.5px var(--panel-border); padding: 0; }
+.pal-chip.cur { outline: 3px solid #ff8a4c; outline-offset: 1px; }
+.pal-chip .pal-del { position: absolute; top: -8px; right: -8px; width: 20px; height: 20px; border-radius: 50%; background: #ff8585; color: #fff; border: 2px solid #fff; font-size: 12px; font-weight: 900; line-height: 15px; text-align: center; padding: 0; cursor: pointer; }
+.pal-empty { font-size: 12px; font-weight: 800; color: var(--muted); padding: 8px 0; }
+
+/* ------------------------------------------------------------
+   11) 👀 눈 휴식 타이머 알림
+   ------------------------------------------------------------ */
+#v5EyeRest { position: fixed; inset: 0; z-index: 95; background: rgba(70, 44, 70, .5); display: flex; align-items: center; justify-content: center; padding: 16px; }
+#v5EyeRest .eye-card { width: 430px; max-width: 94vw; background: var(--panel); border: 3px solid var(--panel-border); border-radius: 28px; padding: 20px 18px 16px; text-align: center; box-shadow: 0 22px 50px rgba(70, 40, 70, .45); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+#v5EyeRest .eye-avatar { width: 108px; height: 108px; border-radius: 50%; padding: 4px; background: conic-gradient(from 210deg, #fff0e2, #f3c7a8, #e39c7a, #b76e79, #f2b6a0, #e8a87c, #fff0e2); box-shadow: 0 8px 20px rgba(190, 110, 140, .35); animation: v5EyeBob 2.4s ease-in-out infinite; }
+#v5EyeRest .eye-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; background: #fff; }
+#v5EyeRest h2 { margin: 4px 0 0; font-size: 21px; font-weight: 900; color: var(--ink); }
+#v5EyeRest p { margin: 0; font-size: 13px; font-weight: 800; color: var(--ink-soft); line-height: 1.45; }
+#v5EyeRest .eye-btns { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 6px; }
+#v5EyeRest .eye-btns .btn { height: 40px; padding: 0 12px; font-size: 12.5px; }
+@keyframes v5EyeBob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
+
+/* ------------------------------------------------------------
+   12) 좁은 화면: v5 모달·설정 자동 맞춤
+   ------------------------------------------------------------ */
+@media (max-width: 760px) {
+  .v5-card { width: 96vw; padding: 12px 12px 10px; }
+  .settings-card { width: 96vw; }
+  .v5-feat-grid { grid-template-columns: 1fr; }
+  .v5-feat-grid .feat-toggle small { display: none; }
+  #v5SpecialPop { width: 94vw; }
+}
+body.v5-max.v5-off-direct #v5DirectBtn, body.v5-max.v5-off-direct #v5UploadDirectBtn { display: none !important; }
+body.v5-max.v5-off-puzzle #v5PuzzleBtn,
+body.v5-max.v5-off-card #v5CardBtn,
+body.v5-max.v5-off-expo #v5ExpoBtn,
+body.v5-max.v5-off-eyedrop #v5EyeBtn,
+body.v5-max.v5-off-eyedrop #v5PaletteBtn,
+body.v5-max.v5-off-magnet #v5MagnetBtn,
+body.v5-max.v5-off-autoshape #v5ShapeBtn,
+body.v5-max.v5-off-neon #v5NeonBtn, body.v5-max.v5-off-neon #v5NightBtn,
+body.v5-max.v5-off-pattern .v5-pat-btn,
+body.v5-max.v5-off-neon #v5GradBtn, body.v5-max.v5-off-neon #v5GradRow { display: none !important; }
+body.v5-max.v5-off-layout #v5SpecialBtn { display: none !important; }
+
+</style>
+<script id="v5-script">
+/* ============================================================
+   꾸물꾸물 색칠 스튜디오 [v5]
+   — 🖼️ 도화지 극대화 & 슬림 팔레트 · 📱 세로 모드
+   — ⚡ 원본 그대로 바로 올리기 · 🔍 핀치 줌 · 🛡️ 경계 자석
+   — ✨ 마법 패턴 · 🌟 네온/그라데이션/밤 배경 · 🧪 스포이드 & 내 팔레트
+   — ✌️ 2/3손가락 탭 되돌리기·다시하기 · 📐 도형 자동 반듯하게
+   — 🧩 퍼즐 놀이 · 💌 편지 카드 · 🏛️ 월별 성장 전시관 · 👀 눈 휴식 타이머
+   ============================================================ */
+(function () {
+  'use strict';
+  var A = window.__app;
+  if (!A) { console.warn('[v5] __app not ready'); return; }
+  var doc = document;
+  var W = 1600, H = 1200;
+  var $ = function (s, r) { return (r || doc).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
+  var paint = $('#paintCanvas'), lineCv = $('#lineCanvas'), paper = $('#paper');
+  var pctx = paint.getContext('2d', { willReadFrequently: true });
+  var KFONT = '"Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", "Galaxy Sans", sans-serif';
+
+  function mk(tag, cls, html) {
+    var e = doc.createElement(tag);
+    if (cls) e.className = cls;
+    if (html !== undefined && html !== null) e.innerHTML = html;
+    return e;
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { d = d || new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayStr(d) { d = d || new Date(); return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.'; }
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = doc.createElement('a'); a.href = url; a.download = filename;
+    doc.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+  }
+  function hexToRgb(hex) {
+    var h = String(hex || '#000000').replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var n = parseInt(h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbToHex(r, g, b) { return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1); }
+  function mixHex(a, b, t) {
+    var ca = hexToRgb(a), cb = hexToRgb(b);
+    return rgbToHex(Math.round(ca[0] + (cb[0] - ca[0]) * t), Math.round(ca[1] + (cb[1] - ca[1]) * t), Math.round(ca[2] + (cb[2] - ca[2]) * t));
+  }
+  function lighten(hex, t) { return mixHex(hex, '#ffffff', t); }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+  /* ============================================================
+     0) v5 설정 (14가지 기능 ON/OFF · localStorage)
+     ============================================================ */
+  var V5_KEY = 'seoyul_coloring_v5_settings';
+  var V5_FEATS = [
+    { id: 'layout', ico: '🖼️', name: '도화지 극대화 & 슬림 팔레트', desc: '헤더·툴바·팔레트 슬림화 · 도화지 화면 가득', wide: true },
+    { id: 'portrait', ico: '📱', name: '세로 모드 & 해상도 자동 맞춤', desc: '세로에서 도화지 90° 돌려 화면 가득' },
+    { id: 'direct', ico: '⚡', name: '원본 그대로 바로 올리기', desc: '선화 변환 없이 업로드 즉시 도화지에' },
+    { id: 'zoom', ico: '🔍', name: '확대·축소 (핀치 줌·손바닥 이동)', desc: '100~400% · ＋/−/맞춤 버튼' },
+    { id: 'magnet', ico: '🛡️', name: '경계 자석 (선 밖 안 나가기)', desc: '붓질 시작 영역 안으로만 자동 클리핑' },
+    { id: 'pattern', ico: '✨', name: '마법 패턴 브러시', desc: '물방울·별무늬·줄무늬·체크' },
+    { id: 'neon', ico: '🌟', name: '네온 야광펜 & 그라데이션', desc: '발광 야광펜 · 2색 그라데이션 채우기 · 밤 배경' },
+    { id: 'eyedrop', ico: '🧪', name: '사진 스포이드 & 나만의 팔레트', desc: '도화지·참고그림 색 추출 · 자주 쓰는 색 저장' },
+    { id: 'gesture', ico: '✌️', name: '2손가락 톡 되돌리기 · 3손가락 다시하기', desc: '짧은 멀티터치 탭 제스처' },
+    { id: 'autoshape', ico: '📐', name: '삐뚤빼뚤 도형 자동 반듯하게', desc: '동그라미·직선·사각형·하트·별 자동 보정' },
+    { id: 'puzzle', ico: '🧩', name: '내 그림 퍼즐 놀이', desc: '4·9·16조각 퍼즐 · 완성 폭죽/칭찬' },
+    { id: 'card', ico: '💌', name: '편지 카드 만들기', desc: '파스텔 테두리 + 한 줄 문구 → PNG 카드' },
+    { id: 'expo', ico: '🏛️', name: '월별 성장 전시관', desc: '월별 액자 전시 · 두 그림 나란히 비교' },
+    { id: 'eyerest', ico: '👀', name: '눈 휴식 타이머 (기본 OFF)', desc: '20·30분 후 “눈 깜빡깜빡! 잠깐 쉬고 오자!”' }
+  ];
+  var v5feat = { layout: true, portrait: true, direct: true, zoom: true, magnet: true, pattern: true, neon: true, eyedrop: true, gesture: true, autoshape: true, puzzle: true, card: true, expo: true, eyerest: false };
+  var store = { night: false, eyeMin: 20, rotNatural: false, grad2: '#ffe066', magnetOn: true, shapeOn: true, pal: [] };
+  try {
+    var raw5 = JSON.parse(localStorage.getItem(V5_KEY) || '{}') || {};
+    if (raw5.feat && typeof raw5.feat === 'object') V5_FEATS.forEach(function (f) { if (typeof raw5.feat[f.id] === 'boolean') v5feat[f.id] = raw5.feat[f.id]; });
+    if (typeof raw5.night === 'boolean') store.night = raw5.night;
+    if (raw5.eyeMin === 20 || raw5.eyeMin === 30) store.eyeMin = raw5.eyeMin;
+    if (typeof raw5.rotNatural === 'boolean') store.rotNatural = raw5.rotNatural;
+    if (typeof raw5.grad2 === 'string' && /^#[0-9a-fA-F]{6}$/.test(raw5.grad2)) store.grad2 = raw5.grad2;
+    if (typeof raw5.magnetOn === 'boolean') store.magnetOn = raw5.magnetOn;
+    if (typeof raw5.shapeOn === 'boolean') store.shapeOn = raw5.shapeOn;
+    if (Array.isArray(raw5.pal)) store.pal = raw5.pal.slice(0, 24);
+  } catch (e) { /* 기본값 */ }
+  function v5Save() {
+    try { localStorage.setItem(V5_KEY, JSON.stringify({ feat: v5feat, night: store.night, eyeMin: store.eyeMin, rotNatural: store.rotNatural, grad2: store.grad2, magnetOn: store.magnetOn, shapeOn: store.shapeOn, pal: store.pal })); } catch (e) {}
+  }
+  function v5on(id) { return !!v5feat[id]; }
+
+  /* ============================================================
+     1) 레이아웃: 도화지 극대화 · 세로 회전 · 줌/팬 · 좌표 매핑
+     ============================================================ */
+  var L = { vw: 0, vh: 0, portrait: false, bw: 0, bh: 0, bx: 0, by: 0, z0: 1, rot: 0, zoom: 1, panX: 0, panY: 0 };
+  var topbar = $('#topbar'), toolbar = $('#toolbar'), toolsPanel = $('#toolsPanel');
+
+  // 도화지 캔버스들을 회전·줌 래퍼로 이동
+  var artWrap = mk('div');
+  artWrap.id = 'v5ArtWrap';
+  paper.insertBefore(artWrap, paint);
+  artWrap.appendChild(paint);
+  artWrap.appendChild(lineCv);
+  var symGuide = $('#symGuide');
+  if (symGuide) artWrap.appendChild(symGuide);
+
+  function fitPaper() {
+    if (!v5feat.layout) {
+      doc.body.classList.remove('v5-max', 'v5-portrait', 'v5-landscape');
+      artWrap.style.cssText = '';
+      paper.style.left = ''; paper.style.top = ''; paper.style.width = ''; paper.style.height = '';
+      L.rot = 0; L.zoom = 1; L.panX = 0; L.panY = 0;
+      return false;
+    }
+    doc.body.classList.add('v5-max');
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var port = vh > vw * 1.02;
+    doc.body.classList.toggle('v5-portrait', port);
+    doc.body.classList.toggle('v5-landscape', !port);
+    L.vw = vw; L.vh = vh; L.portrait = port;
+    var x0, x1, y0, y1;
+    if (!port) {
+      var ls = toolbar.getBoundingClientRect(), rs = toolsPanel.getBoundingClientRect();
+      x0 = ls.right + 3; x1 = rs.left - 3; y0 = 3; y1 = vh - 3;
+    } else {
+      var tb = topbar.getBoundingClientRect(), tbr = toolbar.getBoundingClientRect(), tpr = toolsPanel.getBoundingClientRect();
+      x0 = 3; x1 = vw - 3; y0 = tb.bottom + 3; y1 = Math.min(tbr.top, tpr.top) - 3;
+    }
+    var aw = Math.max(90, x1 - x0), ah = Math.max(90, y1 - y0);
+    var rot = (port && v5feat.portrait && !store.rotNatural) ? 90 : 0;
+    L.rot = rot;
+    var aspW = rot ? H : W, aspH = rot ? W : H;
+    var s = Math.min(aw / aspW, ah / aspH);
+    var pw = Math.floor(aspW * s), ph = Math.floor(aspH * s);
+    var bx = Math.round(x0 + (aw - pw) / 2), by = Math.round(y0 + (ah - ph) / 2);
+    L.bw = pw; L.bh = ph; L.bx = bx; L.by = by;
+    paper.style.left = bx + 'px'; paper.style.top = by + 'px';
+    paper.style.width = pw + 'px'; paper.style.height = ph + 'px';
+    L.z0 = Math.min(pw / aspW, ph / aspH);
+    clampPan(); applyView();
+    return true;
+  }
+
+  var zoomPct = null;
+  function applyView() {
+    var z = L.z0 * L.zoom;
+    var a = W * z, b = H * z;
+    var cx = L.bw / 2 + L.panX, cy = L.bh / 2 + L.panY;
+    artWrap.style.left = (cx - a / 2) + 'px';
+    artWrap.style.top = (cy - b / 2) + 'px';
+    artWrap.style.width = a + 'px';
+    artWrap.style.height = b + 'px';
+    artWrap.style.transform = L.rot ? 'rotate(90deg)' : 'none';
+    if (zoomPct) zoomPct.textContent = Math.round(L.zoom * 100) + '%';
+    doc.body.classList.toggle('v5-zoomed', L.zoom > 1.001);
+  }
+  function clampPan() {
+    if (L.zoom <= 1.001) { L.panX = 0; L.panY = 0; return; }
+    var z = L.z0 * L.zoom;
+    var sw = (L.rot ? H : W) * z, sh = (L.rot ? W : H) * z;
+    var mx = Math.max(0, (sw - L.bw) / 2) + 8, my = Math.max(0, (sh - L.bh) / 2) + 8;
+    L.panX = clamp(L.panX, -mx, mx); L.panY = clamp(L.panY, -my, my);
+  }
+  function setZoom(nz, px, py) {
+    nz = clamp(nz, 1, 4);
+    var oz = L.zoom;
+    if (px === undefined) { L.panX = L.panX * nz / oz; L.panY = L.panY * nz / oz; }
+    else { L.panX = px; L.panY = py; }
+    L.zoom = nz;
+    clampPan(); applyView();
+  }
+  function zoomIn() { setZoom(L.zoom * 1.25); if (!v5feat.zoom) { A.showToast('🔍 확대 기능이 꺼져 있어요 (설정 → v5)'); return; } }
+  function zoomOut() { setZoom(L.zoom / 1.25); }
+  function zoomFit() { L.zoom = 1; L.panX = 0; L.panY = 0; applyView(); }
+  function toggleRotate() {
+    if (!L.portrait) { A.showToast('📱 세로로 돌리면 도화지 방향을 바꿀 수 있어요', 1600); return; }
+    store.rotNatural = !store.rotNatural; v5Save();
+    fitPaper();
+    A.showToast(store.rotNatural ? '🔄 도화지를 원래 방향으로 봐요' : '🔄 도화지를 90° 돌려 화면 가득 채웠어요', 1800);
+  }
+
+  function mapPt(clientX, clientY) {
+    var r = artWrap.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    if (L.rot === 90) return { x: (clientY - r.top) / r.height * W, y: (r.right - clientX) / r.width * H };
+    if (L.rot === -90) return { x: (r.bottom - clientY) / r.height * W, y: (clientX - r.left) / r.width * H };
+    return { x: (clientX - r.left) / r.width * W, y: (clientY - r.top) / r.height * H };
+  }
+  window.__v5Map = function (e) { return mapPt(e.clientX, e.clientY); };
+
+  /* ============================================================
+     2) 되돌리기 / 다시하기 (3손가락 탭 + redo 스택)
+     ============================================================ */
+  var redoStack = [];
+  var skipRedo = false;
+  window.__v5BeforeUndo = function () {
+    if (skipRedo) return;
+    var c = doc.createElement('canvas'); c.width = W; c.height = H;
+    c.getContext('2d').drawImage(paint, 0, 0);
+    redoStack.push(c); if (redoStack.length > 14) redoStack.shift();
+    updateRedoBtn();
+  };
+  function updateRedoBtn() { var b = $('#v5RedoBtn'); if (b) b.classList.toggle('disabled', redoStack.length === 0); }
+  function redo() {
+    if (!redoStack.length) return false;
+    var snap = redoStack.pop();
+    A.pushUndo();
+    pctx.save();
+    pctx.globalCompositeOperation = 'source-over'; pctx.globalAlpha = 1;
+    pctx.clearRect(0, 0, W, H); pctx.drawImage(snap, 0, 0);
+    pctx.restore();
+    updateRedoBtn();
+    if (A.tlCapture) A.tlCapture();
+    return true;
+  }
+  function doUndoGesture() {
+    if (!A.undoCount) return;
+    A.undo();
+    updateRedoBtn();
+    A.showToast('✌️ 두 손가락 톡 → 되돌렸어요!', 1400);
+  }
+  function doRedoGesture() {
+    if (redo()) A.showToast('🖐️ 세 손가락 톡 → 다시 했어요!', 1400);
+  }
+
+  /* ============================================================
+     3) 멀티터치: 2손가락 핀치 줌/이동 · 2/3손가락 탭
+     ============================================================ */
+  var touchPts = new Map();
+  var tapInfo = null, pinch = null;
+  function gesturesAllowed() {
+    if (!v5feat.zoom && !v5feat.gesture) return false;
+    if (doc.querySelector('.modal-backdrop:not([hidden])')) return false;
+    var tg = doc.getElementById('v4TogetherView'); if (tg && !tg.hidden) return false;
+    var sv = doc.getElementById('v4SaldoView'); if (sv && !sv.hidden) return false;
+    return true;
+  }
+  function revertFirstTouch(id, undoBefore) {
+    A.v5CancelActive(id);
+    if (v5Stroke && v5Stroke.id === id) v5Stroke = null;
+    if (shapeTrack && shapeTrack.id === id) shapeTrack = null;
+    if (A.undoCount > undoBefore) {
+      skipRedo = true;
+      try { A.undo(); } finally { skipRedo = false; }
+    }
+    updateRedoBtn();
+  }
+  window.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'touch') return;
+    if (!gesturesAllowed()) return;
+    if (!paper.contains(e.target)) return;
+    if (touchPts.size === 0) {
+      tapInfo = { t0: performance.now(), count: 1, moved: false, firstId: e.pointerId, undoBefore: A.undoCount, reverted: false };
+      pinch = null;
+    }
+    touchPts.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY });
+    if (tapInfo) tapInfo.count = Math.max(tapInfo.count, touchPts.size);
+    if (touchPts.size === 2 && tapInfo && !pinch) {
+      if (!tapInfo.reverted) { revertFirstTouch(tapInfo.firstId, tapInfo.undoBefore); tapInfo.reverted = true; }
+      var ids = Array.from(touchPts.keys());
+      var a = touchPts.get(ids[0]), b = touchPts.get(ids[1]);
+      pinch = {
+        ids: [ids[0], ids[1]], d0: Math.max(24, Math.hypot(a.x - b.x, a.y - b.y)), z0: L.zoom,
+        px0: L.panX, py0: L.panY, mx0: (a.x + b.x) / 2, my0: (a.y + b.y) / 2
+      };
+    }
+  }, true);
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'touch') return;
+    var p = touchPts.get(e.pointerId); if (!p) return;
+    p.x = e.clientX; p.y = e.clientY;
+    if (tapInfo && !tapInfo.moved && Math.hypot(p.x - p.sx, p.y - p.sy) > 14) tapInfo.moved = true;
+    if (pinch && (pinch.ids[0] === e.pointerId || pinch.ids[1] === e.pointerId) && tapInfo) {
+      var a = touchPts.get(pinch.ids[0]), b = touchPts.get(pinch.ids[1]);
+      if (!a || !b) return;
+      var d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (Math.abs(d - pinch.d0) > 16) tapInfo.moved = true;
+      var mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      if (Math.hypot(mid.x - pinch.mx0, mid.y - pinch.my0) > 12) tapInfo.moved = true;
+      if (v5feat.zoom) {
+        var pcx = L.bx + L.bw / 2, pcy = L.by + L.bh / 2;
+        var u = (pinch.mx0 - pcx - pinch.px0) / pinch.z0;
+        var v = (pinch.my0 - pcy - pinch.py0) / pinch.z0;
+        var nz = clamp(pinch.z0 * d / pinch.d0, 1, 4);
+        L.zoom = nz; L.panX = mid.x - pcx - u * nz; L.panY = mid.y - pcy - v * nz;
+        clampPan(); applyView();
+        if (e.cancelable) e.preventDefault();
+      }
+    }
+  }, { capture: true, passive: false });
+  function onTouchEnd(e) {
+    if (e.pointerType !== 'touch') return;
+    if (!touchPts.has(e.pointerId)) return;
+    touchPts.delete(e.pointerId);
+    if (pinch && (pinch.ids[0] === e.pointerId || pinch.ids[1] === e.pointerId)) pinch = null;
+    if (touchPts.size === 0 && tapInfo) {
+      var t = tapInfo; tapInfo = null; pinch = null;
+      var dur = performance.now() - t.t0;
+      if (!t.moved && dur < 480 && t.count >= 2 && v5feat.gesture) {
+        if (t.count === 2) doUndoGesture();
+        else if (t.count >= 3) doRedoGesture();
+      }
+    }
+  }
+  window.addEventListener('pointerup', onTouchEnd, true);
+  window.addEventListener('pointercancel', onTouchEnd, true);
+
+  /* ============================================================
+     4) 특수 모드: 패턴 · 네온 · 그라데이션 · 밤 배경
+     ============================================================ */
+  var PATS = { drops: '💧 물방울', stars: '⭐ 별무늬', stripes: '〰️ 줄무늬', checks: '🏁 체크' };
+  function isPat(sp) { return typeof sp === 'string' && sp.indexOf('pat-') === 0 && !!PATS[sp.slice(4)]; }
+  var gradOn = false, pickColor2 = false, eyedropArmed = false;
+  var patCache = {};
+  function patternTile(kind, hex) {
+    var key = kind + '|' + hex;
+    if (patCache[key]) return patCache[key];
+    var c = doc.createElement('canvas'); c.width = 48; c.height = 48;
+    var x = c.getContext('2d');
+    var acc = lighten(hex, 0.66);
+    x.fillStyle = hex; x.fillRect(0, 0, 48, 48);
+    if (kind === 'stripes') {
+      x.strokeStyle = acc; x.lineWidth = 9;
+      for (var i = -48; i < 96; i += 24) { x.beginPath(); x.moveTo(i, 48); x.lineTo(i + 48, 0); x.stroke(); }
+    } else if (kind === 'checks') {
+      x.fillStyle = acc; x.fillRect(0, 0, 24, 24); x.fillRect(24, 24, 24, 24);
+    } else if (kind === 'drops') {
+      x.fillStyle = acc;
+      x.beginPath(); x.arc(24, 28, 9, 0, Math.PI * 2); x.fill();
+      x.beginPath(); x.moveTo(24, 6); x.quadraticCurveTo(34, 20, 24, 24); x.quadraticCurveTo(14, 20, 24, 6); x.fill();
+      x.fillStyle = lighten(hex, 0.88); x.beginPath(); x.arc(21, 26, 2.6, 0, Math.PI * 2); x.fill();
+    } else if (kind === 'stars') {
+      x.fillStyle = acc; starPath(x, 24, 24, 12, 5); x.fill();
+      x.fillStyle = '#ffffff'; starPath(x, 24, 24, 5, 2.2); x.fill();
+    }
+    patCache[key] = c;
+    return c;
+  }
+  function patColor(kind, px, py, hex) {
+    var base = hexToRgb(hex), acc = hexToRgb(lighten(hex, 0.66));
+    var tx = ((px % 48) + 48) % 48, ty = ((py % 48) + 48) % 48;
+    if (kind === 'stripes') { var s = (((px + py) % 24) + 24) % 24; return s < 9 ? acc : base; }
+    if (kind === 'checks') { return ((Math.floor(px / 24) + Math.floor(py / 24)) % 2 === 0) ? acc : base; }
+    if (kind === 'drops') {
+      var dx = tx - 24, dy = ty - 28, dd = Math.sqrt(dx * dx + dy * dy);
+      var inDrop = dd < 9.5 || (ty < 26 && ty > 6 && Math.abs(tx - 24) < (ty - 6) * 0.55 + 1);
+      return inDrop ? acc : base;
+    }
+    if (kind === 'stars') {
+      var ax = Math.abs(tx - 24), ay = Math.abs(ty - 24), d = ax + ay;
+      return (d < 11 || (ax < 2.6 && ay < 13) || (ay < 2.6 && ax < 13)) ? acc : base;
+    }
+    return base;
+  }
+  function starPath(ctx, cx, cy, R, r) {
+    ctx.beginPath();
+    for (var i = 0; i < 10; i++) {
+      var ang = -Math.PI / 2 + i * Math.PI / 5;
+      var rr = i % 2 === 0 ? R : r;
+      var x = cx + Math.cos(ang) * rr, y = cy + Math.sin(ang) * rr;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+  function nightOn() { return doc.body.classList.contains('v5-night'); }
+
+  // ---- v5 자체 스트로크 (패턴 붓 · 네온 야광펜) ----
+  var v5Stroke = null;
+  function v5PressureAlpha(e) {
+    if (!A.settings.pressureOpacity) return 1;
+    if (e && e.pointerType === 'pen') {
+      var p = e.pressure; if (!p && e.buttons) p = 0.5;
+      p = clamp(p, 0.05, 1);
+      return 0.15 + 0.85 * p;
+    }
+    return 1;
+  }
+  function startV5Stroke(e, pt) {
+    A.pushUndo();
+    var tool = A.state.tool, base = A.SIZES[A.state.sizeIdx].base;
+    var w = A.pressureWidth(e, base), alpha = v5PressureAlpha(e);
+    v5Stroke = { id: e.pointerId, tool: tool, prev: pt, baseW: base, alphaMul: alpha, colorHex: A.COLORS[A.state.colorIdx].c, special: A.state.special };
+    drawV5Seg(v5Stroke, pt, { x: pt.x + 0.5, y: pt.y + 0.5 }, w, alpha);
+    try { paint.setPointerCapture(e.pointerId); } catch (err) { /* synthetic */ }
+  }
+  function addV5Point(pt, e) {
+    if (!v5Stroke) return;
+    var prev = v5Stroke.prev;
+    if (Math.hypot(pt.x - prev.x, pt.y - prev.y) < 0.01) return;
+    var w = A.pressureWidth(e, v5Stroke.baseW), alpha = v5PressureAlpha(e);
+    drawV5Seg(v5Stroke, prev, pt, w, alpha);
+    v5Stroke.prev = pt;
+  }
+  function drawV5Seg(st, a, b, w, alpha) {
+    pctx.save();
+    pctx.lineCap = 'round'; pctx.lineJoin = 'round';
+    if (isPat(st.special)) {
+      var kind = st.special.slice(4);
+      var tile = patternTile(kind, st.colorHex);
+      var pat = pctx.createPattern(tile, 'repeat');
+      pctx.strokeStyle = pat || st.colorHex;
+      pctx.lineWidth = w;
+      pctx.globalAlpha = st.tool === 'crayon' ? Math.min(1, alpha * 0.92) : alpha;
+      pctx.beginPath(); pctx.moveTo(a.x, a.y); pctx.lineTo(b.x, b.y); pctx.stroke();
+    } else if (st.special === 'neon') {
+      var col = st.colorHex;
+      pctx.shadowColor = col; pctx.shadowBlur = Math.max(12, w * 1.7);
+      pctx.strokeStyle = col; pctx.lineWidth = w * 0.72;
+      pctx.globalAlpha = alpha * 0.92;
+      pctx.beginPath(); pctx.moveTo(a.x, a.y); pctx.lineTo(b.x, b.y); pctx.stroke();
+      pctx.shadowBlur = 0;
+      pctx.strokeStyle = lighten(col, 0.58);
+      pctx.lineWidth = Math.max(2, w * 0.34);
+      pctx.beginPath(); pctx.moveTo(a.x, a.y); pctx.lineTo(b.x, b.y); pctx.stroke();
+    }
+    pctx.restore();
+  }
+  window.addEventListener('pointermove', function (e) {
+    if (!v5Stroke || e.pointerId !== v5Stroke.id) return;
+    var evs = [e];
+    try { if (e.getCoalescedEvents) { var c = e.getCoalescedEvents(); if (c && c.length) evs = c; } } catch (err) { /* ignore */ }
+    for (var i = 0; i < evs.length; i++) {
+      var p = mapPt(evs[i].clientX, evs[i].clientY);
+      if (p) addV5Point(p, evs[i]);
+    }
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+  function endV5Stroke(e) {
+    if (!v5Stroke || e.pointerId !== v5Stroke.id) return;
+    v5Stroke = null;
+    if (A.tlCapture) A.tlCapture();
+  }
+  window.addEventListener('pointerup', endV5Stroke, true);
+  window.addEventListener('pointercancel', endV5Stroke, true);
+
+  /* ---- v5 물감통(패턴·그라데이션) 플러드 필 ---- */
+  function v5FloodFill(pt) {
+    var sx = Math.floor(pt.x), sy = Math.floor(pt.y);
+    if (sx < 1 || sy < 1 || sx >= W - 1 || sy >= H - 1) return;
+    var mask = A.lineMaskNow;
+    var seed = sy * W + sx;
+    if (mask[seed]) { A.snd.deny(); return; }
+    A.pushUndo();
+    var img = pctx.getImageData(0, 0, W, H), d = img.data;
+    var k0 = seed * 4, tEmpty = d[k0 + 3] < 128, tr = d[k0], tg = d[k0 + 1], tb = d[k0 + 2], tol = 30;
+    var filled = new Uint8Array(W * H);
+    function match(px, py) {
+      var id = py * W + px;
+      if (filled[id] || mask[id]) return false;
+      var k = id * 4;
+      if (tEmpty) return d[k + 3] < 128;
+      if (d[k + 3] < 128) return false;
+      return Math.abs(d[k] - tr) <= tol && Math.abs(d[k + 1] - tg) <= tol && Math.abs(d[k + 2] - tb) <= tol;
+    }
+    var stack = [sx, sy], minx = sx, maxx = sx, miny = sy, maxy = sy;
+    while (stack.length) {
+      var y = stack.pop(), x = stack.pop();
+      if (!match(x, y)) continue;
+      var xl = x; while (xl - 1 >= 0 && match(xl - 1, y)) xl--;
+      var xr = x; while (xr + 1 < W && match(xr + 1, y)) xr++;
+      for (var i = xl; i <= xr; i++) filled[y * W + i] = 1;
+      if (xl < minx) minx = xl; if (xr > maxx) maxx = xr; if (y < miny) miny = y; if (y > maxy) maxy = y;
+      for (var s = 0; s < 2; s++) {
+        var ny = s ? y - 1 : y + 1;
+        if (ny < 0 || ny >= H) continue;
+        var run = false;
+        for (var ix = xl; ix <= xr; ix++) {
+          var ok = match(ix, ny);
+          if (ok) { if (!run) { stack.push(ix, ny); run = true; } } else run = false;
+        }
+      }
+    }
+    var c1hex = A.COLORS[A.state.colorIdx].c;
+    var c1 = hexToRgb(c1hex), c2 = hexToRgb(store.grad2);
+    var bw = Math.max(1, maxx - minx), bh = Math.max(1, maxy - miny);
+    var pat = isPat(A.state.special) ? A.state.special.slice(4) : null;
+    var useGrad = !pat && gradOn && v5feat.neon;
+    function colorOf(px, py) {
+      if (pat) return patColor(pat, px, py, c1hex);
+      if (useGrad) {
+        var t = clamp(((px - minx) / bw + (py - miny) / bh) / 2, 0, 1);
+        return [Math.round(c1[0] + (c2[0] - c1[0]) * t), Math.round(c1[1] + (c2[1] - c1[1]) * t), Math.round(c1[2] + (c2[2] - c1[2]) * t)];
+      }
+      return c1;
+    }
+    function put(px, py) {
+      var k = (py * W + px) * 4, c = colorOf(px, py);
+      d[k] = c[0]; d[k + 1] = c[1]; d[k + 2] = c[2]; d[k + 3] = 255;
+    }
+    for (var yy = miny; yy <= maxy; yy++) {
+      var row = yy * W;
+      for (var xx = minx; xx <= maxx; xx++) if (filled[row + xx]) put(xx, yy);
+    }
+    // 선 안쪽 1px 확장 (틈새 방지)
+    for (var y3 = 1; y3 < H - 1; y3++) {
+      var r3 = y3 * W;
+      for (var x3 = 1; x3 < W - 1; x3++) {
+        var id3 = r3 + x3;
+        if (!filled[id3]) continue;
+        if (mask[id3 - 1]) put(x3 - 1, y3);
+        if (mask[id3 + 1]) put(x3 + 1, y3);
+        if (mask[id3 - W]) put(x3, y3 - 1);
+        if (mask[id3 + W]) put(x3, y3 + 1);
+      }
+    }
+    pctx.putImageData(img, 0, 0);
+    A.snd.fill();
+    if (A.tlCapture) A.tlCapture();
+  }
+
+  /* ============================================================
+     5) 🛡️ 경계 자석 — 붓질 시작 영역 마스크
+     ============================================================ */
+  function magnetActive() { return !!(v5feat.magnet && store.magnetOn); }
+  function v5Clip(pt) {
+    var mask = A.lineMaskNow;
+    var sx = Math.floor(pt.x), sy = Math.floor(pt.y);
+    if (sx < 0 || sy < 0 || sx >= W || sy >= H) return null;
+    var seed = sy * W + sx;
+    if (mask[seed]) {
+      var found = -1, bestD = 1e9;
+      for (var dy = -26; dy <= 26; dy++) {
+        for (var dx = -26; dx <= 26; dx++) {
+          var x = sx + dx, y = sy + dy;
+          if (x < 1 || y < 1 || x >= W - 1 || y >= H - 1) continue;
+          if (!mask[y * W + x]) { var dd = dx * dx + dy * dy; if (dd < bestD) { bestD = dd; found = y * W + x; } }
+        }
+      }
+      if (found < 0) return null;
+      seed = found;
+    }
+    var m = new Uint8Array(W * H);
+    var stack = new Int32Array(W * H); var sp = 0;
+    stack[sp++] = seed; m[seed] = 1;
+    while (sp) {
+      var p = stack[--sp], px = p % W, py = (p / W) | 0;
+      if (px > 0 && !m[p - 1] && !mask[p - 1]) { m[p - 1] = 1; stack[sp++] = p - 1; }
+      if (px < W - 1 && !m[p + 1] && !mask[p + 1]) { m[p + 1] = 1; stack[sp++] = p + 1; }
+      if (py > 0 && !m[p - W] && !mask[p - W]) { m[p - W] = 1; stack[sp++] = p - W; }
+      if (py < H - 1 && !m[p + W] && !mask[p + W]) { m[p + W] = 1; stack[sp++] = p + W; }
+    }
+    return m;
+  }
+
+  /* ============================================================
+     6) v5 포인터 다운 훅 (스포이드 · 패턴/그라데이션 채우기 · v5 스트로크)
+     ============================================================ */
+  window.__v5Down = function (e) {
+    if (touchPts.size >= 2) return true;
+    return v5PointerDown(e);
+  };
+  function v5PointerDown(e) {
+    var pt = mapPt(e.clientX, e.clientY);
+    if (eyedropArmed && v5feat.eyedrop) { if (pt) pickColorAt(pt); return true; }
+    var tool = A.state.tool, sp = A.state.special;
+    if (tool === 'fill' && (isPat(sp) || (gradOn && v5feat.neon))) { if (pt) v5FloodFill(pt); return true; }
+    if ((tool === 'pen' || tool === 'crayon') && ((isPat(sp) && v5feat.pattern) || (sp === 'neon' && v5feat.neon))) { if (pt) startV5Stroke(e, pt); return true; }
+    return false;
+  }
+
+  /* ============================================================
+     7) 🧪 스포이드 & 🎨 나만의 팔레트
+     ============================================================ */
+  var CUSTOM_IDX = A.COLORS.length;
+  A.COLORS.push({ name: '내 색', c: '#7c5cff' });
+  var customSw = mk('button', 'swatch v5-custom-swatch');
+  customSw.type = 'button'; customSw.dataset.i = String(CUSTOM_IDX);
+  customSw.title = '내 색 (스포이드·내 팔레트)'; customSw.setAttribute('aria-label', '내 색');
+  customSw.style.background = A.COLORS[CUSTOM_IDX].c;
+  customSw.addEventListener('click', function () {
+    A.state.colorIdx = CUSTOM_IDX; A.state.special = null; gradOn = false;
+    if (A.state.tool === 'eraser') A.state.tool = 'pen';
+    A.syncUI(); A.snd.click();
+  });
+  $('#palette').appendChild(customSw);
+
+  function setColorHex(hex) {
+    hex = String(hex).toLowerCase();
+    var rgb = hexToRgb(hex), best = -1, bd = 1e9;
+    for (var i = 0; i < A.COLORS.length; i++) {
+      if (i === CUSTOM_IDX) continue;
+      var r = hexToRgb(A.COLORS[i].c);
+      var dd = (r[0] - rgb[0]) * (r[0] - rgb[0]) + (r[1] - rgb[1]) * (r[1] - rgb[1]) + (r[2] - rgb[2]) * (r[2] - rgb[2]);
+      if (dd < bd) { bd = dd; best = i; }
+    }
+    if (best >= 0 && bd <= 42 * 42 * 2.2) { A.state.colorIdx = best; }
+    else { A.COLORS[CUSTOM_IDX].c = hex; customSw.style.background = hex; A.state.colorIdx = CUSTOM_IDX; }
+    A.state.special = null; gradOn = false;
+    if (A.state.tool === 'eraser') A.state.tool = 'pen';
+    A.syncUI();
+  }
+  function samplePixel(px, py) {
+    var x = clamp(Math.floor(px), 0, W - 1), y = clamp(Math.floor(py), 0, H - 1);
+    var c = doc.createElement('canvas'); c.width = 1; c.height = 1;
+    var cx = c.getContext('2d', { willReadFrequently: true });
+    cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, 1, 1);
+    cx.drawImage(paint, -x, -y);
+    cx.drawImage(lineCv, -x, -y);
+    var d = cx.getImageData(0, 0, 1, 1).data;
+    return rgbToHex(d[0], d[1], d[2]);
+  }
+  function pickColorAt(pt) {
+    var hex = samplePixel(pt.x, pt.y);
+    setColorHex(hex);
+    eyedropArmed = false; doc.body.classList.remove('v5-eyedrop');
+    A.showToast('🧪 색을 뽑았어요! ' + hex.toUpperCase(), 1800);
+    A.snd.sticker();
+    window.__v5.lastPicked = hex;
+    return hex;
+  }
+  function armEyedrop(on) {
+    if (!v5feat.eyedrop) return;
+    eyedropArmed = on === undefined ? !eyedropArmed : !!on;
+    doc.body.classList.toggle('v5-eyedrop', eyedropArmed);
+    A.syncUI();
+    if (eyedropArmed) A.showToast('🧪 색을 뽑을 곳을 도화지(또는 참고 그림)에서 콕 눌러 보세요!', 2400);
+  }
+  // 참고 미니창(PiP)에서도 색 뽑기
+  var pipCanvas = $('#pipCanvas');
+  if (pipCanvas) {
+    pipCanvas.addEventListener('pointerdown', function (e) {
+      if (!eyedropArmed || !v5feat.eyedrop) return;
+      var pip = $('#refPip'); if (!pip || pip.hidden) return;
+      var r = pipCanvas.getBoundingClientRect();
+      var x = Math.floor((e.clientX - r.left) / r.width * pipCanvas.width);
+      var y = Math.floor((e.clientY - r.top) / r.height * pipCanvas.height);
+      try {
+        var d = pipCanvas.getContext('2d').getImageData(clamp(x, 0, pipCanvas.width - 1), clamp(y, 0, pipCanvas.height - 1), 1, 1).data;
+        var hex = rgbToHex(d[0], d[1], d[2]);
+        setColorHex(hex); eyedropArmed = false; doc.body.classList.remove('v5-eyedrop');
+        A.showToast('🧪 참고 그림에서 색을 뽑았어요! ' + hex.toUpperCase(), 1800);
+        window.__v5.lastPicked = hex;
+      } catch (err) { /* ignore */ }
+      e.stopPropagation(); e.preventDefault();
+    }, true);
+  }
+  // 내 팔레트 모달
+  var palModal = mk('div', 'modal-backdrop', null); palModal.id = 'v5PaletteModal'; palModal.hidden = true;
+  palModal.innerHTML =
+    '<div class="modal-card v5-card pal-card">' +
+      '<div class="modal-head"><h2>🎨 나만의 팔레트</h2><p>좋아하는 색을 저장해 두고 콕 눌러서 바로 칠해요 · 이 기기에만 자동 저장</p></div>' +
+      '<div class="pal-row" id="v5PalCur"></div>' +
+      '<div class="v4-row"><button type="button" class="btn primary" id="v5PalAdd">＋ 지금 색 저장</button><button type="button" class="btn" id="v5PalArm">🧪 스포이드로 색 뽑기</button><span class="pal-empty" id="v5PalCount"></span></div>' +
+      '<div class="pal-row" id="v5PalList"></div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" id="v5PalClose">닫기</button></div>' +
+    '</div>';
+  doc.body.appendChild(palModal);
+  function renderPalette() {
+    var cur = $('#v5PalCur', palModal), list = $('#v5PalList', palModal);
+    cur.innerHTML = '';
+    var curHex = A.COLORS[A.state.colorIdx].c;
+    var sw = mk('button', 'pal-chip cur'); sw.type = 'button'; sw.style.background = curHex;
+    sw.title = '지금 고른 색 ' + curHex; sw.innerHTML = '<span style="font-size:10px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)">' + curHex.toUpperCase() + '</span>';
+    cur.appendChild(sw);
+    list.innerHTML = '';
+    if (!store.pal.length) { list.innerHTML = '<span class="pal-empty">아직 저장한 색이 없어요 — “＋ 지금 색 저장”을 눌러 보세요!</span>'; }
+    store.pal.forEach(function (hex, i) {
+      var b = mk('button', 'pal-chip'); b.type = 'button'; b.style.background = hex; b.title = hex;
+      b.addEventListener('click', function () { setColorHex(hex); renderPalette(); A.showToast('🎨 ' + hex.toUpperCase() + ' 색을 골랐어요!', 1400); A.snd.click(); });
+      var del = mk('button', 'pal-del', '×'); del.type = 'button'; del.title = '삭제';
+      del.addEventListener('click', function (ev) { ev.stopPropagation(); store.pal.splice(i, 1); v5Save(); renderPalette(); A.snd.undo(); });
+      b.appendChild(del); list.appendChild(b);
+    });
+    $('#v5PalCount', palModal).textContent = store.pal.length + '개 저장됨';
+  }
+  function openPalette() { renderPalette(); palModal.hidden = false; }
+  function closePalette() { palModal.hidden = true; }
+  $('#v5PalClose', palModal).addEventListener('click', closePalette);
+  palModal.addEventListener('click', function (e) { if (e.target === palModal) closePalette(); });
+  $('#v5PalAdd', palModal).addEventListener('click', function () {
+    var hex = A.COLORS[A.state.colorIdx].c.toLowerCase();
+    if (store.pal.indexOf(hex) < 0) { store.pal.unshift(hex); if (store.pal.length > 24) store.pal.pop(); v5Save(); }
+    renderPalette(); A.showToast('🎨 ' + hex.toUpperCase() + ' 색을 내 팔레트에 저장했어요!', 1600); A.snd.sticker();
+  });
+  $('#v5PalArm', palModal).addEventListener('click', function () { closePalette(); armEyedrop(true); });
+
+  /* ============================================================
+     8) 📐 도형 자동 반듯하게
+     ============================================================ */
+  var shapeOn = store.shapeOn;
+  var shapeTrack = null;
+  function shapeEnabled() { return !!(v5feat.autoshape && shapeOn); }
+  function isFreeSketchPage() {
+    var pg = A.pages[A.state.pageIndex];
+    if (!pg) return false;
+    if (pg.blank) return true;
+    if (pg.custom && !pg.base) return A.lineMaskCount < 12;
+    return false;
+  }
+  function trackShapeDown(e) {
+    if (!shapeEnabled() || v5Stroke) return;
+    var tool = A.state.tool;
+    if (tool !== 'pen' && tool !== 'crayon') return;
+    if (isPat(A.state.special) || A.state.special === 'neon') return;
+    if (A.settings.symmetryMode && A.settings.symmetryMode !== 'off') return;
+    if (!isFreeSketchPage()) return;
+    var pt = mapPt(e.clientX, e.clientY); if (!pt) return;
+    shapeTrack = { id: e.pointerId, pts: [pt], color: A.COLORS[A.state.colorIdx].c, tool: tool, special: A.state.special };
+  }
+  function trackShapeMove(e) {
+    if (!shapeTrack || e.pointerId !== shapeTrack.id) return;
+    var pt = mapPt(e.clientX, e.clientY); if (pt) shapeTrack.pts.push(pt);
+  }
+  function trackShapeUp(e) {
+    if (!shapeTrack || e.pointerId !== shapeTrack.id) return;
+    var tr = shapeTrack; shapeTrack = null;
+    try { trySnapShape(tr); } catch (err) { console.warn('[v5] shape snap', err); }
+  }
+  paint.addEventListener('pointerdown', trackShapeDown);
+  paint.addEventListener('pointermove', trackShapeMove);
+  paint.addEventListener('pointerup', trackShapeUp);
+  paint.addEventListener('pointercancel', function (e) { if (shapeTrack && e.pointerId === shapeTrack.id) shapeTrack = null; });
+
+  function simplifyDP(pts, eps) {
+    if (pts.length < 3) return pts.slice();
+    function rec(a, b) {
+      var maxD = 0, idx = -1, ax = pts[a].x, ay = pts[a].y, bx = pts[b].x, by = pts[b].y;
+      var dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1;
+      for (var i = a + 1; i < b; i++) {
+        var d = Math.abs((pts[i].x - ax) * dy - (pts[i].y - ay) * dx) / len;
+        if (d > maxD) { maxD = d; idx = i; }
+      }
+      if (maxD > eps && idx > 0) return rec(a, idx).concat(rec(idx, b).slice(1));
+      return [pts[a], pts[b]];
+    }
+    return rec(0, pts.length - 1);
+  }
+  function resampleClosed(pts, N) {
+    var p = pts.slice();
+    if (p.length > 2) { var a = p[0], b = p[p.length - 1]; if (Math.hypot(a.x - b.x, a.y - b.y) < 4) p.pop(); }
+    var m = p.length; if (m < 3) return p;
+    var seg = [0];
+    for (var i = 1; i <= m; i++) { var q0 = p[i - 1], q1 = p[i % m]; seg.push(seg[i - 1] + Math.hypot(q1.x - q0.x, q1.y - q0.y)); }
+    var total = seg[seg.length - 1] || 1;
+    var out = [], j = 0;
+    for (var k = 0; k < N; k++) {
+      var d = total * k / N;
+      while (j < m - 1 && seg[j + 1] < d) j++;
+      var t = (d - seg[j]) / Math.max(1e-6, seg[j + 1] - seg[j]);
+      var a2 = p[j], b2 = p[(j + 1) % m];
+      out.push({ x: a2.x + (b2.x - a2.x) * t, y: a2.y + (b2.y - a2.y) * t });
+    }
+    return out;
+  }
+  function countCorners(cl, k) {
+    var N = cl.length, flags = [];
+    for (var i = 0; i < N; i++) {
+      var a = cl[(i - k + N) % N], b = cl[i], c = cl[(i + k) % N];
+      var v1x = b.x - a.x, v1y = b.y - a.y, v2x = c.x - b.x, v2y = c.y - b.y;
+      var l1 = Math.hypot(v1x, v1y) || 1, l2 = Math.hypot(v2x, v2y) || 1;
+      var cosv = clamp((v1x * v2x + v1y * v2y) / (l1 * l2), -1, 1);
+      flags.push(Math.acos(cosv) > 0.62);
+    }
+    var n = 0;
+    for (var j2 = 0; j2 < N; j2++) if (flags[j2] && !flags[(j2 - 1 + N) % N]) n++;
+    return n;
+  }
+  function analyzeStroke(pts) {
+    if (!pts || pts.length < 2) return null;
+    var minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9, len = 0;
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+      if (p.x < minx) minx = p.x; if (p.x > maxx) maxx = p.x;
+      if (p.y < miny) miny = p.y; if (p.y > maxy) maxy = p.y;
+      if (i) len += Math.hypot(p.x - pts[i - 1].x, p.y - pts[i - 1].y);
+    }
+    var bw = maxx - minx, bh = maxy - miny, dim = Math.max(bw, bh);
+    if (dim < 50 || len < 90) return null;
+    var chord = Math.hypot(pts[pts.length - 1].x - pts[0].x, pts[pts.length - 1].y - pts[0].y);
+    var closed = chord < 0.3 * dim && len > 1.7 * dim;
+    if (!closed) {
+      if (chord / len > 0.9 && chord > 100) return { kind: 'line', p0: pts[0], p1: pts[pts.length - 1] };
+      return null;
+    }
+    var cx = (minx + maxx) / 2, cy = (miny + maxy) / 2;
+    var rs = pts.map(function (p) { return Math.hypot(p.x - cx, p.y - cy); });
+    var mean = 0; for (i = 0; i < rs.length; i++) mean += rs[i]; mean /= rs.length;
+    var varr = 0; for (i = 0; i < rs.length; i++) varr += (rs[i] - mean) * (rs[i] - mean);
+    var circ = Math.sqrt(varr / rs.length) / (mean || 1);
+    var near = 0, tolE = 0.07 * dim;
+    for (i = 0; i < pts.length; i++) {
+      var q = pts[i];
+      var de = Math.min(Math.abs(q.x - minx), Math.abs(q.x - maxx), Math.abs(q.y - miny), Math.abs(q.y - maxy));
+      if (de < tolE) near++;
+    }
+    var nearFrac = near / pts.length;
+    // 닫힌 꾅적을 균등 재샘플 → 꾁짓점 수 · 중심 반지름 프로파일
+    var cl = resampleClosed(pts, 96);
+    var corners = countCorners(cl, 4);
+    var prof = cl.map(function (p2) { return Math.hypot(p2.x - cx, p2.y - cy); });
+    var rmax = Math.max.apply(null, prof);
+    var hi = prof.map(function (v) { return v > 0.8 * rmax; });
+    var peaks = 0;
+    if (hi.every(function (b) { return b; })) peaks = 1;
+    else { for (var t = 0; t < hi.length; t++) if (hi[t] && !hi[(t - 1 + hi.length) % hi.length]) peaks++; }
+    // 1) 별 : 5갈래 봉우리
+    if (peaks === 5 && circ > 0.12) return { kind: 'star', cx: cx, cy: cy, R: rmax };
+    // 2) 사각형 : 꾁짓점 4개 · 점들이 bbox 테두리 가까이
+    if (corners >= 3 && corners <= 5 && nearFrac > 0.8) return { kind: 'rect', x: minx, y: miny, w: bw, h: bh };
+    // 3) 하트 : 위 가운데가 쏙 들어가고 아래가 뾰족
+    var cTop = 1e9, lobeTop = 1e9;
+    for (i = 0; i < pts.length; i++) {
+      var q2 = pts[i], nx = (q2.x - cx) / (bw || 1);
+      if (Math.abs(nx) < 0.12) cTop = Math.min(cTop, q2.y);
+      if (Math.abs(nx) > 0.15 && Math.abs(nx) < 0.9) lobeTop = Math.min(lobeTop, q2.y);
+    }
+    var bot = pts.reduce(function (m, p) { return p.y > m.y ? p : m; }, pts[0]);
+    if (cTop - lobeTop > 0.04 * bh && Math.abs(bot.x - cx) < 0.16 * bw && circ > 0.12) return { kind: 'heart', x: minx, y: miny, w: bw, h: bh };
+    // 4) 동그라미/타원
+    if (circ < 0.22) return { kind: 'ellipse', cx: cx, cy: cy, rx: bw / 2, ry: bh / 2 };
+    return null;
+  }
+  function strokeSnapPath(ctx, pts, close) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    if (close) ctx.closePath();
+  }
+  function shapeToPoints(sh) {
+    var pts = [], i, a;
+    if (sh.kind === 'line') return [sh.p0, sh.p1];
+    if (sh.kind === 'ellipse') {
+      for (i = 0; i <= 96; i++) { a = i / 96 * Math.PI * 2; pts.push({ x: sh.cx + Math.cos(a) * sh.rx, y: sh.cy + Math.sin(a) * sh.ry }); }
+      return pts;
+    }
+    if (sh.kind === 'rect') {
+      var x = sh.x, y = sh.y, w = sh.w, h = sh.h, r = Math.min(w, h) * 0.06;
+      var corners = [[x + r, y], [x + w - r, y], [x + w, y + r], [x + w, y + h - r], [x + w - r, y + h], [x + r, y + h], [x, y + h - r], [x, y + r], [x + r, y]];
+      return corners;
+    }
+    if (sh.kind === 'star') {
+      for (i = 0; i <= 10; i++) { a = -Math.PI / 2 + i * Math.PI / 5; var rr = i % 2 === 0 ? sh.R : sh.R * 0.45; pts.push({ x: sh.cx + Math.cos(a) * rr, y: sh.cy + Math.sin(a) * rr }); }
+      return pts;
+    }
+    if (sh.kind === 'heart') {
+      var hcx = sh.x + sh.w / 2, hw = sh.w / 2, hh = sh.h;
+      for (i = 0; i <= 100; i++) {
+        var t = i / 100 * Math.PI * 2;
+        var hx = 16 * Math.pow(Math.sin(t), 3);
+        var hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        pts.push({ x: hcx + hx / 32 * hw * 1.08, y: sh.y + sh.h * 0.5 + (hy - 2.5) / 30 * hh * 1.1 });
+      }
+      return pts;
+    }
+    return pts;
+  }
+  function trySnapShape(tr) {
+    var sh = analyzeStroke(tr.pts);
+    if (!sh) return false;
+    // 원래 획 되돌리고 반듯한 도형으로 다시 그리기
+    skipRedo = true;
+    try { A.undo(); } finally { skipRedo = false; }
+    A.pushUndo();
+    var pts = shapeToPoints(sh);
+    var base = A.SIZES[A.state.sizeIdx].base;
+    var w = base * 0.9;
+    var close = sh.kind !== 'line';
+    if (tr.tool === 'crayon') {
+      var act = { colorHex: tr.color, special: tr.special, tool: 'crayon' };
+      for (var i = 1; i < pts.length; i++) A.crayonSeg(pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y, w, act, 1);
+    } else {
+      pctx.save();
+      pctx.lineCap = 'round'; pctx.lineJoin = 'round';
+      pctx.strokeStyle = tr.color; pctx.lineWidth = w; pctx.globalAlpha = 1;
+      strokeSnapPath(pctx, pts, close);
+      pctx.stroke();
+      pctx.restore();
+    }
+    if (A.tlCapture) A.tlCapture();
+    A.snd.sticker();
+    var names = { line: '직선', ellipse: '동그라미', rect: '네모', star: '별', heart: '하트' };
+    A.showToast('📐 삐뚤빼뚤 → 반듯한 ' + (names[sh.kind] || '도형') + '로 보정했어요!', 1700);
+    window.__v5.lastShape = sh.kind;
+    return true;
+  }
+
+  /* ============================================================
+     9) DOM 주입: v5 버튼 · 특수 팝오버 · 설정 섹션 · 드로어 버튼
+     ============================================================ */
+  // 9-1) 왼쪽 툴바 토글: 🧲 자석 · 📐 도형
+  var magnetBtn = mk('button', 'tool-btn extra v5-toggle', '<span class="ico">🧲</span><span>자석</span>');
+  magnetBtn.type = 'button'; magnetBtn.id = 'v5MagnetBtn'; magnetBtn.title = '경계 자석: 선 밖으로 안 나가게 칠하기';
+  magnetBtn.addEventListener('click', function () { setMagnet(!store.magnetOn); A.snd.click(); });
+  toolbar.appendChild(magnetBtn);
+  var shapeBtn = mk('button', 'tool-btn extra v5-toggle', '<span class="ico">📐</span><span>도형</span>');
+  shapeBtn.type = 'button'; shapeBtn.id = 'v5ShapeBtn'; shapeBtn.title = '삐뚤빼뚤 도형 반듯하게 (빈 도화지 자유 스케치)';
+  shapeBtn.addEventListener('click', function () { setShape(!shapeOn); A.snd.click(); });
+  toolbar.appendChild(shapeBtn);
+  function setMagnet(on) {
+    store.magnetOn = !!on; v5Save();
+    if (typeof A.setFeature === 'function') A.setFeature('helper', !!on, true);
+    A.showToast(store.magnetOn ? '🛡️ 경계 자석 켜짐 — 선 밖으로 안 나가게 칠해요!' : '🛡️ 경계 자석 꺼짐', 1700);
+    A.syncUI();
+  }
+  function setShape(on) {
+    shapeOn = !!on; store.shapeOn = shapeOn; v5Save();
+    A.showToast(shapeOn ? '📐 도형 반듯하게 켜짐 — 빈 도화지에 동그라미·하트·별을 그려 보세요!' : '📐 도형 반듯하게 꺼짐', 1900);
+    A.syncUI();
+  }
+
+  // 9-2) v5 놀이 버튼 그룹
+  var v5Group = mk('section', 'tool-group v5-group', null);
+  v5Group.id = 'v5Group';
+  v5Group.innerHTML =
+    '<div class="group-head"><span>🎁 v5 놀이</span><span class="cur-color">NEW</span></div>' +
+    '<div class="v5-grid">' +
+      '<button type="button" id="v5PuzzleBtn" class="action-btn v5-btn puzzle" title="내 그림 퍼즐 놀이 (4·9·16조각)">🧩 퍼즐</button>' +
+      '<button type="button" id="v5CardBtn" class="action-btn v5-btn card" title="편지 카드 만들기 (가족 전송용 PNG)">💌 카드</button>' +
+      '<button type="button" id="v5ExpoBtn" class="action-btn v5-btn expo" title="월별 성장 전시관 · 두 그림 나란히 비교">🏛️ 전시관</button>' +
+      '<button type="button" id="v5EyeBtn" class="action-btn v5-btn" title="사진 스포이드: 도화지·참고 그림에서 색 뽑기">🧪 스포이드</button>' +
+      '<button type="button" id="v5PaletteBtn" class="action-btn v5-btn" title="나만의 팔레트: 좋아하는 색 저장">🎨 내팔레트</button>' +
+      '<button type="button" id="v5RedoBtn" class="action-btn v5-btn disabled" title="다시하기 (3손가락 톡)">↪ 다시하기</button>' +
+    '</div>';
+  var actionGroup = toolsPanel.querySelector('.action-group');
+  if (actionGroup) toolsPanel.insertBefore(v5Group, actionGroup); else toolsPanel.appendChild(v5Group);
+
+  // 9-3) 줌 바
+  var zoomBar = mk('div', 'tool-group v5-zoom', null);
+  zoomBar.id = 'v5ZoomBar';
+  zoomBar.innerHTML =
+    '<button type="button" id="v5ZoomIn" class="v5-mini" title="확대">＋</button>' +
+    '<button type="button" id="v5ZoomOut" class="v5-mini" title="축소">−</button>' +
+    '<button type="button" id="v5ZoomFit" class="v5-mini" title="맞춤 (100%)">맞춤</button>' +
+    '<button type="button" id="v5RotBtn" class="v5-mini" title="도화지 방향 바꾸기 (세로)">🔄</button>' +
+    '<span id="v5ZoomPct">100%</span>';
+  toolsPanel.appendChild(zoomBar);
+  zoomPct = $('#v5ZoomPct');
+  $('#v5ZoomIn').addEventListener('click', function () { if (!v5feat.zoom) return; zoomIn(); A.snd.click(); });
+  $('#v5ZoomOut').addEventListener('click', function () { if (!v5feat.zoom) return; zoomOut(); A.snd.click(); });
+  $('#v5ZoomFit').addEventListener('click', function () { zoomFit(); A.snd.click(); });
+  $('#v5RotBtn').addEventListener('click', function () { toggleRotate(); A.snd.click(); });
+
+  // 9-4) ✨ 특수 버튼 + 팝오버
+  var palGroup = $('#palette').closest('.tool-group');
+  var specialBtn = mk('button', null, '✨ 특수·패턴');
+  specialBtn.type = 'button'; specialBtn.id = 'v5SpecialBtn'; specialBtn.title = '특수 펜 · 패턴 · 네온 · 스티커';
+  var specialWrap = mk('div', 'tool-group v5-special-wrap', null);
+  specialWrap.appendChild(specialBtn);
+  if (palGroup && palGroup.parentNode) palGroup.parentNode.insertBefore(specialWrap, palGroup.nextSibling);
+
+  var specialPop = mk('div', null, null);
+  specialPop.id = 'v5SpecialPop'; specialPop.hidden = true;
+  specialPop.innerHTML =
+    '<div class="v5-pop-head"><b>✨ 특수 · 패턴 · 스티커</b><button type="button" id="v5SpecialClose" title="닫기">✕</button></div>' +
+    '<div class="v5-pop-sec"><div class="v5-pop-label">✨ 특수 펜</div><div class="v5-pop-row" id="v5SpecRowHost"></div></div>' +
+    '<div class="v5-pop-sec"><div class="v5-pop-label">🎨 마법 패턴 (붓 + 물감통)</div><div class="v5-pop-row">' +
+      '<button type="button" class="special-btn v5-pat-btn" data-pat="drops">💧 물방울</button>' +
+      '<button type="button" class="special-btn v5-pat-btn" data-pat="stars">⭐ 별무늬</button>' +
+      '<button type="button" class="special-btn v5-pat-btn" data-pat="stripes">〰️ 줄무늬</button>' +
+      '<button type="button" class="special-btn v5-pat-btn" data-pat="checks">🏁 체크</button>' +
+    '</div></div>' +
+    '<div class="v5-pop-sec"><div class="v5-pop-label">🌟 네온 · 그라데이션 · 밤 배경</div><div class="v5-pop-row">' +
+      '<button type="button" class="special-btn" id="v5NeonBtn">🌟 야광펜</button>' +
+      '<button type="button" class="special-btn" id="v5GradBtn">🌈 그라데이션</button>' +
+      '<button type="button" class="special-btn" id="v5NightBtn">🌙 밤 배경</button>' +
+    '</div>' +
+    '<div class="v5-grad-row" id="v5GradRow" hidden>' +
+      '<span class="v5-gchip" id="v5GradChip1"><i></i>색1</span>→' +
+      '<button type="button" class="v5-gchip" id="v5GradChip2"><i></i><span>색2 · 탭해서 고르기</span></button>' +
+    '</div></div>' +
+    '<div class="v5-pop-sec"><div class="v5-pop-label">🌟 스티커 도장</div><div id="v5StickerHost"></div></div>';
+  doc.body.appendChild(specialPop);
+  var specRow = $('#specialRow');
+  if (specRow) $('#v5SpecRowHost', specialPop).appendChild(specRow);
+  var stickerGroup = $('#stickerGroup');
+  if (stickerGroup) $('#v5StickerHost', specialPop).appendChild(stickerGroup);
+
+  function openSpecial() { specialPop.hidden = false; }
+  function closeSpecial() { specialPop.hidden = true; }
+  specialBtn.addEventListener('click', function () { if (specialPop.hidden) openSpecial(); else closeSpecial(); A.snd.click(); });
+  $('#v5SpecialClose', specialPop).addEventListener('click', closeSpecial);
+  doc.addEventListener('pointerdown', function (e) {
+    if (specialPop.hidden) return;
+    if (specialPop.contains(e.target) || specialBtn.contains(e.target)) return;
+    if (paper.contains(e.target)) closeSpecial();
+  }, true);
+  $$('.v5-pat-btn', specialPop).forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!v5feat.pattern) { A.showToast('✨ 패턴 기능이 꺼져 있어요'); return; }
+      var sp = 'pat-' + b.dataset.pat;
+      setSpecial(A.state.special === sp ? null : sp);
+    });
+  });
+  $('#v5NeonBtn', specialPop).addEventListener('click', function () {
+    if (!v5feat.neon) { A.showToast('🌟 네온 기능이 꺼져 있어요'); return; }
+    setSpecial(A.state.special === 'neon' ? null : 'neon');
+  });
+  $('#v5GradBtn', specialPop).addEventListener('click', function () {
+    if (!v5feat.neon) { A.showToast('🌟 그라데이션 기능이 꺼져 있어요'); return; }
+    gradOn = !gradOn;
+    if (gradOn) { if (A.state.special) A.state.special = null; if (A.state.tool !== 'fill') A.state.tool = 'fill'; A.showToast('🌈 그라데이션 물감통! 영역을 콕 누르면 두 색이 부드럽게 섞여요', 2400); }
+    A.syncUI(); A.snd.click();
+  });
+  $('#v5NightBtn', specialPop).addEventListener('click', function () {
+    if (!v5feat.neon) { A.showToast('🌟 밤 배경 기능이 꺼져 있어요'); return; }
+    store.night = !store.night; v5Save();
+    doc.body.classList.toggle('v5-night', store.night);
+    A.showToast(store.night ? '🌙 밤 배경! 야광펜으로 반짝반짝 그려 보세요' : '☀️ 낮 배경으로 돌아왔어요', 1800);
+    A.syncUI(); A.snd.click();
+  });
+  $('#v5GradChip2', specialPop).addEventListener('click', function () {
+    pickColor2 = !pickColor2;
+    $('#v5GradChip2').classList.toggle('arm', pickColor2);
+    if (pickColor2) A.showToast('🌈 색2로 쓸 물감을 팔레트에서 콕 골라 주세요!', 2000);
+  });
+  function setGrad2(hex) { store.grad2 = hex; v5Save(); pickColor2 = false; var c2 = $('#v5GradChip2'); if (c2) { c2.classList.remove('arm'); c2.querySelector('i').style.background = hex; } A.syncUI(); }
+  $('#palette').addEventListener('click', function (e) {
+    var sw = e.target.closest ? e.target.closest('.swatch') : null;
+    if (!sw) return;
+    var idx = +sw.dataset.i;
+    if (pickColor2) {
+      e.stopPropagation(); e.preventDefault();
+      if (idx === CUSTOM_IDX) return;
+      setGrad2(A.COLORS[idx].c);
+      A.showToast('🌈 그라데이션 색2 = ' + A.COLORS[idx].c.toUpperCase(), 1600);
+      return;
+    }
+    // 패턴·야광펜은 색을 골라도 특수 모드를 유지한다 (패턴 색만 바뀜)
+    var sp = A.state.special;
+    if (isPat(sp) || sp === 'neon') {
+      e.stopPropagation(); e.preventDefault();
+      A.state.colorIdx = idx;
+      if (A.state.tool === 'eraser') A.state.tool = 'pen';
+      A.syncUI(); A.snd.click();
+    }
+  }, true);
+
+  function setSpecial(sp) {
+    A.state.special = sp || null;
+    if (sp) gradOn = false;
+    if (sp === 'neon' && A.state.tool === 'fill') A.state.tool = 'pen';
+    A.syncUI(); A.snd.click();
+  }
+
+  // 9-5) 설정 모달: v5 새 기능 14가지 섹션
+  var settingsCard = $('#settingsModal .settings-card');
+  var v5SetSection = mk('div', 'set-section', null);
+  v5SetSection.id = 'v5SetSection';
+  v5SetSection.innerHTML =
+    '<div class="v5-set-label"><span class="v5-pill">v5</span> 새 기능 14가지 <span class="v4-set-hint">각각 ON/OFF · 이 기기에 자동 저장</span></div>' +
+    '<div class="v5-feat-grid" id="v5FeatGrid"></div>' +
+    '<div class="feat-row" id="v5EyeRow" style="margin-top:2px">' +
+      '<span class="v4-set-hint">👀 눈 휴식 시간</span>' +
+      '<span class="seg-v3 mini" id="v5EyeSeg"><button type="button" data-min="20">20분</button><button type="button" data-min="30">30분</button></span>' +
+      '<span class="v5-eye-state" id="v5EyeState">꺼짐</span>' +
+    '</div>';
+  if (settingsCard) {
+    var v4sec = $('#v4SetSection');
+    if (v4sec && v4sec.parentNode) v4sec.parentNode.insertBefore(v5SetSection, v4sec.nextSibling);
+    else { var mh = settingsCard.querySelector('.modal-head'); if (mh && mh.nextSibling) settingsCard.insertBefore(v5SetSection, mh.nextSibling); else settingsCard.appendChild(v5SetSection); }
+  }
+  var v5FeatGrid = $('#v5FeatGrid');
+  V5_FEATS.forEach(function (f) {
+    var btn = mk('button', 'feat-toggle' + (f.wide ? ' wide' : ''), null);
+    btn.type = 'button'; btn.dataset.v5feat = f.id; btn.setAttribute('role', 'switch');
+    btn.innerHTML = '<span class="feat-ico">' + f.ico + '</span>' +
+      '<span class="feat-txt"><b>' + f.name + '</b><small>' + f.desc + '</small></span>' +
+      '<span class="switch-track"><span class="switch-knob"></span></span>';
+    btn.addEventListener('click', function () { toggleV5Feat(f.id); A.snd.click(); });
+    v5FeatGrid.appendChild(btn);
+  });
+  function toggleV5Feat(id) {
+    if (id === 'eyerest') {
+      if (!v5feat.eyerest) { v5feat.eyerest = true; Eye.start(store.eyeMin); }
+      else { v5feat.eyerest = false; Eye.stop(); }
+    } else v5feat[id] = !v5feat[id];
+    v5Save(); applyV5Feats();
+    var f = V5_FEATS.filter(function (x) { return x.id === id; })[0];
+    if (f) A.showToast(f.ico + ' ' + f.name + ' ' + (v5feat[id] ? '켜짐!' : '꺼짐'), 1500);
+  }
+  function syncV5Settings() {
+    $$('#v5FeatGrid .feat-toggle').forEach(function (b) {
+      var on = !!v5feat[b.dataset.v5feat];
+      b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    $$('#v5EyeSeg button').forEach(function (b) { b.classList.toggle('active', +b.dataset.min === store.eyeMin); });
+    var st = $('#v5EyeState'); if (st) st.textContent = Eye.on ? ('켜짐 · ' + Eye.min + '분') : '꺼짐';
+  }
+  $$('#v5EyeSeg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      store.eyeMin = +b.dataset.min; v5Save();
+      if (Eye.on) Eye.start(store.eyeMin);
+      syncV5Settings(); A.snd.click();
+      A.showToast('👀 눈 휴식 시간: ' + store.eyeMin + '분', 1500);
+    });
+  });
+  var sBtnEl = $('#settingsBtn');
+  if (sBtnEl) sBtnEl.addEventListener('click', function () { setTimeout(function () { syncV5Settings(); }, 0); });
+
+  function applyV5Feats() {
+    var b = doc.body;
+    V5_FEATS.forEach(function (f) { b.classList.toggle('v5-off-' + f.id, !v5feat[f.id]); });
+    if (!v5feat.night) { /* handled by store.night */ }
+    if (!v5feat.pattern && isPat(A.state.special)) A.state.special = null;
+    if (!v5feat.neon) { if (A.state.special === 'neon') A.state.special = null; gradOn = false; }
+    if (!v5feat.magnet) store.magnetOn = store.magnetOn; // 마스크는 magnetActive()에서 판단
+    if (!v5feat.eyerest && Eye.on) Eye.stop();
+    doc.body.classList.toggle('v5-night', store.night);
+    syncV5Settings();
+    if (typeof A.fitPaper === 'function') A.fitPaper();
+    A.syncUI();
+  }
+
+  /* ============================================================
+     10) ⚡ 원본 그대로 바로 올리기 · ⬜ 빈 도화지
+     ============================================================ */
+  function composeFit(src, sw, sh) {
+    var cv = doc.createElement('canvas'); cv.width = W; cv.height = H;
+    var x = cv.getContext('2d', { willReadFrequently: true });
+    x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, H);
+    var s = Math.min(W / sw, H / sh);
+    var dw = Math.max(1, Math.round(sw * s)), dh = Math.max(1, Math.round(sh * s));
+    try { x.imageSmoothingQuality = 'high'; x.drawImage(src, Math.round((W - dw) / 2), Math.round((H - dh) / 2), dw, dh); } catch (e) { /* ignore */ }
+    return cv;
+  }
+  function shortName(n) { n = String(n || '원본'); return n.length > 14 ? n.slice(0, 13) + '…' : n; }
+  function addBasePage(baseData, name) {
+    var empty = new ImageData(W, H);
+    var n = A.pages.filter(function (p) { return p.custom; }).length + 1;
+    var pg = { id: 'base' + Date.now(), name: '⚡ ' + shortName(name || ('원본 ' + n)), emoji: '⚡', custom: true, base: true, lineData: empty, baseImage: baseData };
+    A.pages.push(pg);
+    A.selectPage(A.pages.length - 1);
+    A.showToast('⚡ 원본 그대로 도화지에 바로 올렸어요! 위에 그리거나 스티커를 붙여 보세요', 2800);
+    A.snd.sticker();
+    return pg;
+  }
+  function addBlankPage() {
+    var empty = new ImageData(W, H);
+    var pg = { id: 'blank' + Date.now(), name: '⬜ 빈 도화지', emoji: '⬜', custom: true, blank: true, lineData: empty };
+    A.pages.push(pg);
+    A.selectPage(A.pages.length - 1);
+    A.showToast('⬜ 빈 도화지! 자유롭게 그리고 📐 도형으로 반듯하게도 해 봐요', 2400);
+    A.snd.sticker();
+    return pg;
+  }
+  window.__v5PageBase = function (pg) {
+    if (!pg) return;
+    if (pg.base && pg.baseImage) {
+      pctx.putImageData(pg.baseImage, 0, 0);
+      // 원본 그림의 어두운 윤곽을 물감통 경계로 사용
+      var d = pg.baseImage.data, m = new Uint8Array(W * H);
+      for (var i = 0, j = 0; i < W * H; i++, j += 4) {
+        var lum = d[j] * 0.299 + d[j + 1] * 0.587 + d[j + 2] * 0.114;
+        if (lum < 105) m[i] = 1;
+      }
+      var out = new Uint8Array(W * H);
+      for (var y = 1; y < H - 1; y++) {
+        var row = y * W;
+        for (var x = 1; x < W - 1; x++) {
+          var id = row + x;
+          if (m[id] || m[id - 1] || m[id + 1] || m[id - W] || m[id + W]) out[id] = 1;
+        }
+      }
+      for (var x2 = 0; x2 < W; x2++) { out[x2] = 1; out[(H - 1) * W + x2] = 1; }
+      for (var y2 = 0; y2 < H; y2++) { out[y2 * W] = 1; out[y2 * W + W - 1] = 1; }
+      A.v5SetLineMask(out);
+    }
+  };
+  window.__v5Thumb = function (pg) {
+    var c = doc.createElement('canvas'); c.width = 160; c.height = 120;
+    var x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#ffffff'; x.fillRect(0, 0, 160, 120);
+    var tmp = doc.createElement('canvas'); tmp.width = W; tmp.height = H;
+    tmp.getContext('2d', { willReadFrequently: true }).putImageData(pg.base ? pg.baseImage : pg.lineData, 0, 0);
+    x.drawImage(tmp, 0, 0, 160, 120);
+    return c;
+  };
+  function placeOriginalCanvas(src, name) {
+    var sw = src.width || src.naturalWidth, sh = src.height || src.naturalHeight;
+    if (!sw || !sh) { A.showToast('이미지를 읽지 못했어요 😢'); return; }
+    var cv = composeFit(src, sw, sh);
+    addBasePage(cv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H), name);
+  }
+  var v5Direct = {
+    mode: false,
+    handle: function (file) {
+      if (!v5feat.direct) return false;
+      var ext = (String(file.name || '').split('.').pop() || '').toLowerCase();
+      if (ext === 'pdf' || file.type === 'application/pdf') return false; // PDF는 페이지 고른 뒤 pickPdfPage 훅에서 처리
+      v5Direct.mode = false;
+      (async function () {
+        try {
+          var dec = await A.decodeImageFile(file);
+          var src = dec.img || dec.canvas;
+          var w = dec.w || (dec.img && (dec.img.width || dec.img.naturalWidth)) || (dec.canvas && dec.canvas.width);
+          var h = dec.h || (dec.img && (dec.img.height || dec.img.naturalHeight)) || (dec.canvas && dec.canvas.height);
+          if (src) placeOriginalCanvas(src, file.name); else A.showToast('이미지를 읽지 못했어요 😢');
+        } catch (err) { A.showDecodeError(err, file); }
+      })();
+      return true;
+    },
+    takePdf: function (cv, name) {
+      if (!v5feat.direct || !v5Direct.mode) return false;
+      v5Direct.mode = false;
+      placeOriginalCanvas(cv, name);
+      return true;
+    }
+  };
+  window.__v5Direct = v5Direct;
+
+  // 드로어에 버튼 추가
+  var addPageBtn = $('#addPageBtn');
+  var drawer = $('#pagesPanel');
+  var directBtn = mk('button', 'add-page-btn v5-direct-btn', '<span class="add-ico">⚡</span><span class="add-txt"><b>원본 그대로 바로 올리기</b><small>선화 변환 없이 즉시 도화지로</small></span>');
+  directBtn.type = 'button'; directBtn.id = 'v5DirectBtn'; directBtn.title = '색 빼기·선화 변환 없이 업로드한 이미지·PDF를 원본 그대로 도화지에 바로 배치';
+  var blankBtn = mk('button', 'add-page-btn v5-blank-btn', '<span class="add-ico">⬜</span><span class="add-txt"><b>빈 도화지</b><small>자유 스케치 · 도형 보정</small></span>');
+  blankBtn.type = 'button'; blankBtn.id = 'v5BlankPageBtn'; blankBtn.title = '빈 도화지 추가 — 자유롭게 그리고 도형을 반듯하게';
+  if (addPageBtn && drawer) {
+    drawer.insertBefore(directBtn, addPageBtn.nextSibling);
+    drawer.insertBefore(blankBtn, directBtn.nextSibling);
+  }
+  var directInput = mk('input'); directInput.type = 'file'; directInput.id = 'v5DirectFileInput'; directInput.hidden = true;
+  directInput.accept = '.pdf,.jpg,.jpeg,.jfif,.pjp,.pjpeg,.png,.apng,.bmp,.ico,.cur,.webp,.gif,.svg,.avif,.tif,.tiff,.heic,.heif,application/pdf,image/jpeg,image/png,image/apng,image/bmp,image/x-icon,image/vnd.microsoft.icon,image/webp,image/gif,image/svg+xml,image/avif,image/tiff,image/heic,image/heif';
+  doc.body.appendChild(directInput);
+  directBtn.addEventListener('click', function () {
+    if (!v5feat.direct) { A.showToast('⚡ 원본 그대로 올리기 기능이 꺼져 있어요'); return; }
+    closeDrawerSafe();
+    v5Direct.mode = true; directInput.value = ''; directInput.click(); A.snd.click();
+  });
+  directInput.addEventListener('change', function () {
+    var f = directInput.files && directInput.files[0]; directInput.value = '';
+    if (!f) { v5Direct.mode = false; return; }
+    A.handleFileForUpload(f);
+  });
+  blankBtn.addEventListener('click', function () { closeDrawerSafe(); addBlankPage(); });
+  function closeDrawerSafe() { try { A.closeDrawer(); } catch (e) {} }
+  var pdfCloseBtn = $('#pdfClose');
+  if (pdfCloseBtn) pdfCloseBtn.addEventListener('click', function () { v5Direct.mode = false; });
+  var pdfModalEl = $('#pdfModal');
+  if (pdfModalEl) pdfModalEl.addEventListener('click', function (e) { if (e.target === pdfModalEl) v5Direct.mode = false; });
+  // 일반 "＋ 내 도안"은 변환 모달 경로
+  if (addPageBtn) addPageBtn.addEventListener('click', function () { v5Direct.mode = false; }, true);
+  // 업로드 모달: ⚡ 원본 그대로 바로 올리기 버튼
+  var uploadActions = $('#uploadModal .v3-actions');
+  if (uploadActions) {
+    var upDirect = mk('button', 'btn', '⚡ 원본 그대로 바로 올리기');
+    upDirect.type = 'button'; upDirect.id = 'v5UploadDirectBtn'; upDirect.title = '지금 불러온 이미지를 색 빼기 없이 원본 그대로 도화지에 바로 배치';
+    uploadActions.insertBefore(upDirect, $('#uploadCancel'));
+    upDirect.addEventListener('click', function () {
+      if (!v5feat.direct) return;
+      var oc = A.upload && A.upload.originalCanvas;
+      if (!oc) { A.showToast('불러온 이미지가 없어요'); return; }
+      var data = oc.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H);
+      var nm = (A.upload.source && A.upload.source.name) || '원본';
+      A.closeUploadModal();
+      addBasePage(data, nm);
+    });
+  }
+
+  /* ============================================================
+     11) 🧩 내 그림 퍼즐 놀이
+     ============================================================ */
+  function compositeArt(w, h) {
+    var c = doc.createElement('canvas'); c.width = w || W; c.height = h || H;
+    var x = c.getContext('2d');
+    x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height);
+    x.drawImage(paint, 0, 0, c.width, c.height);
+    x.drawImage(lineCv, 0, 0, c.width, c.height);
+    return c;
+  }
+  var puz = { n: 2, order: [], sel: null, solved: false, dataUrl: '', moves: 0 };
+  var puzModal = mk('div', 'modal-backdrop', null); puzModal.id = 'v5PuzzleModal'; puzModal.hidden = true;
+  puzModal.innerHTML =
+    '<div class="modal-card v5-card puzzle-card">' +
+      '<div class="modal-head"><h2>🧩 내 그림 퍼즐 놀이 <span class="v3-badge">오프라인</span></h2><p>조각을 탭하거나 드래그해서 제자리에 맞춰 보세요 · 다 맞추면 폭죽이 터져요!</p></div>' +
+      '<div class="puzzle-bar">' +
+        '<div class="seg-v3" id="v5PuzSeg"><button type="button" data-n="2" class="active">4조각 (2×2)</button><button type="button" data-n="3">9조각 (3×3)</button><button type="button" data-n="4">16조각 (4×4)</button></div>' +
+        '<button type="button" class="btn" id="v5PuzShuffle">🔀 섞기</button>' +
+        '<button type="button" class="btn ghost" id="v5PuzGhost">👁 원본 보기</button>' +
+        '<span class="spacer"></span><span class="puzzle-msg" id="v5PuzMsg">조각을 골라 보세요</span>' +
+      '</div>' +
+      '<div class="puzzle-stage"><div id="v5PuzzleBoard"></div></div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" id="v5PuzClose">닫기</button></div>' +
+    '</div>';
+  doc.body.appendChild(puzModal);
+  var puzBoard = $('#v5PuzzleBoard', puzModal);
+  function puzSolved() { for (var i = 0; i < puz.order.length; i++) if (puz.order[i] !== i) return false; return true; }
+  function puzShuffle() {
+    var n2 = puz.n * puz.n;
+    var arr = []; for (var i = 0; i < n2; i++) arr.push(i);
+    for (var k = 0; k < 40; k++) { for (var j = arr.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)); var t = arr[j]; arr[j] = arr[r]; arr[r] = t; } if (!arr.every(function (v, idx) { return v === idx; })) break; }
+    puz.order = arr; puz.solved = false; puz.sel = null; puz.moves = 0;
+    puzRender();
+  }
+  function puzRender() {
+    var n = puz.n;
+    puzBoard.style.gridTemplateColumns = 'repeat(' + n + ', 1fr)';
+    puzBoard.style.gridTemplateRows = 'repeat(' + n + ', 1fr)';
+    puzBoard.classList.toggle('ghost', false);
+    puzBoard.style.setProperty('--ghost', 'url("' + puz.dataUrl + '")');
+    puzBoard.innerHTML = '';
+    for (var pos = 0; pos < n * n; pos++) {
+      var tile = puz.order[pos];
+      var col = tile % n, row = Math.floor(tile / n);
+      var b = mk('button', 'v5-tile'); b.type = 'button'; b.dataset.pos = String(pos);
+      b.style.backgroundImage = 'url("' + puz.dataUrl + '")';
+      b.style.backgroundSize = (n * 100) + '% ' + (n * 100) + '%';
+      b.style.backgroundPosition = (n === 1 ? 0 : col / (n - 1) * 100) + '% ' + (row / (n - 1) * 100) + '%';
+      if (puz.sel === pos) b.classList.add('sel');
+      if (tile === pos) b.classList.add('ok');
+      b.addEventListener('pointerdown', puzTileDown);
+      b.addEventListener('pointerup', puzTileUp);
+      puzBoard.appendChild(b);
+    }
+  }
+  var puzDragFrom = null;
+  function puzTileDown(e) {
+    var pos = +this.dataset.pos;
+    if (puz.sel === null) { puz.sel = pos; puzDragFrom = pos; }
+    else if (puz.sel !== pos) { puzDragFrom = puz.sel; }
+    puzRender();
+    e.preventDefault();
+  }
+  function puzTileUp(e) {
+    if (puzDragFrom === null) return;
+    var el = doc.elementFromPoint(e.clientX, e.clientY);
+    var tile = el && el.closest ? el.closest('.v5-tile') : null;
+    var to = tile ? +tile.dataset.pos : +this.dataset.pos;
+    var from = puzDragFrom; puzDragFrom = null;
+    if (to !== from) puzSwap(from, to); else { puz.sel = from; puzRender(); }
+  }
+  function puzSwap(a, b) {
+    var t = puz.order[a]; puz.order[a] = puz.order[b]; puz.order[b] = t;
+    puz.sel = null; puz.moves++;
+    puzRender();
+    if (puzSolved() && !puz.solved) {
+      puz.solved = true;
+      $('#v5PuzMsg', puzModal).textContent = '🎉 퍼즐 완성! (' + puz.moves + '번 만에!)';
+      A.snd.sticker();
+      setTimeout(function () { try { A.celebrate({ text: '🧩 퍼즐 완성! 짝짝짝! 👏' }); } catch (e) {} }, 200);
+      window.__v5.lastPuzzleSolved = true;
+    } else {
+      $('#v5PuzMsg', puzModal).textContent = puz.sel === null ? '조각 ' + puz.moves + '번 옮김' : '다른 조각을 골라 보세요';
+    }
+  }
+  function openPuzzle() {
+    if (!v5feat.puzzle) { A.showToast('🧩 퍼즐 기능이 꺼져 있어요'); return; }
+    var cv = compositeArt(600, 450);
+    puz.dataUrl = cv.toDataURL('image/jpeg', 0.86);
+    puz.n = 2; puzShuffle();
+    $$('#v5PuzSeg button', puzModal).forEach(function (b) { b.classList.toggle('active', +b.dataset.n === puz.n); });
+    $('#v5PuzMsg', puzModal).textContent = '조각을 골라 보세요';
+    puzModal.hidden = false;
+  }
+  function closePuzzle() { puzModal.hidden = true; }
+  $('#v5PuzClose', puzModal).addEventListener('click', closePuzzle);
+  puzModal.addEventListener('click', function (e) { if (e.target === puzModal) closePuzzle(); });
+  $$('#v5PuzSeg button', puzModal).forEach(function (b) {
+    b.addEventListener('click', function () {
+      puz.n = +b.dataset.n;
+      $$('#v5PuzSeg button', puzModal).forEach(function (x) { x.classList.toggle('active', x === b); });
+      puzShuffle(); A.snd.click();
+    });
+  });
+  $('#v5PuzShuffle', puzModal).addEventListener('click', function () { puzShuffle(); A.snd.click(); $('#v5PuzMsg', puzModal).textContent = '조각을 골라 보세요'; });
+  $('#v5PuzGhost', puzModal).addEventListener('click', function () { puzBoard.classList.toggle('ghost'); A.snd.click(); });
+
+  /* ============================================================
+     12) 💌 편지 카드 만들기
+     ============================================================ */
+  var cardState = { text: '할머니 메리 크리스마스!', sticker: '💝', style: 'pink' };
+  var CARD_STK = ['💝', '🎄', '⭐', '❄️', '🌸', '🦋', '🐱', '🎂'];
+  var cardModal = mk('div', 'modal-backdrop', null); cardModal.id = 'v5CardModal'; cardModal.hidden = true;
+  cardModal.innerHTML =
+    '<div class="modal-card v5-card card-card">' +
+      '<div class="modal-head"><h2>💌 편지 카드 만들기 <span class="v3-badge">PNG 카드</span></h2><p>완성작에 파스텔 테두리와 한 줄 문구·스티커를 넣어 가족에게 보낼 카드로 저장해요</p></div>' +
+      '<div class="card-wrap">' +
+        '<div class="card-preview-box"><canvas id="v5CardPreview" width="432" height="540"></canvas></div>' +
+        '<div class="card-form">' +
+          '<div class="v4-field"><label for="v5CardText">💬 한 줄 문구</label><input type="text" id="v5CardText" maxlength="40" placeholder="할머니 메리 크리스마스!"></div>' +
+          '<div class="v4-field"><label>🌟 스티커</label><div class="card-stk-row" id="v5CardStk"></div></div>' +
+          '<div class="v4-field"><label>🎨 카드 테두리</label><div class="card-style-row" id="v5CardStyle">' +
+            '<button type="button" data-st="pink">🎀 핑크</button><button type="button" data-st="rainbow">🌈 무지개</button><button type="button" data-st="gold">⭐ 골드</button>' +
+          '</div></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" id="v5CardClose">닫기</button><button type="button" class="btn primary" id="v5CardSave">💌 PNG 카드로 저장</button></div>' +
+    '</div>';
+  doc.body.appendChild(cardModal);
+  var cardPreview = $('#v5CardPreview', cardModal);
+  var cardStkRow = $('#v5CardStk', cardModal);
+  CARD_STK.forEach(function (em) {
+    var b = mk('button', null, em); b.type = 'button'; b.dataset.em = em;
+    b.addEventListener('click', function () { cardState.sticker = em; syncCardUI(); drawCard(); A.snd.click(); });
+    cardStkRow.appendChild(b);
+  });
+  $$('#v5CardStyle button', cardModal).forEach(function (b) {
+    b.addEventListener('click', function () { cardState.style = b.dataset.st; syncCardUI(); drawCard(); A.snd.click(); });
+  });
+  var cardTextInput = $('#v5CardText', cardModal);
+  cardTextInput.addEventListener('input', function () { cardState.text = cardTextInput.value; drawCard(); });
+  function syncCardUI() {
+    $$('#v5CardStk button', cardModal).forEach(function (b) { b.classList.toggle('on', b.dataset.em === cardState.sticker); });
+    $$('#v5CardStyle button', cardModal).forEach(function (b) { b.classList.toggle('on', b.dataset.st === cardState.style); });
+  }
+  function wrapCanvasText2(c, text, maxW, maxLines) {
+    // 띄어쓰기 기준 줄바꿈 (최대 maxLines 줄, 넘치면 말줄임)
+    var words = String(text).split(' ');
+    var lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var test = cur ? (cur + ' ' + words[i]) : words[i];
+      if (c.measureText(test).width <= maxW || !cur) cur = test;
+      else { lines.push(cur); cur = words[i]; }
+    }
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].slice(0, Math.max(1, lines[maxLines - 1].length - 1)) + '…'; }
+    return lines;
+  }
+  function drawCard() {
+    var CW = 1080, CH = 1350;
+    var cv = doc.createElement('canvas'); cv.width = CW; cv.height = CH;
+    var c = cv.getContext('2d');
+    var stl = cardState.style;
+    var bg = c.createLinearGradient(0, 0, CW, CH);
+    if (stl === 'pink') { bg.addColorStop(0, '#fff3f8'); bg.addColorStop(0.5, '#ffe0ec'); bg.addColorStop(1, '#ffd0e2'); }
+    else if (stl === 'rainbow') { bg.addColorStop(0, '#ffe9ef'); bg.addColorStop(0.28, '#fff5da'); bg.addColorStop(0.55, '#e6fbf1'); bg.addColorStop(0.78, '#e3f0ff'); bg.addColorStop(1, '#f1e6ff'); }
+    else { bg.addColorStop(0, '#fffbf0'); bg.addColorStop(0.55, '#fff2c9'); bg.addColorStop(1, '#ffe1b0'); }
+    c.fillStyle = bg; c.fillRect(0, 0, CW, CH);
+    // 도트 패턴
+    c.fillStyle = stl === 'gold' ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.6)';
+    for (var y = 22; y < CH; y += 38) for (var x = (Math.round(y / 38) % 2 ? 24 : 43); x < CW; x += 38) { c.beginPath(); c.arc(x, y, 2.6, 0, Math.PI * 2); c.fill(); }
+    // 테두리
+    var rg = c.createLinearGradient(0, 0, CW, CH);
+    if (stl === 'pink') { rg.addColorStop(0, '#ffc4da'); rg.addColorStop(0.5, '#f07fa8'); rg.addColorStop(1, '#ffd8e7'); }
+    else if (stl === 'rainbow') { rg.addColorStop(0, '#ff9a8b'); rg.addColorStop(0.25, '#ffd36e'); rg.addColorStop(0.5, '#7fd8a8'); rg.addColorStop(0.75, '#7fb6f0'); rg.addColorStop(1, '#b79bf5'); }
+    else { rg.addColorStop(0, '#ffe08a'); rg.addColorStop(0.5, '#f0b23c'); rg.addColorStop(1, '#fff0b8'); }
+    c.strokeStyle = rg; c.lineWidth = 18; roundRectC(c, 26, 26, CW - 52, CH - 52, 46); c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 4; roundRectC(c, 42, 42, CW - 84, CH - 84, 36); c.stroke();
+    // 그림 액자
+    var ax = 96, ay = 118, aw = CW - 192, ah = Math.round(aw * 0.75); // 4:3
+    c.save(); c.shadowColor = 'rgba(170,90,125,.32)'; c.shadowBlur = 30; c.shadowOffsetY = 12;
+    c.fillStyle = '#ffffff'; roundRectC(c, ax, ay, aw, ah, 30); c.fill(); c.restore();
+    c.save(); roundRectC(c, ax + 14, ay + 14, aw - 28, ah - 28, 20); c.clip();
+    c.fillStyle = '#ffffff'; c.fillRect(ax + 14, ay + 14, aw - 28, ah - 28);
+    c.drawImage(paint, ax + 14, ay + 14, aw - 28, ah - 28);
+    c.drawImage(lineCv, ax + 14, ay + 14, aw - 28, ah - 28);
+    c.restore();
+    c.strokeStyle = stl === 'gold' ? '#f0c25a' : (stl === 'rainbow' ? '#ffb6c8' : '#f3c0d4'); c.lineWidth = 4; roundRectC(c, ax + 14, ay + 14, aw - 28, ah - 28, 20); c.stroke();
+    // 문구 (자동 폰트 크기 · 최대 2줄)
+    var msg = String(cardState.text || '').trim() || '사랑해요!';
+    var fs = 78;
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    var lines;
+    for (; fs >= 40; fs -= 4) {
+      c.font = '900 ' + fs + 'px ' + KFONT;
+      lines = wrapCanvasText2(c, msg, CW - 220, 2);
+      var longest = 0; lines.forEach(function (l) { longest = Math.max(longest, c.measureText(l).width); });
+      if (lines.length <= 2 && longest <= CW - 200) break;
+    }
+    c.fillStyle = stl === 'gold' ? '#7a5314' : '#5b3148';
+    var ty = ay + ah + 112;
+    for (var li = 0; li < lines.length; li++) c.fillText(lines[li], CW / 2, ty + li * (fs + 10));
+    // 서명 · 날짜
+    c.font = '800 30px ' + KFONT; c.fillStyle = stl === 'gold' ? '#a07a2e' : '#b55478';
+    c.fillText('─ 문서율이 마음으로 그렸어요 ─ ' + todayStr(), CW / 2, CH - 96);
+    // 스티커
+    c.font = '86px sans-serif';
+    var stk = cardState.sticker;
+    var spots = [[92, 92, -0.2], [CW - 92, 92, 0.2], [92, CH - 190, 0.15], [CW - 92, CH - 190, -0.15], [CW - 150, ay + ah + 40, 0.1]];
+    for (var si = 0; si < spots.length; si++) {
+      c.save(); c.translate(spots[si][0], spots[si][1]); c.rotate(spots[si][2]);
+      c.fillText(si % 2 === 0 ? stk : (si === 3 ? CARD_STK[(CARD_STK.indexOf(stk) + 1) % CARD_STK.length] : stk), 0, 0);
+      c.restore();
+    }
+    // 미리보기 캔버스로 축소 복사
+    var pc = cardPreview.getContext('2d');
+    pc.clearRect(0, 0, cardPreview.width, cardPreview.height);
+    pc.drawImage(cv, 0, 0, cardPreview.width, cardPreview.height);
+    return cv;
+  }
+  function roundRectC(c, x, y, w, h, r) {
+    c.beginPath(); c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+  }
+  function openCard() {
+    if (!v5feat.card) { A.showToast('💌 편지 카드 기능이 꺼져 있어요'); return; }
+    cardTextInput.value = cardState.text;
+    syncCardUI(); drawCard();
+    cardModal.hidden = false;
+  }
+  function closeCard() { cardModal.hidden = true; }
+  $('#v5CardClose', cardModal).addEventListener('click', closeCard);
+  cardModal.addEventListener('click', function (e) { if (e.target === cardModal) closeCard(); });
+  function saveCard() {
+    var cv = drawCard();
+    cv.toBlob(function (blob) {
+      if (!blob) { A.showToast('카드를 만들지 못했어요 😢'); return; }
+      window.__v5.lastCard = { blob: blob, size: blob.size, dataUrl: cv.toDataURL('image/png') };
+      downloadBlob(blob, '문서율_편지카드.png');
+      A.showToast('💌 편지 카드를 저장했어요! 가족에게 보내 보세요', 2400);
+      A.snd.sticker();
+    }, 'image/png');
+  }
+  $('#v5CardSave', cardModal).addEventListener('click', saveCard);
+
+  /* ============================================================
+     13) 🏛️ 월별 성장 전시관
+     ============================================================ */
+  var expoSel = [];
+  var expoModal = mk('div', 'modal-backdrop', null); expoModal.id = 'v5ExpoModal'; expoModal.hidden = true;
+  expoModal.innerHTML =
+    '<div class="modal-card v5-card expo-card">' +
+      '<div class="modal-head"><h2>🏛️ 월별 성장 전시관 <span class="v3-badge">성장 비교</span></h2><p>갤러리에 모은 액자를 월별로 전시해요 · 두 그림을 골라 나란히 비교해 보세요 (<span id="v5ExpoCount">0개</span>)</p></div>' +
+      '<div class="expo-body" id="v5ExpoBody"></div>' +
+      '<div class="expo-compare" id="v5ExpoCompare" hidden></div>' +
+      '<div class="modal-actions"><button type="button" class="btn ghost" id="v5ExpoClose">닫기</button></div>' +
+    '</div>';
+  doc.body.appendChild(expoModal);
+  function monthKeyOf(item) {
+    var m = /(\d{4})\D+(\d{1,2})/.exec(item.date || '');
+    if (m) return { y: +m[1], mo: +m[2], key: m[1] + '년 ' + (+m[2]) + '월' };
+    return { y: 0, mo: 0, key: '언젠가' };
+  }
+  function renderExpo() {
+    var list = A.galleryLoad() || [];
+    var cnt = $('#v5ExpoCount', expoModal); if (cnt) cnt.textContent = list.length + '개';
+    var body = $('#v5ExpoBody', expoModal);
+    body.innerHTML = '';
+    if (!list.length) {
+      body.innerHTML = '<div class="expo-empty">아직 전시할 액자가 없어요.<br>🖼️ 액자 버튼으로 지금 그림을 저장하면 여기에 월별로 전시돼요!</div>';
+    } else {
+      var groups = {};
+      list.forEach(function (it) { var mk2 = monthKeyOf(it); (groups[mk2.key] = groups[mk2.key] || { y: mk2.y, mo: mk2.mo, items: [] }).items.push(it); });
+      var keys = Object.keys(groups).sort(function (a, b) { return (groups[b].y - groups[a].y) || (groups[b].mo - groups[a].mo); });
+      keys.forEach(function (k) {
+        var g = groups[k];
+        var sec = mk('div', 'expo-month');
+        sec.innerHTML = '<div class="expo-month-head">🗓️ ' + k + ' <small>' + g.items.length + '점</small></div>';
+        var grid = mk('div', 'expo-grid');
+        g.items.forEach(function (it) {
+          var card = mk('div', 'expo-item' + (expoSel.indexOf(it.id) >= 0 ? ' sel' : ''));
+          card.dataset.id = it.id;
+          card.innerHTML = '<img src="' + it.dataUrl + '" alt="' + (it.title || '작품') + '"><div class="expo-cap">' + (it.title || '문서율의 작품') + '</div><div class="expo-date">' + (it.date || '') + '</div>';
+          card.addEventListener('click', function () {
+            var idx = expoSel.indexOf(it.id);
+            if (idx >= 0) expoSel.splice(idx, 1);
+            else { expoSel.push(it.id); if (expoSel.length > 2) expoSel.shift(); }
+            renderExpo(); A.snd.click();
+          });
+          grid.appendChild(card);
+        });
+        sec.appendChild(grid); body.appendChild(sec);
+      });
+    }
+    var cmp = $('#v5ExpoCompare', expoModal);
+    var picked = expoSel.map(function (id) { return list.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
+    if (picked.length === 2) {
+      cmp.hidden = false;
+      cmp.innerHTML =
+        '<div class="expo-compare-head">👀 나란히 비교 <span class="spacer"></span><button type="button" id="v5ExpoClear">선택 해제</button></div>' +
+        '<div class="expo-compare-row">' +
+          '<figure><img src="' + picked[0].dataUrl + '" alt="그림 1"><figcaption>' + (picked[0].date || '') + ' · ' + (picked[0].title || '작품') + '</figcaption></figure>' +
+          '<div class="expo-vs">↔️</div>' +
+          '<figure><img src="' + picked[1].dataUrl + '" alt="그림 2"><figcaption>' + (picked[1].date || '') + ' · ' + (picked[1].title || '작품') + '</figcaption></figure>' +
+        '</div>';
+      $('#v5ExpoClear', cmp).addEventListener('click', function () { expoSel = []; renderExpo(); });
+    } else {
+      cmp.hidden = true; cmp.innerHTML = '';
+    }
+  }
+  function openExpo() {
+    if (!v5feat.expo) { A.showToast('🏛️ 전시관 기능이 꺼져 있어요'); return; }
+    expoSel = []; renderExpo(); expoModal.hidden = false;
+  }
+  function closeExpo() { expoModal.hidden = true; }
+  $('#v5ExpoClose', expoModal).addEventListener('click', closeExpo);
+  expoModal.addEventListener('click', function (e) { if (e.target === expoModal) closeExpo(); });
+
+  /* ============================================================
+     14) 👀 눈 휴식 타이머
+     ============================================================ */
+  var eyeOverlay = mk('div', null, null); eyeOverlay.id = 'v5EyeRest'; eyeOverlay.hidden = true;
+  eyeOverlay.innerHTML =
+    '<div class="eye-card">' +
+      '<div class="eye-avatar"><img id="v5EyeAvatar" alt="문서율"></div>' +
+      '<h2>눈 깜빡깜빡! 잠깐 쉬고 오자!</h2>' +
+      '<p id="v5EyeMsg">서율아, 오래 열심히 그렸어요. 눈을 감고 잠깐 쉬어 볼까요?</p>' +
+      '<div class="eye-btns">' +
+        '<button type="button" class="btn primary" id="v5EyeExtend">😌 5분 더 그릴래요</button>' +
+        '<button type="button" class="btn" id="v5EyeDone">✅ 다 쉬었어요!</button>' +
+        '<button type="button" class="btn ghost" id="v5EyeOff">⏹ 오늘은 그만</button>' +
+      '</div>' +
+    '</div>';
+  doc.body.appendChild(eyeOverlay);
+  var Eye = {
+    on: false, min: store.eyeMin, endAt: 0, shown: false, timer: 0,
+    start: function (min) {
+      Eye.min = min || store.eyeMin; Eye.endAt = Date.now() + Eye.min * 60000; Eye.shown = false; Eye.on = true;
+      syncV5Settings(); v5Save();
+      if (!Eye.timer) Eye.timer = setInterval(Eye.tick, 1000);
+    },
+    stop: function () { Eye.on = false; Eye.endAt = 0; Eye.shown = false; eyeOverlay.hidden = true; if (Eye.timer) { clearInterval(Eye.timer); Eye.timer = 0; } syncV5Settings(); },
+    tick: function () { if (Eye.on && Eye.endAt && !Eye.shown && Date.now() >= Eye.endAt) showEyeRest(); },
+    extend: function () { Eye.endAt = Date.now() + 5 * 60000; Eye.shown = false; eyeOverlay.hidden = true; v5Save(); A.showToast('😌 5분 더 그려요!', 1500); },
+    done: function () { Eye.endAt = Date.now() + Eye.min * 60000; Eye.shown = false; eyeOverlay.hidden = true; A.showToast('✅ 다시 시작해요!', 1500); },
+    remaining: function () { return Eye.on ? Math.max(0, Eye.endAt - Date.now()) : 0; }
+  };
+  function showEyeRest() {
+    Eye.shown = true;
+    var img = $('#v5EyeAvatar', eyeOverlay); if (img) img.src = A.settings.face;
+    var msg = $('#v5EyeMsg', eyeOverlay); if (msg) msg.textContent = Eye.min + '분 동안 열심히 그렸어요. 눈을 감고 10초만 쉬었다 오자!';
+    eyeOverlay.hidden = false;
+    A.snd.sticker();
+  }
+  $('#v5EyeExtend', eyeOverlay).addEventListener('click', function () { Eye.extend(); });
+  $('#v5EyeDone', eyeOverlay).addEventListener('click', function () { Eye.done(); });
+  $('#v5EyeOff', eyeOverlay).addEventListener('click', function () { v5feat.eyerest = false; Eye.stop(); v5Save(); syncV5Settings(); applyV5Feats(); A.showToast('👀 눈 휴식 타이머를 껐어요', 1500); });
+  if (v5feat.eyerest) Eye.start(store.eyeMin);
+
+  /* ============================================================
+     15) 버튼 바인딩
+     ============================================================ */
+  $('#v5PuzzleBtn').addEventListener('click', openPuzzle);
+  $('#v5CardBtn').addEventListener('click', openCard);
+  $('#v5ExpoBtn').addEventListener('click', openExpo);
+  $('#v5EyeBtn').addEventListener('click', function () { if (!v5feat.eyedrop) { A.showToast('🧪 스포이드 기능이 꺼져 있어요'); return; } armEyedrop(); });
+  $('#v5PaletteBtn').addEventListener('click', function () { if (!v5feat.eyedrop) return; openPalette(); });
+  $('#v5RedoBtn').addEventListener('click', function () { if (redo()) { A.showToast('↪ 다시 했어요!', 1300); A.snd.click(); } });
+  // ← 두 번째 되돌리기 버튼(왼쪽 툴바/상단에 추가하지 않고 우측 v5 그리드에 재시도 버튼으로 동작)
+
+  window.__v5Sync = function () {
+    var sp = A.state.special;
+    if (typeof A.isFeat === 'function') {
+      var h = A.isFeat('helper');
+      if (h !== store.magnetOn) { store.magnetOn = h; v5Save(); }
+    }
+    var cn = $('#colorName');
+    if (cn) {
+      if (isPat(sp)) cn.textContent = PATS[sp.slice(4)];
+      else if (sp === 'neon') cn.textContent = '🌟 야광펜';
+    }
+    $$('.v5-pat-btn').forEach(function (b) { b.classList.toggle('active', sp === 'pat-' + b.dataset.pat); });
+    var nb = $('#v5NeonBtn'); if (nb) nb.classList.toggle('on', sp === 'neon');
+    var gb = $('#v5GradBtn'); if (gb) gb.classList.toggle('on', gradOn);
+    var ntb = $('#v5NightBtn'); if (ntb) ntb.classList.toggle('on', store.night);
+    var spb = $('#v5SpecialBtn'); if (spb) spb.classList.toggle('active', !!(isPat(sp) || sp === 'neon' || gradOn));
+    var gr = $('#v5GradRow'); if (gr) gr.hidden = !gradOn;
+    var c1 = $('#v5GradChip1'); if (c1) c1.querySelector('i').style.background = A.COLORS[A.state.colorIdx].c;
+    var c2 = $('#v5GradChip2'); if (c2) c2.querySelector('i').style.background = store.grad2;
+    var mb = $('#v5MagnetBtn'); if (mb) { mb.classList.toggle('on', magnetActive()); mb.setAttribute('aria-pressed', magnetActive() ? 'true' : 'false'); }
+    var sb = $('#v5ShapeBtn'); if (sb) { sb.classList.toggle('on', !!(v5feat.autoshape && shapeOn)); sb.setAttribute('aria-pressed', (v5feat.autoshape && shapeOn) ? 'true' : 'false'); }
+    var eb = $('#v5EyeBtn'); if (eb) eb.classList.toggle('on', eyedropArmed);
+    updateRedoBtn();
+  };
+
+  /* ============================================================
+     16) 초기화 · 리사이즈 · 테스트 핸들
+     ============================================================ */
+  window.addEventListener('resize', function () { fitPaper(); });
+  window.addEventListener('orientationchange', function () { setTimeout(fitPaper, 150); });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { fitPaper(); });
+
+  applyV5Feats();
+  fitPaper();
+
+  window.__v5 = {
+    feat: v5feat, on: v5on, toggle: toggleV5Feat, apply: applyV5Feats,
+    fitPaper: fitPaper, layout: L,
+    zoom: { in: zoomIn, out: zoomOut, fit: zoomFit, set: setZoom, get: function () { return L.zoom; }, toggleRotate: toggleRotate },
+    map: mapPt,
+    magnet: { active: magnetActive, set: setMagnet, on: function () { return store.magnetOn; }, clip: v5Clip },
+    special: { set: setSpecial, openPop: openSpecial, closePop: closeSpecial, isPopOpen: function () { return !specialPop.hidden; }, isPat: isPat, patternTile: patternTile, patColor: patColor, flood: v5FloodFill, gradientOn: function () { return gradOn; }, setGrad2: setGrad2, nightOn: nightOn },
+    eyedrop: { arm: armEyedrop, armed: function () { return eyedropArmed; }, pick: pickColorAt, setColorHex: setColorHex, sample: samplePixel, openPalette: openPalette, closePalette: closePalette, renderPalette: renderPalette, pal: function () { return store.pal; }, customIndex: CUSTOM_IDX },
+    shape: { on: function () { return shapeOn && v5feat.autoshape; }, set: setShape, analyze: analyzeStroke, freePage: isFreeSketchPage, addBlank: addBlankPage },
+    puzzle: { open: openPuzzle, close: closePuzzle, state: puz, shuffle: puzShuffle, swap: puzSwap, render: puzRender },
+    card: { open: openCard, close: closeCard, state: cardState, draw: drawCard, save: saveCard },
+    expo: { open: openExpo, close: closeExpo, sel: expoSel, render: renderExpo },
+    eyeRest: { state: Eye, show: showEyeRest, extend: function () { Eye.extend(); }, done: function () { Eye.done(); }, off: function () { v5feat.eyerest = false; Eye.stop(); v5Save(); syncV5Settings(); } },
+    direct: v5Direct, addBasePage: addBasePage, addBlankPage: addBlankPage, placeOriginalCanvas: placeOriginalCanvas, composeFit: composeFit,
+    undo: doUndoGesture, redo: redo, redoCount: function () { return redoStack.length; },
+    sync: function () { A.syncUI(); },
+    closeAllModals: function () {
+      [puzModal, cardModal, expoModal, palModal].forEach(function (m) { m.hidden = true; });
+      specialPop.hidden = true;
+    },
+    ready: true
+  };
 })();
 
 </script>
