@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>문서율의 꾸물꾸물 색칠 스튜디오 · v8.0</title>
+<title>문서율의 꾸물꾸물 색칠 스튜디오 · v8.1</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -853,11 +853,11 @@ body.no-number #uploadAddNumberBtn, body.no-number .up-num, body.no-number #numb
       </button>
       <div class="brand-text">
         <h1 id="brandTitle">문서율의 꾸물꾸물 색칠 스튜디오</h1>
-        <p id="brandSub">S펜으로 쓱쓱 · 물감으로 콕! · v8.0</p>
+        <p id="brandSub">S펜으로 쓱쓱 · 물감으로 콕! · v8.1</p>
       </div>
     </div>
     <div class="top-chips">
-      <div class="chip v3chip"><span class="led" style="background:#e6789a"></span>v8.0</div>
+      <div class="chip v3chip"><span class="led" style="background:#e6789a"></span>v8.1</div>
       <div class="chip" id="pressureChip"><span class="led"></span><span class="chip-txt" id="pressureTxt">S펜 필압 지원</span></div>
       <div class="chip hide-md"><span class="led" style="background:#3ec36a"></span>완전 오프라인</div>
       <div class="chip palm-chip" id="palmChip" hidden><span class="led" style="background:#ef8fb0"></span>🖐️ S펜 전용</div>
@@ -955,7 +955,7 @@ body.no-number #uploadAddNumberBtn, body.no-number .up-num, body.no-number #numb
   <div class="modal-card v3-card">
     <div class="modal-head v3-head">
       <div>
-        <h2>🖼️ 내 도안 만들기 <span class="v3-badge">v8.0</span></h2>
+        <h2>🖼️ 내 도안 만들기 <span class="v3-badge">v8.1</span></h2>
         <p id="uploadSub">사진에서 색깔을 지우고 깔끔한 선화 도안을 만들어요</p>
       </div>
       <div class="v3-filebadge" id="uploadFileBadge">PNG · sample.png</div>
@@ -1074,7 +1074,7 @@ body.no-number #uploadAddNumberBtn, body.no-number .up-num, body.no-number #numb
         <h2>⚙️ 설정</h2>
         <p>바꾼 테마·사진·이름·기능은 이 기기에만 <b>자동 저장</b>돼요 (오프라인 · localStorage)</p>
       </div>
-      <span class="v3-filebadge">v8.0 · 자동 저장 · 오프라인</span>
+      <span class="v3-filebadge">v8.1 · 자동 저장 · 오프라인</span>
     </div>
     <div class="set-top">
       <div class="set-section">
@@ -3647,7 +3647,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
     const ai = document.getElementById('avatarImg'), sp = document.getElementById('setAvatarPreview');
     if (ai) ai.src = settings.face; if (sp) sp.src = settings.face;
     const bt = document.getElementById('brandTitle'); if (bt) bt.textContent = settings.name;
-    document.title = settings.name + ' · v8.0';
+    document.title = settings.name + ' · v8.1';
     const ni = document.getElementById('nameInput'); if (ni && document.activeElement !== ni) ni.value = settings.name;
     document.querySelectorAll('#themeGrid .theme-card').forEach((c) => c.classList.toggle('active', c.dataset.theme === settings.theme));
     document.querySelectorAll('#themeDots .theme-dot').forEach((c) => c.classList.toggle('active', c.dataset.theme === settings.theme));
@@ -7238,9 +7238,9 @@ body.has-v4 .v4-grid .v4-btn { height: 31px; }
   if (sBtn) sBtn.addEventListener('click', function () { setTimeout(function () { syncV4Settings(); applySettingsExtra(); }, 0); });
   function applySettingsExtra() {
     var badge = $('#settingsModal .v3-filebadge');
-    if (badge) badge.textContent = 'v8.0 · 자동 저장 · 오프라인';
+    if (badge) badge.textContent = 'v8.1 · 자동 저장 · 오프라인';
     var sub = $('#brandSub'); if (sub) sub.textContent = sub.textContent.replace(/v[0-9]/g, 'v7');
-    var vchip = $('.v3chip'); if (vchip) vchip.lastChild.textContent = 'v8.0';
+    var vchip = $('.v3chip'); if (vchip) vchip.lastChild.textContent = 'v8.1';
   }
 
   /* ============================================================
@@ -13899,7 +13899,7 @@ body.v6-collapsed.v6-pal-open #v71QPaper { grid-column: auto; }
   window.__v6Sync = function () { try { if (origV6Sync) origV6Sync(); } catch (e) { /* ignore */ } try { syncUI(); } catch (e) { /* ignore */ } };
 
   /* ============================================================
-     6-B) v8.0 미술 놀이 엔진 — 물방울 톡 · 소금 · 스텐실 · 스크래치 아트
+     6-B) v8.1 미술 놀이 엔진 — 물방울 톡 · 소금 · 스텐실 · 스크래치 아트
      ============================================================ */
   // ---- 💧 물방울 톡: 젖은 물감을 바깥으로 밀어내 꽃처럼 퍼짐 + 물테 ----
   function applyDrop(wx, wy, R) {
@@ -14156,7 +14156,7 @@ body.v6-collapsed.v6-pal-open #v71QPaper { grid-column: auto; }
     lastStroke: function () { return window.__v71LastStroke || null; },
     crumbCount: function () { return crumbCount; },
     asmrState: function () { return { on: store.asmr, vol: store.asmrVol, ctx: !!asmr.ctx, state: asmr.ctx ? asmr.ctx.state : 'none' }; },
-    // v8.0 미술 놀이 엔진
+    // v8.1 미술 놀이 엔진
     applyDrop: applyDrop, applySalt: applySalt,
     placeStencil: placeStencil, peelStencils: peelStencils, stencils: function () { return stencils.slice(); }, renderStencils: renderStencils, stencilCanvas: stencilCv,
     scratchEnter: scratchEnter, scratchExit: scratchExit, scratch: scratch,
@@ -14167,10 +14167,10 @@ body.v6-collapsed.v6-pal-open #v71QPaper { grid-column: auto; }
 </script>
 <style id="v72-style">
 /* ============================================================
-   [v8.0] 꾸물꾸물 색칠 스튜디오 v8.0 — 레이아웃 · 20도안 · 진짜 미술시간 확장
+   [v8.1] 꾸물꾸물 색칠 스튜디오 v8.1 — 레이아웃 · 20도안 · 진짜 미술시간 확장
    ============================================================ */
 
-/* v8.0 캔버스 오버레이 */
+/* v8.1 캔버스 오버레이 */
 #v72StencilCanvas, #v72ScratchRainbow, #v72ScratchCoat { pointer-events: none; }
 
 /* ------------------------------------------------------------
@@ -14208,7 +14208,7 @@ body.v6-collapsed.v6-pal-open.v5-max #toolsPanel {
 #toolsPanel .v6-pal-head::before { content: ' ⠿'; font-size: 12px; opacity: .55; margin-right: 2px; }
 
 /* ------------------------------------------------------------
-   3) 🎨 미술 놀이 (v8.0) 버튼 그룹 · 🤏 문지르기 도구 버튼
+   3) 🎨 미술 놀이 (v8.1) 버튼 그룹 · 🤏 문지르기 도구 버튼
    ------------------------------------------------------------ */
 #v72ArtGroup .v72-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
 #v72ArtGroup .v72-btn { height: 38px; font-size: 12px; font-weight: 900; padding: 0 4px; border-radius: 11px; white-space: nowrap; }
@@ -14285,7 +14285,7 @@ body.v72-no-templates #v7ToolbarSearch,
 body.v72-no-templates #drawerBackdrop,
 body.v72-no-templates #pagesPanel { display: none !important; }
 
-/* 7) 설정 모달 v8.0 섹션 */
+/* 7) 설정 모달 v8.1 섹션 */
 #v72SetSection .v72-set-head { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 900; color: var(--label, #7a5a48); }
 #v72SetSection .v72-pill { font-size: 10px; font-weight: 900; color: #fff; background: linear-gradient(135deg, #a99bfa, #6f6be8); border-radius: 999px; padding: 2px 8px; }
 #v72SetSection .v72-set-hint { font-size: 10.5px; font-weight: 800; color: var(--muted, #a08a78); }
@@ -14304,7 +14304,7 @@ body.v72-no-templates #pagesPanel { display: none !important; }
 </style>
 <script id="v72-script">
 /* ============================================================
-   꾸물꾸물 색칠 스튜디오 [v8.0] — 레이아웃 & 진짜 미술시간 확장 (로컬 시안)
+   꾸물꾸물 색칠 스튜디오 [v8.1] — 레이아웃 & 진짜 미술시간 확장 (로컬 시안)
      1) 하단 슬림 색 6개 미니바
      2) 팔레트 팝오버 반투명화 + 드래그 이동
      3) 세로 모드 가로 도안 자동 중앙 정렬(검증·보정)
@@ -14316,7 +14316,7 @@ body.v72-no-templates #pagesPanel { display: none !important; }
 (function () {
   'use strict';
   var A = window.__app, V5 = window.__v5, V6 = window.__v6, V71 = window.__v71, doc = document;
-  if (!A || !V5 || !V6 || !V71) { console.warn('[v8.0] app/v5/v6/v71 not ready'); return; }
+  if (!A || !V5 || !V6 || !V71) { console.warn('[v8.1] app/v5/v6/v71 not ready'); return; }
   var $ = function (s, r) { return (r || doc).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
   function mk(tag, cls, html) { var e = doc.createElement(tag); if (cls) e.className = cls; if (html !== undefined && html !== null) e.innerHTML = html; return e; }
@@ -14324,7 +14324,7 @@ body.v72-no-templates #pagesPanel { display: none !important; }
   var paint = $('#paintCanvas'), lineCv = $('#lineCanvas'), artWrap = $('#v5ArtWrap'), paperEl = $('#paper');
 
   /* ============================================================
-     0) v8.0 설정 저장
+     0) v8.1 설정 저장
      ============================================================ */
   var K2 = 'seoyul_coloring_v72';
   var store = {
@@ -15213,7 +15213,7 @@ body.v72-no-templates #pagesPanel { display: none !important; }
   $('#v72GoodsSave', goodsModal).addEventListener('click', saveGoods);
 
   /* ============================================================
-     9) ⚙️ 설정 — v8.0 섹션 (개별 ON/OFF)
+     9) ⚙️ 설정 — v8.1 섹션 (개별 ON/OFF)
      ============================================================ */
   var FEATS72 = [
     { k: 'templates', id: 'v72SetTemplates', feat: 'v72templates', ico: '📚', b: '기본 도안 목록 보기 (20종)', s: '끄면 도안 버튼이 사라지고 도화지가 화면 전체로 넓어져요', wide: true },
@@ -15228,7 +15228,7 @@ body.v72-no-templates #pagesPanel { display: none !important; }
   var settingsCard72 = $('#settingsModal .settings-card');
   if (settingsCard72) {
     var sec72 = mk('div', 'set-section'); sec72.id = 'v72SetSection';
-    sec72.innerHTML = '<div class="v72-set-head"><span class="v72-pill">v8.0</span> 미술 놀이 · 도안 20종 · 레이아웃 <span class="v72-set-hint">이 기기에 자동 저장</span></div>' +
+    sec72.innerHTML = '<div class="v72-set-head"><span class="v72-pill">v8.1</span> 미술 놀이 · 도안 20종 · 레이아웃 <span class="v72-set-hint">이 기기에 자동 저장</span></div>' +
       '<div class="v72-set-grid">' + FEATS72.map(function (f) {
         return '<button type="button" class="feat-toggle' + (f.wide ? ' wide' : '') + '" data-feat="' + f.feat + '" id="' + f.id + '" role="switch" aria-checked="true">' +
           '<span class="feat-ico">' + f.ico + '</span><span class="feat-txt"><b>' + f.b + '</b><small>' + f.s + '</small></span>' +
@@ -15342,7 +15342,7 @@ body.v72-no-templates #pagesPanel { display: none !important; }
 
 <style id="v73-style">
 /* ============================================================
-   꾸물꾸물 색칠 스튜디오 [v8.0] — 화면 꽉 찬 도화지 · 오른쪽 세로 색 미니바
+   꾸물꾸물 색칠 스튜디오 [v8.1] — 화면 꽉 찬 도화지 · 오른쪽 세로 색 미니바
    · 기기 하단 내비게이션 바 / 브라우저 하단 툴바 잘림 방지 (100dvh + safe-area)
    ============================================================ */
 
@@ -15488,7 +15488,7 @@ body.v73-fill.v5-max #paper::before { border-radius: 8px; }
 body.v73-fill.v5-max #paper { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent-hi), 0 8px 20px var(--paper-shadow); }
 
 /* ------------------------------------------------------------
-   4) 설정 모달 v8.0 섹션
+   4) 설정 모달 v8.1 섹션
    ------------------------------------------------------------ */
 #v73SetSection .v73-info { font-size: 11.5px; line-height: 1.5; font-weight: 700; color: var(--ink-soft, #8a6a52); background: #fff; border: 2px solid var(--panel-border, #f1dfc6); border-radius: 12px; padding: 7px 10px; }
 #v73SetSection .v73-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
@@ -15500,7 +15500,7 @@ body.v73-fill.v5-max #paper { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent
 </style>
 <script id="v73-audio-script">
 /* ============================================================
-   꾸물꾸물 색칠 스튜디오 v8.0 — 초리얼 다층 ASMR / 효과음 엔진 v2
+   꾸물꾸물 색칠 스튜디오 v8.1 — 초리얼 다층 ASMR / 효과음 엔진 v2
    · 외부 요청 0건 · 100% Web Audio 합성 (AudioContext / OfflineAudioContext 공용)
    · 화구별 물리 기반 다층 레이어 + 종이 종류(순백/아이보리/수채화지) 연동
    ============================================================ */
@@ -15789,6 +15789,7 @@ body.v73-fill.v5-max #paper { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent
 
     return {
       kind: 'crayon', layers: ['wax-body', 'paper-rumble', 'grain-crackle'],
+      out: out, stops: stops, lfo: null,
       motion: function (tt, spd, press, grain) {
         var energy = (0.30 + 0.70 * press) * (0.42 + 0.58 * spd);
         out.gain.setTargetAtTime(clamp(0.95 * energy * (0.7 + 0.3 * P.grain), 0, 1.2), tt, 0.022);
@@ -15825,6 +15826,7 @@ body.v73-fill.v5-max #paper { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent
 
     return {
       kind: 'pencil', layers: ['graphite-scratch', 'grain-ticks', 'shuk-sak-LFO'],
+      out: out, stops: stops, lfo: lfo,
       motion: function (tt, spd, press, grain) {
         var energy = (0.28 + 0.72 * press) * (0.45 + 0.55 * spd);
         out.gain.setTargetAtTime(clamp(0.42 * energy + 0.16, 0.16, 0.8), tt, 0.02);
@@ -15861,6 +15863,7 @@ body.v73-fill.v5-max #paper { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent
     eng.burst(t, 'pink', 'lowpass', 1300, 500, 0.9, 0.16, 0.16);
     return {
       kind: 'watercolor', layers: ['wet-brush-body', 'bristle-shimmer', 'slow-ripple-LFO', 'water-drop-end'],
+      out: out, stops: stops, lfo: lfo,
       motion: function (tt, spd, press, grain) {
         var energy = (0.30 + 0.70 * press) * (0.42 + 0.58 * spd);
         out.gain.setTargetAtTime(clamp(0.95 * energy, 0, 1.15), tt, 0.055);
@@ -15895,6 +15898,7 @@ body.v73-fill.v5-max #paper { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent
     var lastBlip = -1;
     return {
       kind: 'pen', layers: ['felt-tip-swoosh', 'wet-low', 'tip-blips'],
+      out: out, stops: stops, lfo: null,
       motion: function (tt, spd, press, grain) {
         var energy = (0.30 + 0.70 * press) * (0.4 + 0.6 * spd);
         out.gain.setTargetAtTime(clamp(0.9 * energy, 0, 1.1), tt, 0.022);
@@ -15928,6 +15932,7 @@ body.v73-fill.v5-max #paper { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent
     var t0 = t, rubHz = 2.8 + rnd() * 0.5, prevHalf = 0, lastTick = -1;
     return {
       kind: 'eraser', layers: ['rub-formant-F1/F2', 'shush-rhythm', 'bounce', 'crumb-ticks'],
+      out: out, stops: stops, lfo: null,
       motion: function (tt, spd, press, grain) {
         var ph = Math.max(0, tt - t0) * (rubHz + spd * 1.2);       // 왕복 문지름 위상
         var w = 0.5 - 0.5 * Math.cos(ph * Math.PI * 2);            // 0..1 왕복
@@ -15966,6 +15971,7 @@ body.v73-fill.v5-max #paper { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent
     var lfoG = gn(c, 0.08); lfo.connect(lfoG); lfoG.connect(out.gain); lfo.start(t);
     return {
       kind: 'smudge', layers: ['pastel-rub', 'warm-low', 'slow-LFO'],
+      out: out, stops: stops, lfo: lfo,
       motion: function (tt, spd, press, grain) {
         var energy = (0.32 + 0.68 * press) * (0.4 + 0.6 * spd);
         out.gain.setTargetAtTime(clamp(0.85 * energy, 0.12, 1.0), tt, 0.075);
@@ -16002,11 +16008,23 @@ body.v73-fill.v5-max #paper { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent
     st.lastUpd = t;
     try { st.motion(t, st.speed, st.press, st.grain); } catch (e) { /* ignore */ }
   };
-  Eng.prototype.endStroke = function (st, t) {
+  Eng.prototype.endStroke = function (st, t, hard) {
     if (!st || st.ended) return;
     if (t === undefined || t === null) t = this.ctx.currentTime;
     st.ended = true;
     try { st.end(t); } catch (e) { /* ignore */ }
+    if (hard) {
+      // v8.1 강제 정지: 게인 즉시 0 · 소스/LFO 즉시 stop
+      try { if (st.out) { var g = st.out.gain; g.cancelScheduledValues(t); g.setTargetAtTime(0, t, 0.006); } } catch (e1) { /* ignore */ }
+      try { if (st.stops) for (var i = 0; i < st.stops.length; i++) { try { st.stops[i].stop(t + 0.05); } catch (e2) { /* ignore */ } } } catch (e3) { /* ignore */ }
+      try { if (st.lfo) st.lfo.stop(t + 0.03); } catch (e4) { /* ignore */ }
+    }
+  };
+  // v8.1 워치독: 손가락이 멈춘 채 pointermove 가 끊기면 게인만 즉시 0 으로 (다시 움직이면 motion 이 되살림)
+  Eng.prototype.silence = function (st, t) {
+    if (!st) return;
+    if (t === undefined || t === null) t = this.ctx.currentTime;
+    try { if (st.out) { var g = st.out.gain; g.cancelScheduledValues(t); g.setTargetAtTime(0, t, 0.012); } } catch (e) { /* ignore */ }
   };
 
   /* ------------------------------------------------------------
@@ -16111,7 +16129,7 @@ body.v73-fill.v5-max #paper { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent
 </script>
 <script id="v73-script">
 /* ============================================================
-   꾸물꾸물 색칠 스튜디오 [v8.0] (로컬 시안 · 배포 금지)
+   꾸물꾸물 색칠 스튜디오 [v8.1] (로컬 시안 · 배포 금지)
      1) 도화지가 화면 가용 영역(우측 미니바 폭 제외)을 꽉 채움 — 4:3/16:10 자동 맞춤
      2) 색 6개 미니바 → 오른쪽 세로 1열 바 (엄지 터치 44px)
      3) 기기 하단 내비게이션·브라우저 툴바 잘림 방지 (100dvh · safe-area · 모달 하단 고정)
@@ -16120,7 +16138,7 @@ body.v73-fill.v5-max #paper { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent
 (function () {
   'use strict';
   var A = window.__app, V5 = window.__v5, V6 = window.__v6, V71 = window.__v71, V72 = window.__v72, A73 = window.__V73A;
-  if (!A || !V5 || !V6 || !V71 || !V72 || !A73) { console.warn('[v8.0] app/v5/v6/v71/v72/audio not ready'); return; }
+  if (!A || !V5 || !V6 || !V71 || !V72 || !A73) { console.warn('[v8.1] app/v5/v6/v71/v72/audio not ready'); return; }
   var doc = document;
   var $ = function (s, r) { return (r || doc).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
@@ -16128,7 +16146,7 @@ body.v73-fill.v5-max #paper { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
 
   /* ============================================================
-     0) v8.0 설정 저장 (seoyul_coloring_v73)
+     0) v8.1 설정 저장 (seoyul_coloring_v73)
      ============================================================ */
   var K73 = 'seoyul_coloring_v73';
   var store73 = { aspect: 'wide' };      // 기본값 = 화면 꽉 채움(자동 비율)
@@ -16282,38 +16300,120 @@ body.v73-fill.v5-max #paper { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent
     return live.auxEng;
   }
 
+  /* ---- v8.1: 활성 스트로크 추적 · 워치독(150ms 무음 / 2.5s 강제 종료) · 전역 강제 정지 ---- */
+  var liveStrokes = new Map();
+  var asmrHist = [];
+  var WATCH_DUCK = 150, WATCH_KILL = 2500;
+  function aNow() { return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); }
+  function armWatch(entry) {
+    if (entry.duckT) clearTimeout(entry.duckT);
+    if (entry.killT) clearTimeout(entry.killT);
+    entry.duckT = setTimeout(function () {
+      entry.duckT = 0;
+      if (liveStrokes.get(entry.pid) !== entry) return;
+      var stroke = entry.stroke; if (!stroke || stroke.ended) return;
+      entry.ducked = true; entry.duckedAt = aNow();
+      try { var eng = stroke.eng || live.asmrEng; if (eng && eng.silence) eng.silence(stroke, eng.ctx.currentTime); } catch (e) { /* ignore */ }
+    }, WATCH_DUCK);
+    entry.killT = setTimeout(function () {
+      entry.killT = 0;
+      if (liveStrokes.get(entry.pid) !== entry) return;
+      quietEnd(entry, true, 'watchdog');
+    }, WATCH_KILL);
+  }
+  function quietEnd(entry, hard, why) {
+    if (!entry) return;
+    if (entry.duckT) { clearTimeout(entry.duckT); entry.duckT = 0; }
+    if (entry.killT) { clearTimeout(entry.killT); entry.killT = 0; }
+    var st = entry.st, stroke = entry.stroke;
+    if (liveStrokes.get(entry.pid) === entry) liveStrokes.delete(entry.pid);
+    if (st && st.__v73 === stroke) { st.__v73 = null; st.__v73ended = hard ? (why || 'hard') : 'end'; }
+    if (stroke) {
+      if (hard) stroke.hardWhy = why || 'hard';
+      var eng = stroke.eng || live.asmrEng;
+      try { if (eng && !stroke.ended) eng.endStroke(stroke, eng.ctx.currentTime, !!hard); } catch (e) { /* ignore */ }
+      entry.endedAt = aNow();
+      if (hard && window.__v81OnLost) { try { window.__v81OnLost(entry.pid); } catch (e5) { /* ignore */ } }
+    }
+  }
+  function killAll(why) {
+    try { liveStrokes.forEach(function (entry) { quietEnd(entry, true, why || 'killAll'); }); } catch (e) { /* ignore */ }
+  }
+  // 전역 pointerup/pointercancel: 캔버스 핸들러가 못 받은(캡처 실패·밖에서 뗌·팜 취소) 경우까지 정지
+  function globalUp(e) {
+    var pid = e ? e.pointerId : undefined;
+    setTimeout(function () {
+      var entry = liveStrokes.get(pid);
+      if (entry) quietEnd(entry, true, 'window-up-lost');
+    }, 30);
+  }
+  window.addEventListener('pointerup', globalUp, true);
+  window.addEventListener('pointercancel', globalUp, true);
+  window.addEventListener('blur', function () { killAll('blur'); });
+  window.addEventListener('pagehide', function () { killAll('pagehide'); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) killAll('hidden'); });
+
   window.__v73Asmr = {
     start: function (st, act) {
       try {
         if (!asmrOn()) return;
         var eng = asmrEngine(); if (!eng) return;
         var tool = st.tool || (act && act.tool);
+        var prevEntry = liveStrokes.get(st.id); if (prevEntry) quietEnd(prevEntry, true, 'restart');
         var stroke = eng.beginStroke(tool, eng.ctx.currentTime, { paper: paperId() });
-        if (stroke) st.__v73 = stroke;
+        if (!stroke) return;
+        st.__v73 = stroke;
+        var entry = { pid: st.id, st: st, stroke: stroke, tool: tool, t0: aNow(), last: aNow(), duckT: 0, killT: 0, ducked: false, motions: 0, endedAt: 0 };
+        liveStrokes.set(st.id, entry);
+        asmrHist.push(entry); if (asmrHist.length > 16) asmrHist.shift();
+        armWatch(entry);
       } catch (e) { /* ignore */ }
     },
     motion: function (st, spd, press) {
       try {
-        if (!st || !st.__v73) return;
+        if (!st) return;
+        var entry = liveStrokes.get(st.id);
+        if (!entry || entry.st !== st || !st.__v73) return;
         var eng = live.asmrEng; if (!eng) return;
         var g = 0.5;
         try { var a = st.act; var pos = a && (a.lastMid || a.prev); if (pos && eng.grain) g = eng.grainAt(pos.x, pos.y); } catch (e2) { /* ignore */ }
+        entry.last = aNow(); entry.ducked = false; entry.motions++;
         eng.motion(st.__v73, eng.ctx.currentTime, spd, press, g);
+        armWatch(entry);
       } catch (e) { /* ignore */ }
     },
     end: function (st) {
       try {
-        if (!st || !st.__v73) return;
-        var eng = live.asmrEng;
-        if (eng) eng.endStroke(st.__v73, eng.ctx.currentTime);
-        st.__v73 = null;
+        if (!st) return;
+        var entry = liveStrokes.get(st.id);
+        if (entry && entry.st === st) { quietEnd(entry, false, 'end'); return; }
+        if (st.__v73) { var eng = live.asmrEng; if (eng) eng.endStroke(st.__v73, eng.ctx.currentTime, false); st.__v73 = null; }
       } catch (e) { /* ignore */ }
+    },
+    killAll: killAll,
+    activeCount: function () { return liveStrokes.size; },
+    activeInfo: function () {
+      var out = [];
+      liveStrokes.forEach(function (en) {
+        out.push({ pid: en.pid, tool: en.tool, ducked: !!en.ducked, ended: !!(en.stroke && en.stroke.ended),
+          gain: en.stroke && en.stroke.out ? +en.stroke.out.gain.value.toFixed(4) : null,
+          sinceMotion: Math.round(aNow() - en.last), motions: en.motions || 0 });
+      });
+      return out;
+    },
+    history: function () {
+      return asmrHist.map(function (en) {
+        return { pid: en.pid, tool: en.tool, ducked: !!en.ducked, ended: !!(en.stroke && en.stroke.ended),
+          hard: !!(en.stroke && en.stroke.hardWhy), why: (en.stroke && en.stroke.hardWhy) || '',
+          gain: en.stroke && en.stroke.out ? +en.stroke.out.gain.value.toFixed(4) : null,
+          motions: en.motions || 0, endedAt: Math.round(en.endedAt || 0), t0: Math.round(en.t0) };
+      });
     },
     state: function () {
       return {
         on: !!V71.store.asmr, vol: V71.store.asmrVol, paper: paperId(),
         ctx: !!(live.asmrEng || live.auxEng || live.ctx), state: live.ctx ? live.ctx.state : 'none',
-        version: A73.VERSION, engine: !!live.asmrEng,
+        version: A73.VERSION, engine: !!live.asmrEng, active: liveStrokes.size,
         stats: live.asmrEng ? live.asmrEng.stats : null,
         auxStats: live.auxEng ? live.auxEng.stats : null,
         statsAny: (live.asmrEng ? live.asmrEng.stats : null) || (live.auxEng ? live.auxEng.stats : null)
@@ -16384,13 +16484,13 @@ body.v73-fill.v5-max #paper { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent
   }
 
   /* ============================================================
-     5) 설정 모달 v8.0 섹션
+     5) 설정 모달 v8.1 섹션
      ============================================================ */
   var settingsCard = $('#settingsModal .settings-card');
   if (settingsCard) {
     var sec73 = mk('div', 'set-section'); sec73.id = 'v73SetSection';
     sec73.innerHTML =
-      '<div class="v72-set-head"><span class="v72-pill">v8.0</span> 화면 꽉 찬 도화지 · 오른쪽 색 미니바 · 초리얼 사운드 v2 <span class="v72-set-hint">이 기기에 자동 저장</span></div>' +
+      '<div class="v72-set-head"><span class="v72-pill">v8.1</span> 화면 꽉 찬 도화지 · 오른쪽 색 미니바 · 초리얼 사운드 v2 <span class="v72-set-hint">이 기기에 자동 저장</span></div>' +
       '<div class="v73-info">🎧 <b>초리얼 ASMR v2</b> — 크레파스 왁스 마찰 + 종이 울림 + 그레인 크래클, 색연필 슥-삭 LFO, 수채화 젖은 붓·물방울, 마커 펠트팁, 지우개 뽀득-쓱쓱. 종이 종류(순백·아이보리·수채화지)에 따라 소리 결이 달라져요.</div>' +
       '<div class="v73-row">' +
         '<button type="button" class="v73-demo-btn" id="v73DemoBtn">🎧 지금 종이로 ASMR 미리듣기</button>' +
@@ -16420,7 +16520,7 @@ body.v73-fill.v5-max #paper { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent
     }
   }
   var _syncSettings = V71.syncSettings;
-  // v71 설정 동기화가 돌 때마다 v8.0 안내 문구 갱신
+  // v71 설정 동기화가 돌 때마다 v8.1 안내 문구 갱신
   var sBtn73 = $('#settingsBtn');
   if (sBtn73) sBtn73.addEventListener('click', function () { setTimeout(sync73UI, 60); });
   var setBtn73 = $('#v6FabSettings');
@@ -16470,7 +16570,7 @@ body.v73-fill.v5-max #paper { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent
 
 <style id="v80-style">
 /* ============================================================
-   꾸물꾸물 색칠 스튜디오 [v8.0] — 아이콘 정리 · 한자 공부/게임 · 스마트 도움말
+   꾸물꾸물 색칠 스튜디오 [v8.1] — 아이콘 정리 · 한자 공부/게임 · 스마트 도움말
    ============================================================ */
 
 /* ------------------------------------------------------------
@@ -16657,10 +16757,238 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
   .v8h-results { max-height: 40dvh; }
 }
 
+/* ============================================================
+   꾸물꾸물 색칠 스튜디오 [v8.1]
+     ⑥ 왼쪽·오른쪽 가장자리 세로 1열 도구 레일
+     ③ 한자 공부 2분할(큰 획순 애니메이션 + 바로 따라 쓰기) · 게임 확대
+     ① 🔊 읽기 배지(자막 폴백)
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1) 세로 1열 레일 (왼쪽: 도구·빠른 도구·되돌리기·도안·한자·도움말·더보기)
+   ------------------------------------------------------------ */
+body.v81 { --v81-rail-w: 56px; --v81-rail-off: max(6px, env(safe-area-inset-left, 0px)); }
+
+#v81Dock { position: fixed; inset: 0; z-index: 43; pointer-events: none; display: none; font-family: inherit; }
+body.v6-collapsed #v81Dock { display: block; }
+body.v6-collapsed #v6Fabs { display: none !important; }
+
+#v81RailL {
+  position: absolute; left: var(--v81-rail-off); top: max(6px, env(safe-area-inset-top, 0px));
+  bottom: max(6px, env(safe-area-inset-bottom, 0px)); width: var(--v81-rail-w);
+  display: flex; flex-direction: column; align-items: stretch; gap: 4px;
+  pointer-events: auto;
+}
+#v81RailR {
+  position: absolute; right: max(6px, env(safe-area-inset-right, 0px)); top: max(6px, env(safe-area-inset-top, 0px));
+  width: var(--v81-rail-w); display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+  pointer-events: auto;
+}
+
+body.v6-collapsed .v81-rbtn.v6-fab {
+  width: 100%; height: 48px; padding: 3px 1px; margin: 0; border-radius: 15px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  font-size: 10px; line-height: 1.05; text-align: center; white-space: nowrap; overflow: hidden;
+  background: rgba(255, 255, 255, .84);
+  border: 1.5px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 3px 10px rgba(150, 90, 120, .22), 0 1px 0 rgba(255, 255, 255, .8) inset;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+body.v6-collapsed .v81-rbtn.v6-fab:active { transform: scale(.95); }
+.v81-rbtn .v81-ico { display: block; font-size: 17px; line-height: 18px; height: 18px; }
+.v81-rbtn .v81-lbl { display: block; font-size: 10px; font-weight: 900; letter-spacing: -.3px; line-height: 1.1; }
+.v81-rbtn small { display: block; font-size: 8px; font-weight: 800; color: #a06a82; line-height: 1.05; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.v81-qgroup { display: flex; flex-direction: column; gap: 3px; }
+body.v6-collapsed .v81-rbtn.v81-qbtn { height: 46px; border-radius: 13px; background: rgba(255, 255, 255, .76); }
+body.v6-collapsed .v81-rbtn.v81-qbtn.on,
+body.v6-collapsed .v81-rbtn.on {
+  background: linear-gradient(180deg, #ffe6ef 0%, #ffb9d0 100%); border-color: #ea8fb0;
+  box-shadow: 0 0 0 2px rgba(255, 154, 190, .45), 0 3px 10px rgba(150, 90, 120, .28);
+}
+body.v6-collapsed .v81-rbtn.v81-qbtn.on .v81-lbl { color: #6b2140; }
+body.v6-collapsed .v81-rbtn.v81-disabled { opacity: .42; }
+.v81-sep { height: 2px; flex: 0 0 2px; border-radius: 2px; background: rgba(180, 120, 140, .30); margin: 1px 6px; }
+.v81-grow { flex: 1 1 auto; min-height: 0; }
+#v81RailR .v6-pal-dot { width: 18px; height: 18px; flex: 0 0 18px; margin: 0; }
+body.v6-collapsed .v81-rbtn.v6-fab small { color: #a06a82; }
+
+/* 더보기 팝오버: 왼쪽 레일 오른쪽으로 펼침 */
+#v8MorePop { left: calc(100% + 8px); right: auto; bottom: 0; top: auto; }
+#v8MorePop[hidden] { display: none !important; }
+
+/* 레일을 피해 도구 스트립·팔레트 팝오버 열기 (가로 화면) */
+body.v6-collapsed.v6-tool-open.v5-max.v5-landscape #toolbar {
+  left: calc(var(--v81-rail-off) + var(--v81-rail-w) + 8px);
+  top: max(6px, env(safe-area-inset-top, 0px));
+  bottom: max(6px, env(safe-area-inset-bottom, 0px));
+}
+body.v6-collapsed.v6-pal-open.v5-max.v5-landscape #toolsPanel {
+  right: calc(max(6px, env(safe-area-inset-right, 0px)) + var(--v81-rail-w) + 6px);
+  top: max(6px, env(safe-area-inset-top, 0px));
+  max-height: calc(100dvh - 20px);
+}
+body.v6-collapsed.v6-pal-open.v5-landscape #v5SpecialPop {
+  right: calc(max(6px, env(safe-area-inset-right, 0px)) + var(--v81-rail-w) + 6px + 288px);
+}
+
+/* 좁은 화면(폰): 더 슬림하게 */
+@media (max-width: 520px) {
+  body.v81 { --v81-rail-w: 46px; --v81-rail-off: max(4px, env(safe-area-inset-left, 0px)); }
+  #v81RailL { gap: 3px; top: max(4px, env(safe-area-inset-top, 0px)); bottom: max(4px, env(safe-area-inset-bottom, 0px)); }
+  #v81RailR { right: max(4px, env(safe-area-inset-right, 0px)); top: max(4px, env(safe-area-inset-top, 0px)); }
+  body.v6-collapsed .v81-rbtn.v6-fab { height: 42px; border-radius: 13px; }
+  body.v6-collapsed .v81-rbtn.v81-qbtn { height: 40px; border-radius: 12px; }
+  .v81-rbtn .v81-ico { font-size: 15px; line-height: 16px; height: 16px; }
+  .v81-rbtn .v81-lbl { font-size: 8.5px; }
+  .v81-rbtn small { font-size: 7px; }
+  .v81-qgroup { gap: 2px; }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  body.v6-collapsed .v81-rbtn.v6-fab { height: 40px; }
+  body.v6-collapsed .v81-rbtn.v81-qbtn { height: 38px; }
+  .v81-rbtn .v81-ico { font-size: 14px; line-height: 15px; height: 15px; }
+  .v81-rbtn .v81-lbl { font-size: 9px; }
+  #v81RailL { gap: 3px; }
+  .v81-qgroup { gap: 2px; }
+}
+
+/* ------------------------------------------------------------
+   2) ✍️ 한자 공부 — 큰 획순 애니메이션 + 바로 따라 쓰기 2분할
+   ------------------------------------------------------------ */
+.modal-card.v81-card {
+  width: min(1180px, calc(100vw - 20px)); padding: 12px 16px 10px; gap: 5px;
+  --v81-cv: clamp(230px, calc(100dvh - 326px), 436px);
+  --v73-mx: 16px; --v73-mb: 10px;
+}
+.v81-card > .modal-actions { position: static !important; bottom: auto !important; padding: 7px var(--v73-mx, 16px) max(12px, env(safe-area-inset-bottom, 0px)) !important; margin: 2px calc(-1 * var(--v73-mx, 16px)) calc(-1 * var(--v73-mb, 10px)) !important; }
+.v81-card > .modal-actions .btn { height: 38px; min-height: 38px; }
+.v81-card .v8-head h2 { font-size: 20px; }
+.v81-card .v8-head p { font-size: 12px; }
+.v81-card .v8-tabs { margin-top: -2px; }
+.v81-card .v8-tab-btn { height: 38px; }
+.v81-study { display: flex; gap: 10px; align-items: flex-start; justify-content: center; }
+.v81-side { flex: 1 1 236px; min-width: 200px; max-width: 356px; display: flex; flex-direction: column; gap: 5px; align-self: stretch; }
+.v81-side .v8-cats { flex: 0 0 auto; gap: 4px; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.v81-side .v8-cats::-webkit-scrollbar { display: none; }
+.v81-side .v8-cat { height: 28px; padding: 0 9px; font-size: 11px; flex: 0 0 auto; }
+.v81-side .v8-grid {
+  flex: 1 1 auto; max-height: calc(var(--v81-cv) - 6px); min-height: 0;
+  grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 4px; scrollbar-width: thin;
+}
+.v81-side .v8-hz { height: 52px; border-radius: 11px; }
+.v81-side .v8-hz b { font-size: 24px; }
+.v81-side .v8-hz small { font-size: 9.5px; }
+.v81-cardbox { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.v81-cardhead { width: var(--v81-cv); display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 12.5px; font-weight: 900; color: #7c5c42; padding: 0 4px; min-height: 24px; }
+.v81-cardhead span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.v81-cardhead b { color: #c06a2a; font-size: 12.5px; white-space: nowrap; }
+.v81-mini { height: 26px; padding: 0 10px; border-radius: 999px; border: 2px solid #d9e5f5; background: #fff; font-weight: 900; font-size: 11px; color: #3b5f8f; font-family: inherit; cursor: pointer; }
+.v81-mini:active { transform: scale(.96); }
+#v8StrokeCanvas, #v81Practice {
+  width: var(--v81-cv); height: var(--v81-cv); aspect-ratio: 1 / 1; display: block;
+  border-radius: 20px; border: 2.5px solid #f0dfc6; background: #fffdf8;
+  box-shadow: 0 6px 16px rgba(150, 110, 70, .18); box-sizing: border-box;
+}
+#v81Practice { touch-action: none; cursor: crosshair; border-color: #bcd4f2; box-shadow: 0 6px 16px rgba(70, 110, 170, .18); }
+.v81-capt { font-size: 11px; font-weight: 800; color: #a08a78; text-align: center; max-width: var(--v81-cv); min-height: 14px; line-height: 1.25; }
+.v81-info { display: flex; align-items: center; justify-content: center; gap: 10px 14px; flex-wrap: wrap; }
+.v81-card .v8-name b { font-size: 34px; }
+.v81-card .v8-name #v8Read { font-size: 14px; }
+.v81-card .v8-say { font-size: 15px; padding: 5px 14px; }
+.v81-status { font-size: 11.5px; font-weight: 900; color: #8a6a52; min-width: 80px; }
+.v81-status.reading { color: #2b6cb0; }
+.v81-status.fallback { color: #b0562a; }
+.v81-card .v8-btns { gap: 6px; }
+.v81-card .v8-btn { height: 40px; }
+
+/* 읽기 배지 (말하는 중 · 자막 폴백) */
+.v81-speech-badge {
+  position: fixed; top: max(8px, env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+  z-index: 95; display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 20px);
+  padding: 8px 16px; border-radius: 999px; background: #2b6cb0; color: #fff;
+  font-size: 14px; font-weight: 900; box-shadow: 0 8px 20px rgba(30, 60, 110, .35); pointer-events: none;
+}
+.v81-speech-badge[hidden] { display: none !important; }
+.v81-speech-badge b { white-space: nowrap; font-size: 12.5px; opacity: .92; }
+.v81-speech-badge span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v81-speech-badge.fallback { background: #b0562a; box-shadow: 0 8px 20px rgba(120, 60, 20, .35); }
+
+/* ------------------------------------------------------------
+   3) 🎮 한자 게임 — 제시 한자·애니메이션 확대
+   ------------------------------------------------------------ */
+.modal-card.v8g-card { width: min(1080px, calc(100vw - 16px)); }
+.modal-card.v8g-card > .modal-actions {
+  position: static !important; bottom: auto !important;
+  margin: 4px calc(-1 * var(--v73-mx, 20px)) 0 !important;
+  padding: 8px var(--v73-mx, 20px) 4px !important;
+  box-shadow: none !important; border-radius: 0 !important;
+}
+.v8g-card > .modal-actions .btn { height: 40px; min-height: 40px; }
+.v8g-card .v8-head h2 { font-size: 23px; }
+.v8m-grid { gap: 10px; max-width: 760px; }
+.v8m-card { height: 150px; }
+.v8m-char { font-size: 70px; }
+.v8m-pic { font-size: 58px; }
+.v8m-back small { font-size: 13px; }
+.v8q-prompt { padding: 10px 12px; gap: 6px; }
+.v8q-speak { width: 78px; height: 78px; font-size: 36px; }
+.v8q-qtext { font-size: 19px; }
+.v8q-hintbox { font-size: 16px; padding: 5px 16px; }
+.v8q-opts { max-width: 920px; gap: 12px; }
+.v8q-opt { height: 150px; }
+.v8q-opt b { font-size: 70px; }
+.v8q-opt small { font-size: 16px; }
+.v8g-msg { font-size: 15px; min-height: 28px; }
+.v8g-stat { font-size: 14px; padding: 5px 14px; }
+.v8g-chip { height: 38px; font-size: 13px; padding: 0 14px; }
+.v8t-wrap { gap: 16px; }
+#v8tCanvas { width: min(460px, 48vw); border-radius: 22px; }
+.v8t-side { min-width: 220px; max-width: 300px; }
+.v8t-char { font-size: 88px; }
+.v8t-name { font-size: 18px; }
+.v8t-say { font-size: 14px; }
+.v8t-msg { font-size: 15px; min-height: 40px; }
+.v8b-stage { max-width: min(880px, calc((100dvh - 246px) * 1.6)); }
+
+@media (max-width: 760px) {
+  .v8m-grid { gap: 6px; }
+  .v8m-card { height: 102px; }
+  .v8m-char { font-size: 50px; }
+  .v8m-pic { font-size: 42px; }
+  .v8m-back small { font-size: 11px; }
+  .v8q-opt { height: 112px; }
+  .v8q-opt b { font-size: 50px; }
+  .v8q-opt small { font-size: 13px; }
+  .v8q-speak { width: 64px; height: 64px; font-size: 28px; }
+  .v8q-qtext { font-size: 15px; }
+  #v8tCanvas { width: min(330px, 84vw); }
+  .v8t-char { font-size: 64px; }
+  .v8t-name { font-size: 15px; }
+  .v8t-msg { font-size: 13.5px; }
+}
+
+/* 한자 모달: 좁은 화면(세로 태블릿·폰)은 목록 위 + 2분할 */
+@media (max-width: 980px) {
+  .modal-card.v81-card { width: calc(100vw - 16px); --v81-cv: min(calc(100dvh - 430px), calc(50vw - 40px)); padding: 12px 12px 10px; }
+  .v81-study { flex-wrap: wrap; }
+  .v81-side { flex: 1 1 100%; max-width: none; }
+  .v81-side .v8-grid { grid-template-columns: repeat(10, 1fr); max-height: 116px; }
+  .v81-side .v8-hz { height: 44px; }
+  .v81-side .v8-hz b { font-size: 21px; }
+  .v81-side .v8-hz small { display: none; }
+  .v81-capt { display: none; }
+  .v81-card .v8-head p { display: none; }
+  .v81-cardhead { font-size: 10.5px; padding: 0 1px; }
+  .v81-cardhead b { font-size: 10.5px; }
+  .v81-mini { height: 24px; padding: 0 7px; font-size: 10px; border-width: 1.5px; }
+}
+
 </style>
 <script id="v80-script">
 /* ============================================================
-   꾸물꾸물 색칠 스튜디오 v8.0 — 기초 한자 50자 데이터
+   꾸물꾸물 색칠 스튜디오 v8.1 — 기초 한자 50자 데이터
    · 8급·상형자 중심 (숫자 10 · 자연 12 · 사람·몸 9 · 동물·꽃 6 · 가족 5 · 기타 8)
    · 획 좌표는 0~100 상자 기준 폴리라인(획순 그대로) · 옆 그림(pic)은 선화 도안 키
    ============================================================ */
@@ -16739,7 +17067,7 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
 })();
 
 /* ============================================================
-   꾸물꾸물 색칠 스튜디오 v8.0 — 한자 옆 그림(색칠용 선화 도안)
+   꾸물꾸물 색칠 스튜디오 v8.1 — 한자 옆 그림(색칠용 선화 도안)
    · 800×600 아트보드 좌표 · ColoringArt.drawOpsToCanvas 와 같은 op 형식
    · 외부 이미지 0건 — 전부 코드로 그린 순수 창작 선화
    ============================================================ */
@@ -16817,69 +17145,422 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
 })();
 
 /* ============================================================
-   꾸물꾸물 색칠 스튜디오 v8.0 — ✍️ 한자 공부 (기초 50자 · 획순 · 읽어주기)
-   · 한자 선택 → 획순 번호·애니메이션 + 연한 가이드 도화지 + 따라그리기 연동
-   · 🔊 한국어 speechSynthesis 읽어주기 + 반복 듣기 (미지원 폴백 안내)
+   꾸물꾸물 색칠 스튜디오 v8.1 — 🔊 읽어주기(TTS) 안정화 컨트롤러
+     · speechSynthesis getVoices() 비동기 지연 로딩(onvoiceschanged + 폴링)
+     · ko-KR 음성 선택 · 없으면 ko-KR lang → 빈 lang 폴백 재시도
+     · 사용자 제스처 언락(무음 발화 + resume) · Android Chrome cancel() 직후 speak() 씹힘 회피(45ms 지연)
+     · cancel() 직후 speak() 씹힘 회피용 짧은 setTimeout(45ms)
+     · utterance GC 방지용 참조 보관 · 시작 워치독(1.4초)
+     · 미지원/발화 실패 시 Web Audio 비프 안내 + 화면 내 읽기 배지(자막) 폴백
+     · 반복 듣기 단일 컨트롤러(토큰 + 타이머 1개) — 멈추기 시 잔류 타이머·발화 0
+   ============================================================ */
+(function () {
+  'use strict';
+  var doc = document;
+  var synth = window.speechSynthesis || null;
+  var Utter = window.SpeechSynthesisUtterance || null;
+  var supported = !!(synth && Utter);
+
+  var api = {
+    supported: supported,
+    version: '1.0',
+    voices: [], voiceKo: null, voicesLoaded: false, voicesCalls: 0,
+    mode: supported ? 'tts' : 'none',       // tts | fallback | none
+    speaking: false, lastText: '', lastError: '', speakCalls: 0, cancelCalls: 0,
+    ttsStarts: 0, ttsEnds: 0, fallbackCount: 0, retryCount: 0,
+    seq: 0, _started: false, _cur: null, _keep: [],
+    _queueT: 0, _startT: 0, _idleT: 0, _fallbackT: 0,
+    _badge: null, _onPanic: null, _unlocked: false, _pollT: 0,
+    _repeat: { on: false, token: 0, timer: 0, text: '', gap: 3200, ui: null, opts: null }
+  };
+
+  /* ---------- 음성 목록 (지연 로딩 대응) ---------- */
+  function pickKo(vs) {
+    var i, v, lang;
+    for (i = 0; i < vs.length; i++) { v = vs[i]; lang = String(v.lang || '').replace('_', '-'); if (/^ko(-|$)/i.test(lang)) return v; }
+    for (i = 0; i < vs.length; i++) { v = vs[i]; if (/korean|한국/i.test(v.name || '')) return v; }
+    for (i = 0; i < vs.length; i++) { v = vs[i]; if (/ko/i.test(v.lang || '')) return v; }
+    return null;
+  }
+  function loadVoices() {
+    api.voicesCalls++;
+    if (!supported || !synth.getVoices) return api.voices;
+    var vs = [];
+    try { vs = synth.getVoices() || []; } catch (e) { vs = []; }
+    if (vs.length) {
+      api.voices = vs;
+      api.voicesLoaded = true;
+      api.voiceKo = pickKo(vs) || api.voiceKo;
+    }
+    return api.voices;
+  }
+  if (supported) {
+    loadVoices();
+    try {
+      if (synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices);
+      else synth.onvoiceschanged = loadVoices;
+    } catch (e) { /* ignore */ }
+    // Android WebView/삼성 인터넷: voiceschanged 가 늦게 오거나 안 올 때 대비 폴링
+    var tries = 0;
+    api._pollT = setInterval(function () {
+      tries++;
+      loadVoices();
+      if (api.voices.length || tries >= 16) { clearInterval(api._pollT); api._pollT = 0; }
+    }, 250);
+  }
+
+  /* ---------- 사용자 제스처 언락 (모바일 자동재생 차단 해제) ---------- */
+  function unlock() {
+    if (!supported || api._unlocked) return;
+    api._unlocked = true;
+    try { if (synth.paused) synth.resume(); } catch (e) { /* ignore */ }
+    try {
+      loadVoices();
+      // 아주 짧은 무음 발화로 TTS 엔진(오디오 출력)을 사용자 제스처 안에서 깨워 둔다
+      var u = new Utter(' ');
+      u.lang = api.voiceKo ? (api.voiceKo.lang || 'ko-KR') : 'ko-KR';
+      u.volume = 0.01; u.rate = 2; u.pitch = 1;
+      api._keep.push(u);
+      synth.speak(u);
+    } catch (e) { /* ignore */ }
+  }
+  doc.addEventListener('pointerdown', unlock, true);
+  doc.addEventListener('touchstart', unlock, true);
+  doc.addEventListener('click', unlock, true);
+
+  /* ---------- 화면 내 읽기 배지 (말하는 중 / 자막 폴백) ---------- */
+  function badgeEl() {
+    if (api._badge) return api._badge;
+    var el = doc.createElement('div');
+    el.id = 'v81SpeechBadge'; el.className = 'v81-speech-badge'; el.hidden = true;
+    el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+    doc.body.appendChild(el);
+    api._badge = el; return el;
+  }
+  function showBadge(kind, text) {
+    var el = badgeEl();
+    el.hidden = false;
+    el.classList.toggle('fallback', kind === 'fallback');
+    el.classList.toggle('reading', kind === 'reading');
+    el.innerHTML = kind === 'fallback'
+      ? '<b>🔇 자막으로 읽어요</b><span>“' + esc(text) + '”</span>'
+      : '<b>🔊 읽는 중</b><span>“' + esc(text) + '”</span>';
+  }
+  function hideBadge() { if (api._badge) { api._badge.hidden = true; api._badge.classList.remove('reading', 'fallback'); } }
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  /* ---------- Web Audio 비프 폴백 (TTS 불가 시 음정 안내음) ---------- */
+  function beep(text) {
+    try {
+      var A = window.__app;
+      var ctx = A && A.getAudio ? A.getAudio() : null;
+      if (!ctx) return false;
+      if (ctx.state === 'suspended') { try { var p = ctx.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) { /* ignore */ } }
+      var syl = Math.max(2, Math.min(6, String(text || '').replace(/[^가-힣a-zA-Z0-9]/g, '').length > 6 ? 4 : (String(text || '').split(/[\s!?.]+/).filter(Boolean).length || 2)));
+      var notes = [523.25, 659.25, 783.99, 880.0, 987.77, 1046.5];
+      var t0 = ctx.currentTime + 0.02;
+      for (var i = 0; i < syl; i++) {
+        var t = t0 + i * 0.13;
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(notes[i % notes.length], t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.14, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0006, t + 0.11);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.13);
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- 발화 ---------- */
+  function clearSpeakTimers() {
+    if (api._queueT) { clearTimeout(api._queueT); api._queueT = 0; }
+    if (api._startT) { clearTimeout(api._startT); api._startT = 0; }
+    if (api._idleT) { clearTimeout(api._idleT); api._idleT = 0; }
+    if (api._fallbackT) { clearTimeout(api._fallbackT); api._fallbackT = 0; }
+  }
+  function doCancel() {
+    if (!supported) return;
+    api.cancelCalls++;
+    try { synth.cancel(); } catch (e) { /* ignore */ }
+  }
+
+  function fallback(text, reason, seq, onEnd) {
+    if (seq !== api.seq) return;
+    api.mode = 'fallback'; api.lastError = reason || 'fallback'; api.fallbackCount++;
+    api.speaking = false; api._started = false;
+    if (api._startT) { clearTimeout(api._startT); api._startT = 0; }
+    showBadge('fallback', text);
+    var beeped = beep(text);
+    if (api._fallbackT) clearTimeout(api._fallbackT);
+    api._fallbackT = setTimeout(function () {
+      api._fallbackT = 0;
+      if (seq !== api.seq) return;
+      hideBadge();
+      if (typeof onEnd === 'function') { try { onEnd(); } catch (e) { /* ignore */ } }
+    }, 1300 + (beeped ? 500 : 0));
+  }
+
+  function speak(text, opt) {
+    opt = opt || {};
+    text = String(text || '');
+    api.lastText = text; api.speakCalls++;
+    var seq = ++api.seq; api._started = false;
+    if (api._fallbackT) { clearTimeout(api._fallbackT); api._fallbackT = 0; }
+
+    if (!supported) { fallback(text, 'unsupported', seq, opt.onEnd); return false; }
+
+    var hadActive = false;
+    try { hadActive = !!(synth.speaking || synth.pending); } catch (e) { hadActive = false; }
+    if (hadActive || api._cur) { doCancel(); }   // 이전 발화 정리 (Android 에서는 cancel 직후 speak 가 씹히므로 잠시 뒤 발화)
+    if (api._queueT) { clearTimeout(api._queueT); api._queueT = 0; }
+    if (api._startT) { clearTimeout(api._startT); api._startT = 0; }
+
+    var attempt = 0;
+    var delay = (hadActive || api._cur) ? 45 : 0;
+
+    function fire() {
+      api._queueT = 0;
+      if (seq !== api.seq) return;
+      var u;
+      try {
+        u = new Utter(text);
+      } catch (e) { fallback(text, 'construct', seq, opt.onEnd); return; }
+      var ko = api.voiceKo;
+      if (!api.voices.length) { loadVoices(); ko = api.voiceKo; }
+      if (attempt === 0) {
+        if (ko) { try { u.voice = ko; } catch (e) { /* ignore */ } u.lang = ko.lang || 'ko-KR'; }
+        else u.lang = 'ko-KR';
+        u.rate = typeof opt.rate === 'number' ? opt.rate : 0.86;
+        u.pitch = typeof opt.pitch === 'number' ? opt.pitch : 1.18;
+      } else {
+        // ko 음성 없음/실패 → 빈 lang + 기본 음성으로 한 번 더 시도
+        u.lang = '';
+        u.rate = typeof opt.rate === 'number' ? opt.rate : 0.86;
+        u.pitch = typeof opt.pitch === 'number' ? opt.pitch : 1.18;
+      }
+      u.volume = 1;
+      api._cur = u;
+      api._keep.push(u); if (api._keep.length > 12) api._keep.shift();   // GC 방지
+      u.onstart = function () {
+        if (seq !== api.seq) return;
+        api._started = true; api.speaking = true; api.mode = 'tts'; api.ttsStarts++;
+        if (api._startT) { clearTimeout(api._startT); api._startT = 0; }
+        showBadge('reading', text);
+      };
+      u.onend = function () {
+        if (seq !== api.seq) return;
+        api.speaking = false; api._cur = null; api.ttsEnds++;
+        hideBadge();
+        if (typeof opt.onEnd === 'function') { try { opt.onEnd(); } catch (e) { /* ignore */ } }
+      };
+      u.onerror = function (ev) {
+        if (seq !== api.seq) return;
+        var err = (ev && ev.error) || 'error';
+        if (err === 'interrupted' || err === 'canceled') return;
+        api.lastError = err;
+        api.speaking = false; api._cur = null;
+        if (attempt === 0 && (err === 'language-unavailable' || err === 'voice-unavailable')) {
+          attempt = 1; api.retryCount++;
+          try { synth.cancel(); } catch (e) { /* ignore */ }
+          api._queueT = setTimeout(fire, 45);
+          return;
+        }
+        fallback(text, err, seq, opt.onEnd);
+      };
+      try {
+        if (synth.paused) { try { synth.resume(); } catch (e2) { /* ignore */ } }
+        synth.speak(u);
+      } catch (e3) { fallback(text, 'throw', seq, opt.onEnd); return; }
+      // 시작 워치독 — 1.4초 안에 onstart 가 없으면 소리가 안 나는 기기로 보고 폴백
+      api._startT = setTimeout(function () {
+        api._startT = 0;
+        if (seq !== api.seq || api._started) return;
+        try { synth.cancel(); } catch (e4) { /* ignore */ }
+        if (attempt === 0) { attempt = 1; api.retryCount++; api._queueT = setTimeout(fire, 45); return; }
+        fallback(text, 'no-start', seq, opt.onEnd);
+      }, 1400);
+    }
+
+    if (delay > 0) api._queueT = setTimeout(fire, delay); else fire();
+    return true;
+  }
+
+  /* ---------- 정지 ---------- */
+  function stop(opt) {
+    opt = opt || {};
+    api.seq++;
+    clearSpeakTimers();
+    doCancel();
+    api.speaking = false; api._cur = null; api._started = false;
+    if (!opt.keepBadge) hideBadge();
+  }
+
+  /* ---------- 반복 듣기 단일 컨트롤러 ---------- */
+  var R = api._repeat;
+  function repeatUI(on) { if (typeof R.ui === 'function') { try { R.ui(!!on); } catch (e) { /* ignore */ } } }
+  function clearRepeatTimer() { if (R.timer) { clearTimeout(R.timer); R.timer = 0; } }
+  function repeatStop(opt) {
+    opt = opt || {};
+    R.token++;
+    var wasOn = R.on;
+    R.on = false; clearRepeatTimer();
+    if (!opt.keepSpeech) stop();
+    repeatUI(false);
+    return wasOn;
+  }
+  function repeatStart(text, ui, opt) {
+    opt = opt || {};
+    repeatStop({ keepSpeech: true });
+    R.token++;
+    var token = R.token;
+    R.on = true; R.text = String(text || ''); R.gap = typeof opt.gap === 'number' ? opt.gap : 3200; R.ui = ui || null; R.opts = opt;
+    repeatUI(true);
+    function tick() {
+      R.timer = 0;
+      if (!R.on || R.token !== token) return;
+      speak(R.text, {
+        rate: opt.rate, pitch: opt.pitch,
+        onEnd: function () {
+          if (!R.on || R.token !== token) return;
+          clearRepeatTimer();
+          R.timer = setTimeout(tick, R.gap);
+        }
+      });
+    }
+    tick();
+    return token;
+  }
+  api.repeat = {
+    start: repeatStart, stop: repeatStop,
+    toggle: function (text, ui, opt) { if (R.on) { repeatStop(); return false; } repeatStart(text, ui, opt); return true; },
+    isOn: function () { return !!R.on; },
+    token: function () { return R.token; },
+    timerActive: function () { return !!R.timer; }
+  };
+
+  /* ---------- 화면 전환/백그라운드 시 강제 정지 ---------- */
+  function panic() {
+    repeatStop();
+    stop();
+    if (typeof api._onPanic === 'function') { try { api._onPanic(); } catch (e) { /* ignore */ } }
+  }
+  doc.addEventListener('visibilitychange', function () { if (doc.hidden) panic(); });
+  window.addEventListener('blur', function () { if (R.on) repeatStop(); });
+
+  window.__v81TTS = api;
+  api.speak = speak; api.stop = stop; api.panic = panic; api.unlock = unlock; api.loadVoices = loadVoices;
+  api.diag = function () {
+    return {
+      supported: supported, mode: api.mode, speaking: api.speaking, lastText: api.lastText, lastError: api.lastError,
+      voices: api.voices.length, voicesLoaded: api.voicesLoaded, voiceKo: api.voiceKo ? (api.voiceKo.lang + ' / ' + api.voiceKo.name) : null,
+      speakCalls: api.speakCalls, cancelCalls: api.cancelCalls, ttsStarts: api.ttsStarts, ttsEnds: api.ttsEnds,
+      fallbackCount: api.fallbackCount, retryCount: api.retryCount, seq: api.seq,
+      repeatOn: R.on, repeatToken: R.token, repeatTimerActive: !!R.timer, queueTimer: !!api._queueT, startTimer: !!api._startT, fallbackTimer: !!api._fallbackT,
+      unlocked: api._unlocked, keep: api._keep.length, badge: api._badge ? !api._badge.hidden : false
+    };
+  };
+})();
+
+/* ============================================================
+   꾸물꾸물 색칠 스튜디오 v8.1 — ✍️ 한자 공부 (기초 50자 · 획순 · 읽어주기)
+   · 한자 선택 → 큰 획순 애니메이션 카드 + 옆에 바로 따라 쓰는 연습 캔버스 (2분할)
+   · 🔊 읽어주기: v81 TTS 컨트롤러(음성 지연 로딩·언락·폴백 배지/비프)
+   · 🔁 반복 듣기: 단일 컨트롤러 토큰 — 멈추기/선택 변경/탭 이동/닫기/백그라운드에서 즉시 정지
+   · 🖍️ 도화지에서 따라쓰기 → 한자 가이드 페이지 + 따라그리기(흐림) + 쓰기 도구 자동 전환
    ============================================================ */
 (function () {
   'use strict';
   var A = window.__app, V5 = window.__v5, V6 = window.__v6, V7 = window.__v7, doc = document;
   var DATA = window.__V8HANJA || [], CATS = window.__V8HANJA_CATS || ['전체'];
   var PICS = window.__V8PICS || {};
-  if (!A || !DATA.length) { console.warn('[v8.0] hanja data/app not ready'); return; }
+  if (!A || !DATA.length) { console.warn('[v8.1] hanja data/app not ready'); return; }
   var $ = function (s, r) { return (r || doc).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
   function mk(tag, cls, html) { var e = doc.createElement(tag); if (cls) e.className = cls; if (html !== undefined && html !== null) e.innerHTML = html; return e; }
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
 
-  var state = { cur: 14, cat: '전체', tab: 'study', anim: null, repeatTimer: 0, repeatOn: false, opened: false };   // 기본 선택: 木(나무 목)
+  var state = { cur: 14, cat: '전체', tab: 'study', anim: null, animProg: 0, repeatOn: false, opened: false, openCount: 0 };   // 기본 선택: 木(나무 목)
   var speech = { supported: !!(window.speechSynthesis && window.SpeechSynthesisUtterance), last: '', count: 0, voices: 0 };
 
-  /* ---------- 🔊 읽어주기 ---------- */
-  function speak(text) {
+  function TTS() { return window.__v81TTS || null; }
+
+  /* ---------- 🔊 읽어주기 (v81 TTS 컨트롤러 사용) ---------- */
+  function setSayStatus(txt, cls) {
+    var el = modal && $('#v81SayStatus', modal); if (!el) return;
+    el.textContent = txt || '';
+    el.classList.toggle('fallback', cls === 'fallback');
+    el.classList.toggle('reading', cls === 'reading');
+  }
+  function speak(text, opt) {
+    opt = opt || {};
     speech.last = text; speech.count++;
-    if (!speech.supported) {
+    var T = TTS();
+    if (!T) {
       try { A.showToast('🔊 이 기기에서는 읽어주기가 안 돼요 — 글자를 소리 내어 따라 읽어 보세요!', 2400); } catch (e) { /* ignore */ }
       return false;
     }
-    try {
-      var ss = window.speechSynthesis;
-      ss.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ko-KR'; u.rate = 0.86; u.pitch = 1.18; u.volume = 1;
-      var vs = ss.getVoices ? (ss.getVoices() || []) : [];
-      speech.voices = vs.length;
-      var ko = null;
-      for (var i = 0; i < vs.length; i++) { if (/ko/i.test(vs[i].lang || '')) { ko = vs[i]; break; } }
-      if (ko) u.voice = ko;
-      ss.speak(u);
-      return true;
-    } catch (e) { return false; }
+    var before = T.fallbackCount;
+    var ok = T.speak(text, {
+      rate: typeof opt.rate === 'number' ? opt.rate : 0.86,
+      pitch: typeof opt.pitch === 'number' ? opt.pitch : 1.18,
+      onEnd: function () { setSayStatus(''); if (typeof opt.onEnd === 'function') opt.onEnd(); }
+    });
+    speech.voices = T.voices.length;
+    setSayStatus('🔊 읽는 중…', 'reading');
+    // 폴백(소리 대신 자막)으로 떨어졌는지 잠시 뒤 반영
+    setTimeout(function () {
+      var T2 = TTS(); if (!T2) return;
+      if (T2.fallbackCount > before && T2.diag().badge) setSayStatus('🔇 소리 대신 자막으로 보여 줘요', 'fallback');
+    }, 1500);
+    return ok;
   }
   function sayItem(item, withCall) {
     var t = withCall === false ? (item.eum + '! ' + item.say) : item.say;
     return speak(t);
   }
+  function repeatUI(on) {
+    var rb = modal && $('#v8RepeatBtn', modal);
+    if (rb) {
+      rb.classList.toggle('on', !!on);
+      rb.textContent = on ? '⏹ 반복 멈추기' : '🔁 반복 듣기';
+      rb.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
   function stopRepeat() {
     state.repeatOn = false;
-    clearInterval(state.repeatTimer); state.repeatTimer = 0;
-    var rb = $('#v8RepeatBtn'); if (rb) { rb.classList.remove('on'); rb.textContent = '🔁 반복 듣기'; }
+    var T = TTS();
+    if (T) T.repeat.stop({ keepSpeech: true });
+    repeatUI(false);
+  }
+  function stopAllSpeech() {
+    state.repeatOn = false;
+    var T = TTS();
+    if (T) T.repeat.stop();      // keepSpeech=false → 반복 토큰 무효 + 타이머 해제 + stop() 포함
+    repeatUI(false);
+    setSayStatus('');
   }
   function toggleRepeat() {
-    if (state.repeatOn) { stopRepeat(); return; }
+    var T = TTS();
+    if (!T) { try { A.showToast('🔊 이 기기에서는 반복 듣기가 안 돼요', 2000); } catch (e) { /* ignore */ } return; }
+    if (state.repeatOn || T.repeat.isOn()) { stopAllSpeech(); return; }
     state.repeatOn = true;
-    var rb = $('#v8RepeatBtn'); if (rb) { rb.classList.add('on'); rb.textContent = '⏹ 반복 멈추기'; }
-    sayItem(DATA[state.cur]);
-    state.repeatTimer = setInterval(function () { sayItem(DATA[state.cur]); }, 3200);
+    var it = DATA[state.cur];
+    T.repeat.start(it.say, repeatUI, { rate: 0.86, pitch: 1.18, gap: 3200 });
+    setSayStatus('🔁 반복 듣는 중…', 'reading');
   }
+  if (TTS()) {
+    TTS()._onPanic = function () { state.repeatOn = false; repeatUI(false); };
+  }
+  doc.addEventListener('visibilitychange', function () {
+    if (doc.hidden) { state.repeatOn = false; repeatUI(false); if (modal) { cancelAnim(); } }
+  });
 
   /* ---------- 획 그리기 (공용) ---------- */
   function strokeLen(pts) { var L = 0; for (var i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; }
 
-  /* ---------- 획순 번호 배지 자동 충돌 회피 배치 (공용: 한자 공부 · 따라쓰기 가이드 · 게임) ----------
-     각 획의 후보 좌표 = 시작점 + 15% / 28% / 42% 지점 × 수직 방향 오프셋(0, ±1.15r, ±1.75r, ±2.3r)
-     이미 배치한 배지 중심과의 거리 >= 2.3 × 배지 반지름(BADGE_GAP) 인 후보 중
-     시작점에서 가장 가까운 곳(다른 획 위에 얹히면 가중치)을 고른다. ---------- */
+  /* ---------- 획순 번호 배지 자동 충돌 회피 배치 (공용: 한자 공부 · 따라쓰기 가이드 · 게임) ---------- */
   var BADGE_GAP = 2.3;
   var BADGE_FRACS = [0, 0.15, 0.28, 0.42];
   var BADGE_OFFS = [0, 1.15, -1.15, 1.75, -1.75, 2.3, -2.3];
@@ -16993,15 +17674,15 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
     ctx.restore();
   }
 
-  /* ---------- 모달 DOM ---------- */
+  /* ---------- 모달 DOM (좌: 한자 목록 · 가운데: 큰 획순 애니메이션 · 우: 바로 따라 쓰기) ---------- */
   var modal = null;
   function buildModal() {
     modal = mk('div', 'modal-backdrop'); modal.id = 'v8HanjaModal'; modal.hidden = true;
     modal.innerHTML =
-      '<div class="modal-card v8-card" role="dialog" aria-label="한자 공부">' +
+      '<div class="modal-card v8-card v81-card" role="dialog" aria-label="한자 공부">' +
         '<div class="v8-head">' +
           '<div><h2>✍️ 한자 공부 <span class="v3-badge">기초 한자 50자</span></h2>' +
-          '<p>상형자·8급 기초 한자 — 획순을 보고, 소리로 듣고, 따라 쓰고, 게임으로 놀아요!</p></div>' +
+          '<p>상형자·8급 기초 한자 — 큰 획순을 보고, 소리로 듣고, 옆에 바로 따라 쓰고, 게임으로 놀아요!</p></div>' +
           '<button type="button" class="v72-x-btn" id="v8HanjaClose" aria-label="닫기" title="닫기">✕</button>' +
         '</div>' +
         '<div class="v8-tabs">' +
@@ -17009,20 +17690,30 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
           '<button type="button" class="v8-tab-btn" data-tab="games">🎮 한자 놀이 4종</button>' +
         '</div>' +
         '<div class="v8-pane" id="v8PaneStudy">' +
-          '<div class="v8-cats" id="v8Cats"></div>' +
-          '<div class="v8-study">' +
-            '<div class="v8-grid" id="v8Grid"></div>' +
-            '<div class="v8-detail" id="v8Detail">' +
-              '<canvas id="v8StrokeCanvas" width="640" height="640" aria-label="한자 획순"></canvas>' +
-              '<div class="v8-name"><span class="v8-emoji" id="v8Emoji">🌳</span><b id="v8Char">木</b><span id="v8Read">나무 목</span></div>' +
-              '<div class="v8-say" id="v8Say"></div>' +
-              '<div class="v8-btns">' +
-                '<button type="button" class="v8-btn accent" id="v8SpeakBtn">🔊 읽어주기</button>' +
-                '<button type="button" class="v8-btn" id="v8RepeatBtn">🔁 반복 듣기</button>' +
-                '<button type="button" class="v8-btn" id="v8AnimBtn">▶ 획순 애니메이션</button>' +
-                '<button type="button" class="v8-btn primary" id="v8TraceBtn">🖍️ 도화지에서 따라쓰기</button>' +
-              '</div>' +
+          '<div class="v81-study">' +
+            '<div class="v81-side">' +
+              '<div class="v8-cats" id="v8Cats"></div>' +
+              '<div class="v8-grid" id="v8Grid"></div>' +
             '</div>' +
+            '<div class="v81-cardbox v81-anim">' +
+              '<div class="v81-cardhead"><span>🎬 획순 애니메이션</span><b id="v8AnimStep">1 / 1획</b></div>' +
+              '<canvas id="v8StrokeCanvas" width="900" height="900" aria-label="한자 획순"></canvas>' +
+            '</div>' +
+            '<div class="v81-cardbox v81-write">' +
+              '<div class="v81-cardhead"><span>✍️ 바로 따라 쓰기 <b id="v81PracticeState"></b></span><button type="button" class="v81-mini" id="v81PracticeClear">🧽 지우기</button></div>' +
+              '<canvas id="v81Practice" width="900" height="900" aria-label="한자 따라쓰기 연습"></canvas>' +
+            '</div>' +
+          '</div>' +
+          '<div class="v81-info">' +
+            '<div class="v8-name"><span class="v8-emoji" id="v8Emoji">🌳</span><b id="v8Char">木</b><span id="v8Read">나무 목</span></div>' +
+            '<div class="v8-say" id="v8Say"></div>' +
+            '<div class="v81-status" id="v81SayStatus"></div>' +
+          '</div>' +
+          '<div class="v8-btns">' +
+            '<button type="button" class="v8-btn accent" id="v8SpeakBtn">🔊 읽어주기</button>' +
+            '<button type="button" class="v8-btn" id="v8RepeatBtn" aria-pressed="false">🔁 반복 듣기</button>' +
+            '<button type="button" class="v8-btn" id="v8AnimBtn">▶ 획순 애니메이션</button>' +
+            '<button type="button" class="v8-btn primary" id="v8TraceBtn">🖍️ 도화지에서 따라쓰기</button>' +
           '</div>' +
         '</div>' +
         '<div class="v8-pane" id="v8PaneGames" hidden>' +
@@ -17059,11 +17750,16 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
     $('#v8HanjaClose', modal).addEventListener('click', close);
     $('#v8HanjaDone', modal).addEventListener('click', close);
     modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
-    $('#v8SpeakBtn', modal).addEventListener('click', function () { sayItem(DATA[state.cur]); try { A.snd.click(); } catch (e) { /* ignore */ } });
+    $('#v8SpeakBtn', modal).addEventListener('click', function () { stopRepeatOnly(); sayItem(DATA[state.cur]); try { A.snd.click(); } catch (e) { /* ignore */ } });
     $('#v8RepeatBtn', modal).addEventListener('click', function () { toggleRepeat(); try { A.snd.click(); } catch (e) { /* ignore */ } });
     $('#v8AnimBtn', modal).addEventListener('click', function () { startAnim(); try { A.snd.click(); } catch (e) { /* ignore */ } });
     $('#v8TraceBtn', modal).addEventListener('click', function () { openOnPaper(DATA[state.cur]); });
+    $('#v81PracticeClear', modal).addEventListener('click', function () { clearPractice(); try { A.snd.click(); } catch (e) { /* ignore */ } });
+    initPractice();
     renderGrid(); renderGames(); select(state.cur, false);
+  }
+  function stopRepeatOnly() {
+    if (state.repeatOn) { state.repeatOn = false; repeatUI(false); var T = TTS(); if (T) T.repeat.stop({ keepSpeech: false }); }
   }
   function renderGrid() {
     var grid = $('#v8Grid', modal); if (!grid) return;
@@ -17076,11 +17772,13 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
     });
   }
   function setTab(t) {
+    var prev = state.tab;
     state.tab = t === 'games' ? 'games' : 'study';
     if (state.tab === 'games' && !(window.__v8 && window.__v8.on && window.__v8.on.hanjaGames)) {
       try { A.showToast('🎮 한자 게임이 꺼져 있어요 — ⚙️ 설정에서 켜 주세요', 1800); } catch (e) { /* ignore */ }
       state.tab = 'study';
     }
+    if (prev !== state.tab) { stopAllSpeech(); cancelAnim(); }
     $$('.v8-tab-btn', modal).forEach(function (b) { b.classList.toggle('on', b.dataset.tab === state.tab); });
     var ps = $('#v8PaneStudy', modal), pg = $('#v8PaneGames', modal);
     if (ps) ps.hidden = state.tab !== 'study';
@@ -17099,29 +17797,42 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
     var eEl = $('#v8Emoji', modal); if (eEl) eEl.textContent = it.emoji;
     var rEl = $('#v8Read', modal); if (rEl) rEl.textContent = it.hun + ' ' + it.eum + ' · ' + it.cat;
     var sEl = $('#v8Say', modal); if (sEl) sEl.textContent = '“' + it.say + '”';
+    stopAllSpeech();           // 다른 한자를 고르면 반복·읽기 모두 즉시 정지
+    clearPractice();
     startAnim();
-    if (doSpeak) { stopRepeat(); sayItem(it); }
+    if (doSpeak) sayItem(it);
   }
 
-  /* ---------- 획순 애니메이션 ---------- */
+  /* ---------- 획순 애니메이션 (큰 카드) ---------- */
   var cv, cx;
+  function animGeom() {
+    var W = cv.width, H = cv.height;
+    var S = Math.min(W, H) * 0.86;
+    return { W: W, H: H, S: S, ox: (W - S) / 2, oy: (H - S) / 2 };
+  }
   function drawFrame(progress) {
     if (!cv) { cv = $('#v8StrokeCanvas', modal); if (!cv) return; cx = cv.getContext('2d'); }
     if (!cx) cx = cv.getContext('2d');
-    var it = DATA[state.cur], W = cv.width, H = cv.height;
+    var it = DATA[state.cur], g = animGeom(), W = g.W, H = g.H;
+    state.animProg = progress === undefined ? it.strokes.length : progress;
     cx.clearRect(0, 0, W, H);
     cx.fillStyle = '#fffdf8'; cx.fillRect(0, 0, W, H);
-    var S = Math.min(W, H) * 0.84, ox = (W - S) / 2, oy = (H - S) / 2 + 6;
-    drawGrid(cx, ox, oy, S, '#eadcc9');
-    drawStrokeArt(cx, it, ox, oy, S, progress, { numbers: true });
+    drawGrid(cx, g.ox, g.oy, g.S, '#eadcc9');
+    drawStrokeArt(cx, it, g.ox, g.oy, g.S, progress, { numbers: true });
+    var stp = $('#v8AnimStep', modal);
+    if (stp) {
+      var n = it.strokes.length, cur = progress === undefined ? n : Math.min(n, Math.floor(progress) + 1);
+      stp.textContent = cur + ' / ' + n + '획';
+    }
   }
   function startAnim() {
     cancelAnim();
-    if (!modal || modal.hidden) return;
+    if (!modal || modal.hidden || state.tab !== 'study') return;
     var it = DATA[state.cur], n = it.strokes.length;
     var t0 = performance.now(), per = 560, hold = 900;
     state.anim = { raf: 0 };
     function step(now) {
+      if (!modal || modal.hidden || state.tab !== 'study') { state.anim = null; return; }
       var total = n * per, el = now - t0;
       var prog = el >= total ? n : el / per;
       drawFrame(prog);
@@ -17131,6 +17842,80 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
     state.anim.raf = requestAnimationFrame(step);
   }
   function cancelAnim() { if (state.anim && state.anim.raf) cancelAnimationFrame(state.anim.raf); state.anim = null; }
+
+  /* ---------- ✍️ 바로 따라 쓰기 연습 캔버스 (손가락·S펜·마우스) ---------- */
+  var prac = { cv: null, ctx: null, ink: [], cur: null, pid: null, strokesDone: 0 };
+  function pracGeom() { var S = 900, pad = S * 0.09; return { S: S, pad: pad, box: S - pad * 2 }; }
+  function drawPractice() {
+    if (!prac.cv) return;
+    var x = prac.ctx, S = 900, g = pracGeom(), pad = g.pad, box = g.box;
+    var it = DATA[state.cur]; if (!it) return;
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.clearRect(0, 0, S, S);
+    x.fillStyle = '#fffdf8'; x.fillRect(0, 0, S, S);
+    x.save(); x.strokeStyle = '#eadcc9'; x.lineWidth = 2.5; x.setLineDash([14, 14]); x.strokeRect(pad, pad, box, box);
+    x.beginPath(); x.moveTo(S / 2, pad); x.lineTo(S / 2, S - pad); x.moveTo(pad, S / 2); x.lineTo(S - pad, S / 2); x.stroke(); x.restore();
+    // 연한 따라쓰기 도안(번호 포함)
+    drawStrokeArt(x, it, pad, pad, box, undefined, { numbers: true, ink: '#d6c4ad', faint: '#e3d6c5', numBg: '#fff8ec', numCol: '#d29a66' });
+    drawInk();
+    var pst = modal && $('#v81PracticeState', modal);
+    if (pst) pst.textContent = prac.ink.length ? ('· ' + prac.ink.length + '획 썼어요!') : '· 손가락·S펜으로 써 보세요';
+  }
+  function drawInk() {
+    var x = prac.ctx, S = 900, g = pracGeom(), box = g.box;
+    x.save(); x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#3d72d9'; x.lineWidth = Math.max(10, box * 0.052);
+    var all = prac.ink.slice(); if (prac.cur) all.push(prac.cur);
+    for (var i = 0; i < all.length; i++) {
+      var pts = all[i]; if (!pts || pts.length < 2) continue;
+      x.beginPath(); x.moveTo(pts[0][0], pts[0][1]);
+      for (var k = 1; k < pts.length; k++) x.lineTo(pts[k][0], pts[k][1]);
+      x.stroke();
+    }
+    x.restore();
+  }
+  function clearPractice() {
+    prac.ink = []; prac.cur = null; prac.pid = null; prac.strokesDone = 0;
+    if (prac.cv) drawPractice();
+  }
+  function initPractice() {
+    prac.cv = $('#v81Practice', modal); if (!prac.cv) return;
+    prac.ctx = prac.cv.getContext('2d');
+    var cvp = prac.cv;
+    function loc(e) { var r = cvp.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 900, (e.clientY - r.top) / r.height * 900]; }
+    cvp.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (prac.pid !== null) return;
+      e.preventDefault();
+      prac.pid = e.pointerId; prac.cur = [loc(e)];
+      try { cvp.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      drawInk();
+    });
+    cvp.addEventListener('pointermove', function (e) {
+      if (prac.pid !== e.pointerId || !prac.cur) return;
+      e.preventDefault();
+      var last = prac.cur[prac.cur.length - 1], p = loc(e);
+      if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 1.2) return;
+      prac.cur.push(p);
+      drawInk();
+    });
+    function finish(e) {
+      if (prac.pid !== e.pointerId) return;
+      var pts = prac.cur;
+      prac.pid = null; prac.cur = null;
+      if (pts && pts.length >= 2) { prac.ink.push(pts); prac.strokesDone++; }
+      drawPractice();
+    }
+    cvp.addEventListener('pointerup', finish);
+    cvp.addEventListener('pointercancel', finish);
+    cvp.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && e.buttons === 0) finish(e); });
+    cvp.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  }
+  function practiceInfo() {
+    if (!prac.cv) return { ready: false };
+    var d = prac.ctx.getImageData(0, 0, 900, 900).data, inkN = 0;
+    for (var i = 0; i < d.length; i += 16) { if (d[i + 3] > 200 && d[i + 2] > d[i] + 40) inkN++; }
+    return { ready: true, strokes: prac.ink.length, strokesDone: prac.strokesDone, points: prac.cur ? prac.cur.length : 0, inkPixels: inkN, drawing: prac.pid !== null };
+  }
 
   /* ---------- 도화지 가이드 페이지 ---------- */
   function ensureHanjaPage() {
@@ -17180,9 +17965,9 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
   }
   function openOnPaper(item) {
     try {
+      stopAllSpeech();
       var W = $('#paintCanvas').width, H = $('#paintCanvas').height;
       var idx = ensureHanjaPage();
-      // 세계 크기가 바뀌었으면 lineData 크기 검사
       A.pages[idx].lineData = buildGuideData(item);
       A.pages[idx].name = '✍️ ' + item.c + ' ' + item.hun + ' ' + item.eum;
       try { A.closeDrawer(); } catch (e) { /* ignore */ }
@@ -17192,25 +17977,34 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
       A.selectPage(idx);
       A.state.traceMode = 'faint';
       try { A.syncTraceBtn(); } catch (e2) { /* ignore */ }
+      // v8.1: 따라쓰기 전에 채우기·스티커 도구였다면 바로 쓸 수 있는 펜으로 자동 전환 (먹통 원인 수정)
+      if (A.state.tool === 'fill' || A.state.tool === 'sticker' || A.state.special) {
+        A.state.tool = 'pen'; A.state.special = null;
+      }
+      try { A.syncUI(); } catch (e4) { /* ignore */ }
       close();
       try { A.showToast('✍️ ' + item.c + ' ' + item.hun + ' ' + item.eum + ' — 연한 가이드를 따라 써 보세요! 옆 그림도 색칠해요', 2600); A.snd.click(); } catch (e3) { /* ignore */ }
       return true;
-    } catch (e) { console.warn('[v8.0] hanja guide', e); return false; }
+    } catch (e) { console.warn('[v8.1] hanja guide', e); return false; }
   }
 
   /* ---------- 열기 / 닫기 ---------- */
   function open(tab) {
     if (!modal) buildModal();
+    if (state.openCount === 0) { try { if (window.__v73Asmr && window.__v73Asmr.killAll) window.__v73Asmr.killAll('hanja-open'); } catch (e0) { /* ignore */ } }
+    state.openCount++;
     modal.hidden = false;
     state.opened = true;
     setTab(tab || state.tab || 'study');
     select(state.cur, false);
+    drawPractice();
     try { if (window.__v8Sync) window.__v8Sync(); } catch (e) { /* ignore */ }
   }
   function close() {
     if (!modal) return;
-    cancelAnim(); stopRepeat();
+    cancelAnim(); stopAllSpeech();
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+    state.openCount = Math.max(0, state.openCount - 1);
     modal.hidden = true;
   }
 
@@ -17218,16 +18012,19 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
     open: open, close: close, select: function (i, doSpeak) { if (!modal) buildModal(); select(i, doSpeak); },
     openOnPaper: function (i) { return openOnPaper(DATA[i === undefined ? state.cur : i]); },
     setTab: setTab, isOpen: function () { return !!(modal && !modal.hidden); },
-    state: function () { return { cur: state.cur, cat: state.cat, tab: state.tab, count: DATA.length, opened: state.opened }; },
+    state: function () { return { cur: state.cur, cat: state.cat, tab: state.tab, count: DATA.length, opened: state.opened, repeatOn: state.repeatOn }; },
     speak: function (text) { return speak(text || DATA[state.cur].say); },
+    stop: function () { stopAllSpeech(); },
     speech: speech,
     drawFrame: drawFrame,
+    animInfo: function () { return { running: !!(state.anim && state.anim.raf), progress: state.animProg }; },
+    practice: { clear: clearPractice, info: practiceInfo, canvas: function () { return prac.cv; } },
     data: DATA
   };
 })();
 
 /* ============================================================
-   꾸물꾸물 색칠 스튜디오 v8.0 — 🎮 한자 게임 4종 세트
+   꾸물꾸물 색칠 스튜디오 v8.1 — 🎮 한자 게임 4종 세트
      1) 🃏 그림-한자 짝맞추기 (3D 플립 메모리 · 4쌍/6쌍)
      2) 🎯 소리 듣고 한자 콕! (훈·음 제시 → 4지선다 · 힌트 · 콤보)
      3) ✨ 획순 따라쓰기 별 모으기 (획 방향·정확도 판정 · 별 1~3개)
@@ -17238,14 +18035,19 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
   'use strict';
   var A = window.__app, doc = document;
   var DATA = window.__V8HANJA || [];
-  if (!A || !DATA.length) { console.warn('[v8.0] games: app/hanja not ready'); return; }
+  if (!A || !DATA.length) { console.warn('[v8.1] games: app/hanja not ready'); return; }
   var $ = function (s, r) { return (r || doc).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
   function mk(tag, cls, html) { var e = doc.createElement(tag); if (cls) e.className = cls; if (html !== undefined && html !== null) e.innerHTML = html; return e; }
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   function rnd(n) { return Math.floor(Math.random() * n); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function say(text) { try { if (window.__v8Hanja && window.__v8Hanja.speak) window.__v8Hanja.speak(text); } catch (e) { /* ignore */ } }
+  function say(text) {
+    try {
+      if (window.__v81TTS) { window.__v81TTS.speak(text, { rate: 0.9, pitch: 1.12 }); }
+      else if (window.__v8Hanja && window.__v8Hanja.speak) window.__v8Hanja.speak(text);
+    } catch (e) { /* ignore */ }
+  }
   function snd(name) { try { if (A.snd && A.snd[name]) A.snd[name](); } catch (e) { /* ignore */ } }
 
   /* ---------- 최고 기록 ---------- */
@@ -17281,6 +18083,7 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
     modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
   }
   function stopCurrent() {
+    stopSpeaking();
     if (cur.stop) { try { cur.stop(); } catch (e) { /* ignore */ } }
     cur.stop = null; cur.kind = '';
     cancelAnimationFrame(confRAF); if (confCtx) confCtx.clearRect(0, 0, confCv.width, confCv.height);
@@ -17295,6 +18098,7 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
     stopCurrent();
     modal.hidden = false;
     cur.kind = kind;
+    try { if (window.__v73Asmr && window.__v73Asmr.killAll) window.__v73Asmr.killAll('game-open'); } catch (e0) { /* ignore */ }
     requestAnimationFrame(function () { try { runConfetti(60, 1200); } catch (e) { /* ignore */ } });
     if (kind === 'memory') startMemory(4);
     else if (kind === 'quiz') startQuiz();
@@ -17434,6 +18238,7 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
      2) 🎯 소리 듣고 한자 콕!
      ============================================================ */
   function startQuiz() {
+    stopSpeaking();
     titleEl.textContent = '🎯 소리 듣고 한자 콕!';
     subEl.textContent = '들려주는 훈·음에 맞는 한자를 4개 중에서 고르세요. 연속 정답 콤보 보너스!';
     var S = { round: 0, total: 10, score: 0, combo: 0, maxCombo: 0, lock: false, it: null };
@@ -17513,7 +18318,12 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
     cur.stop = function () { stopSpeaking(); };
     next();
   }
-  function stopSpeaking() { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* ignore */ } }
+  function stopSpeaking() {
+    try {
+      if (window.__v81TTS) window.__v81TTS.stop();
+      else if (window.speechSynthesis) window.speechSynthesis.cancel();
+    } catch (e) { /* ignore */ }
+  }
 
   /* ============================================================
      3) ✨ 획순 따라쓰기 별 모으기
@@ -17572,6 +18382,7 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
   }
 
   function startTrace(idx) {
+    stopSpeaking();
     titleEl.textContent = '✨ 획순 따라쓰기 별 모으기';
     subEl.textContent = '번호 순서대로, 획의 시작점에서 끝점까지 따라 그어 보세요! 정확하면 별을 받아요.';
     var items = shuffle(DATA.slice()).slice(0, 5);
@@ -17613,15 +18424,15 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
       }
       // 완료 획(주황)·사용자 잉크 → 번호 배지가 가려지지 않도록 배지보다 먼저 그림
       cx.drawImage(ink, 0, 0);
-      // 획 번호 (한자 공부와 같은 자동 충돌 회피 배치)
-      var r = 22, bpos = (window.__v8Badge && window.__v8Badge.place) ? window.__v8Badge.place(it, r / box * 100) : null;
+      // 획 번호 (한자 공부와 같은 자동 충돌 회피 배치) — v8.1: 더 크고 읽기 쉽게
+      var r = 27, bpos = (window.__v8Badge && window.__v8Badge.place) ? window.__v8Badge.place(it, r / box * 100) : null;
       for (var n = 0; n < it.strokes.length; n++) {
         var p0 = it.strokes[n][0];
         var nx = (bpos && bpos[n]) ? pad + bpos[n][0] / 100 * box : pad + p0[0] / 100 * box;
         var ny = (bpos && bpos[n]) ? pad + bpos[n][1] / 100 * box : pad + p0[1] / 100 * box;
         cx.beginPath(); cx.arc(nx, ny, r, 0, Math.PI * 2); cx.fillStyle = n === S.si ? '#ffcf5c' : '#fff'; cx.fill();
         cx.strokeStyle = '#e08a4a'; cx.lineWidth = 3; cx.stroke();
-        cx.fillStyle = '#a4531f'; cx.font = '900 26px "Noto Sans CJK KR", sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(String(n + 1), nx, ny + 1);
+        cx.fillStyle = '#8a3d12'; cx.font = '900 32px "Noto Sans CJK KR", sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(String(n + 1), nx, ny + 1);
       }
       cx.restore();
       if (S.hintProg >= 0) {
@@ -17636,7 +18447,7 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
       // 현재 획 시작점 반짝 링
       var e0 = expC()[0];
       var pulse = 0.5 + 0.5 * Math.sin(performance.now() / 220);
-      cx.beginPath(); cx.arc(e0[0], e0[1], 16 + pulse * 8, 0, Math.PI * 2); cx.strokeStyle = 'rgba(255,138,61,.85)'; cx.lineWidth = 4; cx.stroke();
+      cx.beginPath(); cx.arc(e0[0], e0[1], 20 + pulse * 9, 0, Math.PI * 2); cx.strokeStyle = 'rgba(255,138,61,.85)'; cx.lineWidth = 5; cx.stroke();
     }
     var lastLoop = 0;
     function loop(now) {
@@ -17727,6 +18538,7 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
      4) 🎈 날아오는 한자 풍선 터뜨리기
      ============================================================ */
   function startBalloon() {
+    stopSpeaking();
     titleEl.textContent = '🎈 날아오는 한자 풍선 터뜨리기';
     subEl.textContent = '위에 제시된 훈·음의 한자 풍선을 톡! 누르세요. 틀리면 하트가 하나 사라져요.';
     var W = 960, H = 600;
@@ -17746,7 +18558,7 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
     var COLORS = ['#ffd1dc', '#ffe6a7', '#c9f0d8', '#c7e3ff', '#e3d1ff', '#ffd9b8', '#ffc9d6'];
     var puff = 0;
     function spawn(it) {
-      var r = 46 + rnd(12);
+      var r = 58 + rnd(14);   // v8.1: 한자가 더 크게 보이도록 풍선 확대
       var b = { it: it || DATA[rnd(DATA.length)], x: 70 + Math.random() * (W - 140), y: H + r + 20, r: r, vy: 42 + Math.random() * 24 + Math.min(75, S.score * 0.5), ph: Math.random() * 6.28, amp: 14 + Math.random() * 16, col: COLORS[rnd(COLORS.length)], born: performance.now() };
       S.balloons.push(b); return b;
     }
@@ -17824,7 +18636,7 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
         cx.fillStyle = grad; cx.beginPath(); cx.ellipse(0, 0, b.r * 0.86, b.r, 0, 0, 6.3); cx.fill();
         cx.strokeStyle = 'rgba(120,90,70,.35)'; cx.lineWidth = 3; cx.stroke();
         cx.fillStyle = b.col; cx.beginPath(); cx.moveTo(-9, b.r * 0.98); cx.lineTo(9, b.r * 0.98); cx.lineTo(0, b.r * 0.78); cx.closePath(); cx.fill(); cx.stroke();
-        cx.fillStyle = '#4a3426'; cx.font = '900 ' + Math.round(b.r * 0.82) + 'px "Noto Sans CJK KR", sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+        cx.fillStyle = '#3a2416'; cx.font = '900 ' + Math.round(b.r * 0.86) + 'px "Noto Sans CJK KR", sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
         cx.fillText(b.it.c, 0, 2);
         cx.fillStyle = 'rgba(255,255,255,.7)'; cx.beginPath(); cx.ellipse(-b.r * 0.36, -b.r * 0.42, b.r * 0.14, b.r * 0.24, -0.5, 0, 6.3); cx.fill();
         cx.restore();
@@ -17860,14 +18672,14 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
 })();
 
 /* ============================================================
-   꾸물꾸물 색칠 스튜디오 v8.0 — ❓ 스마트 도움말
+   꾸물꾸물 색칠 스튜디오 v8.1 — ❓ 스마트 도움말
    · 키보드 검색 + 🎤 말로 검색(Web Speech API)
    · 결과마다 쉬운 설명 · 위치 안내 · [바로 열기] 1탭 실행
    ============================================================ */
 (function () {
   'use strict';
   var A = window.__app, V5 = window.__v5, V6 = window.__v6, V7 = window.__v7, V71 = window.__v71, V72 = window.__v72, doc = document;
-  if (!A || !V5 || !V6) { console.warn('[v8.0] help: app not ready'); return; }
+  if (!A || !V5 || !V6) { console.warn('[v8.1] help: app not ready'); return; }
   var $ = function (s, r) { return (r || doc).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
   function mk(tag, cls, html) { var e = doc.createElement(tag); if (cls) e.className = cls; if (html !== undefined && html !== null) e.innerHTML = html; return e; }
@@ -17895,12 +18707,12 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
 
   /* ---------- 기능 사전 ---------- */
   var CATALOG = [
-    { id: 'fill', ico: '🪣', title: '물감통 채우기', keys: '채우기 물감통 색통 영역 콕 채색', desc: '물감통 도구로 선 안쪽을 누르면 그 영역이 한 번에 콕! 채워져요.', where: '🛠️ 도구 → 🪣 채우기', act: function () { tool('fill'); } },
-    { id: 'crayon', ico: '🖍️', title: '크레파스', keys: '크레파스 왁스 종이결 그리기', desc: '종이 결을 타는 진짜 크레파스 질감! 세게 누르면 진하고 굵어져요.', where: '🛠️ 도구 → 🖍️ 크레파스', act: function () { tool('crayon'); } },
-    { id: 'pencil', ico: '✏️', title: '색연필', keys: '색연필 연필 가는선', desc: '가느다란 선으로 쓱쓱 — 종이 결을 타는 색연필이에요.', where: '🛠️ 도구 → ✏️ 색연필', act: function () { tool('pencil'); } },
-    { id: 'watercolor', ico: '💧', title: '수채화 붓', keys: '수채화 물감 번짐 붓', desc: '젖은 물감이 번지고 가장자리에 물테가 생겨요.', where: '🛠️ 도구 → 💧 수채화', act: function () { tool('watercolor'); } },
-    { id: 'pen', ico: '🖊️', title: '매직펜 (알코올 마커)', keys: '매직펜 마커 펜', desc: '겹칠수록 진해지는 알코올 마커 느낌의 펜이에요.', where: '🛠️ 도구 → 🖊️ 매직펜', act: function () { tool('pen'); } },
-    { id: 'eraser', ico: '🧽', title: '고무지우개', keys: '지우개 고무 지우기 지우개가루', desc: '한 번에 지워지지 않고 단계적으로 옅어져요. 원본 도안은 안 지워져요!', where: '🛠️ 도구 → 🧽 지우개', act: function () { tool('eraser'); } },
+    { id: 'fill', ico: '🪣', title: '물감통 채우기', keys: '채우기 물감통 색통 영역 콕 채색', desc: '물감통 도구로 선 안쪽을 누르면 그 영역이 한 번에 콕! 채워져요.', where: '왼쪽 세로 도구바 🪣 채우기 (또는 🛠️ 도구)', act: function () { tool('fill'); } },
+    { id: 'crayon', ico: '🖍️', title: '크레파스', keys: '크레파스 왁스 종이결 그리기', desc: '종이 결을 타는 진짜 크레파스 질감! 세게 누르면 진하고 굵어져요.', where: '왼쪽 세로 도구바 🖍️ 크레파스', act: function () { tool('crayon'); } },
+    { id: 'pencil', ico: '✏️', title: '색연필', keys: '색연필 연필 가는선', desc: '가느다란 선으로 쓱쓱 — 종이 결을 타는 색연필이에요.', where: '왼쪽 세로 도구바 ✏️ 색연필', act: function () { tool('pencil'); } },
+    { id: 'watercolor', ico: '💧', title: '수채화 붓', keys: '수채화 물감 번짐 붓', desc: '젖은 물감이 번지고 가장자리에 물테가 생겨요.', where: '왼쪽 세로 도구바 💧 수채화', act: function () { tool('watercolor'); } },
+    { id: 'pen', ico: '🖊️', title: '매직펜 (알코올 마커)', keys: '매직펜 마커 펜', desc: '겹칠수록 진해지는 알코올 마커 느낌의 펜이에요.', where: '왼쪽 세로 도구바 🖊️ 매직펜', act: function () { tool('pen'); } },
+    { id: 'eraser', ico: '🧽', title: '고무지우개', keys: '지우개 고무 지우기 지우개가루', desc: '한 번에 지워지지 않고 단계적으로 옅어져요. 원본 도안은 안 지워져요!', where: '왼쪽 세로 도구바 🧽 지우개', act: function () { tool('eraser'); } },
     { id: 'smudge', ico: '🤏', title: '손가락 문지르기 (찰필)', keys: '문지르기 찰필 스머지 번지기', desc: '크레파스·색연필을 손가락으로 문질러 파스텔처럼 부드럽게 번져요.', where: '🛠️ 도구 → 🤏 문지르기', feat: 'v72smudge', act: function () { need('smudge'); var f = V72.feat('smudge'); if (!f) V72.setFeat('smudge', true); tool('smudge'); } },
     { id: 'size', ico: '🖌️', title: '붓 굵기 바꾸기', keys: '굵기 붓 굵기 슬라이더 크기', desc: '🎨 팔레트를 열면 붓 굵기를 1~60px까지 슬라이더로 조절할 수 있어요.', where: '🎨 팔레트 → 🖌️ 붓 굵기', act: function () { openPal('#v6SizeCtl'); } },
     { id: 'blend', ico: '💧', title: '색 섞기 (혼색)', keys: '색섞기 혼색 섞기 물감 섞임', desc: '빨강+노랑=주황! 칠한 색과 새 색이 물감처럼 섞여요.', where: '⚙️ 설정 → v7.1 진짜 종이 · 화구 질감 → 💧 색 섞기', act: function () { openSettings('#v71SetSection'); setTimeout(function () { flash($('#v71SetBlend')); }, 250); } },
@@ -17908,10 +18720,10 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
     { id: 'asmr', ico: '🔊', title: '종이 소리 ASMR', keys: '소리 효과음 asmr 종이소리 사각 사운드', desc: '크레파스 사각·색연필 슥삭·수채화 찰랑·지우개 뽀득! 초리얼 ASMR v2로 화구마다 소리가 달라요.', where: '⚙️ 설정 → v7.1 → 🔊 종이 소리 (또는 🎨 팔레트 맨 위 🔊 종이 소리)', act: function () { openSettings('#v71SetSection'); setTimeout(function () { flash($('#v71SetAsmr')); }, 250); } },
     { id: 'trace', ico: '✍️', title: '따라그리기 (흐림 · 점선)', keys: '따라그리기 따라 흐리게 점선 추적', desc: '도안을 흐리거나 점선으로 깔아 주어 그 위를 따라 그릴 수 있어요.', where: '🛠️ 도구 → ✍️ 따라 (누를 때마다 흐림 → 점선 → 끄기)', act: function () { try { if (A.isFeat && !A.isFeat('trace')) A.setFeature('trace', true); A.cycleTrace(); } catch (e) { /* ignore */ } } },
     { id: 'sym', ico: '🪞', title: '대칭 그리기', keys: '대칭 거울 좌우 4방', desc: '좌우(또는 4방)가 저절로 똑같이 그려져요.', where: '🛠️ 도구 → 🪞 대칭', act: function () { try { A.cycleSymmetry(); } catch (e) { /* ignore */ } } },
-    { id: 'pages', ico: '📚', title: '도안 고르기 (기본 20종)', keys: '도안 그림 고르기 공룡 곰돌이 토끼 펭귄', desc: '기본 도안 20종(공룡·고래·토끼·펭귄·자동차…)을 골라 바로 색칠해요.', where: '📚 도안 버튼 (왼쪽 아래)', act: function () { try { A.openDrawer(); } catch (e) { /* ignore */ } } },
+    { id: 'pages', ico: '📚', title: '도안 고르기 (기본 20종)', keys: '도안 그림 고르기 공룡 곰돌이 토끼 펭귄', desc: '기본 도안 20종(공룡·고래·토끼·펭귄·자동차…)을 골라 바로 색칠해요.', where: '왼쪽 세로 도구바 📚 도안', act: function () { try { A.openDrawer(); } catch (e) { /* ignore */ } } },
     { id: 'blank', ico: '📄', title: '빈 도화지 (자유 그리기)', keys: '빈 도화지 하얀 종이 자유 그리기', desc: '도안 없이 하얀 종이에 자유롭게 그려요.', where: '⋯ 더보기 → 📄 빈 도화지', act: function () { try { V7.goBlank(); } catch (e) { /* ignore */ } } },
     { id: 'search', ico: '🔍', title: '도안 검색 · 내 도안 만들기', keys: '검색 도안검색 사진 pdf 내도안 불러오기', desc: '그림 이름으로 검색하거나, 사진·PDF를 넣어 나만의 도안을 만들어요.', where: '⋯ 더보기 → 🔍 도안 검색', act: function () { try { V7.openSearch(); } catch (e) { /* ignore */ } } },
-    { id: 'undo', ico: '↩️', title: '되돌리기 (다시하기)', keys: '되돌리기 취소 undo 다시하기', desc: '한 단계씩 되돌려요. 두 손가락 톡 → 되돌리기, 세 손가락 톡 → 다시하기!', where: '↩ 되돌리기 버튼 (왼쪽 아래)', act: function () { try { A.undo(); } catch (e) { /* ignore */ } } },
+    { id: 'undo', ico: '↩️', title: '되돌리기 (다시하기)', keys: '되돌리기 취소 undo 다시하기', desc: '한 단계씩 되돌려요. 두 손가락 톡 → 되돌리기, 세 손가락 톡 → 다시하기!', where: '왼쪽 세로 도구바 ↩ 되돌리기', act: function () { try { A.undo(); } catch (e) { /* ignore */ } } },
     { id: 'save', ico: '🖼️', title: '그림 저장 (PNG) · A4 PDF', keys: '저장 png pdf 인쇄 출력 그림저장', desc: '지금 그림을 PNG로 저장하거나 A4 인쇄용 PDF로 만들어요.', where: '🎨 팔레트 → 🖼️ 저장 / 📄 A4 PDF', act: function () { openPal('#saveBtn'); } },
     { id: 'gallery', ico: '🖼️', title: '완성작 갤러리 · 파스텔 액자', keys: '액자 갤러리 꾸미기 카드 액자로 저장', desc: '서율이 이름·날짜가 적힌 파스텔 액자 카드로 저장하고 갤러리에 모아요.', where: '🎨 팔레트 → 🖼️ 갤러리 / 액자', act: function () { closePopovers(); try { A.openGallery(); } catch (e) { /* ignore */ } } },
     { id: 'drop', ico: '💧', title: '물방울 톡', keys: '물방울 물방울톡 안료 퍼짐', desc: '젖은 수채화 위에 물방울을 톡! 떨어뜨리면 꽃처럼 퍼져요.', where: '🎨 팔레트 → 미술 놀이 → 💧 물방울', feat: 'v72drops', act: function () { if (!V72.feat('drops')) V72.setFeat('drops', true); closePopovers(); V72.setTapMode('drop'); } },
@@ -17921,9 +18733,9 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
     { id: 'mix', ico: '🎨', title: '물감 튜브 혼합 접시', keys: '물감 접시 혼합 색만들기 튜브', desc: '물감 튜브를 짜서 휘젓고 나만의 색을 만들어 팔레트에 담아요.', where: '🎨 팔레트 → 미술 놀이 → 🎨 물감 접시', feat: 'v72mix', act: function () { if (!V72.feat('mix')) V72.setFeat('mix', true); closePopovers(); try { V72.openMix(); } catch (e) { /* ignore */ } } },
     { id: 'goods', ico: '🖼️', title: '내 그림 굿즈 · 액자 미리보기', keys: '굿즈 액자 에코백 머그컵 자석 미리보기', desc: '원목 액자 · 냉장고 자석 · 에코백 · 머그컵에 내 그림을 입혀 미리 봐요.', where: '🎨 팔레트 → 미술 놀이 → 🖼️ 굿즈', feat: 'v72goods', act: function () { if (!V72.feat('goods')) V72.setFeat('goods', true); closePopovers(); try { V72.openGoods(); } catch (e) { /* ignore */ } } },
     { id: 'zoom', ico: '🔍', title: '확대 · 축소 (핀치 줌)', keys: '확대 축소 줌 핀치 크게', desc: '두 손가락으로 벌리면 확대, 좁히면 축소! 손바닥으로 옮겨요.', where: '🎨 팔레트 → 🔍 확대 / 축소 / 맞춤 (또는 두 손가락 핀치)', act: function () { try { V5.zoom.in(); } catch (e) { /* ignore */ } } },
-    { id: 'hanja', ico: '✍️', title: '한자 공부 (기초 50자)', keys: '한자 한자공부 학습 획순 읽어주기', desc: '기초 한자 50자를 획순 애니메이션·읽어주기로 배우고 도화지에서 따라 써요.', where: '✍️ 한자 버튼 (왼쪽 아래)', act: function () { need('hanjaStudy'); if (window.__v8Hanja) window.__v8Hanja.open('study'); } },
+    { id: 'hanja', ico: '✍️', title: '한자 공부 (기초 50자)', keys: '한자 한자공부 학습 획순 읽어주기', desc: '기초 한자 50자를 획순 애니메이션·읽어주기로 배우고 도화지에서 따라 써요.', where: '왼쪽 세로 도구바 ✍️ 한자', act: function () { need('hanjaStudy'); if (window.__v8Hanja) window.__v8Hanja.open('study'); } },
     { id: 'hanjaGame', ico: '🎮', title: '한자 게임 4종', keys: '한자게임 게임 짝맞추기 풍선 소리퀴즈 별모으기', desc: '그림-한자 짝맞추기 · 소리 듣고 한자 콕! · 획순 따라쓰기 별 모으기 · 한자 풍선 터뜨리기!', where: '✍️ 한자 → 🎮 한자 놀이 4종', act: function () { need('hanjaGames'); if (window.__v8Hanja) window.__v8Hanja.open('games'); } },
-    { id: 'help', ico: '❓', title: '스마트 도움말 · 말로 검색', keys: '도움말 검색 말로검색 음성', desc: '찾고 싶은 기능을 글로 쓰거나 🎤 말로 말하면, 설명과 함께 [바로 열기]로 열어 줘요.', where: '❓ 도움말 버튼 (왼쪽 아래)', act: function () { var i = $('#v8hInput'); if (i) i.focus(); } },
+    { id: 'help', ico: '❓', title: '스마트 도움말 · 말로 검색', keys: '도움말 검색 말로검색 음성', desc: '찾고 싶은 기능을 글로 쓰거나 🎤 말로 말하면, 설명과 함께 [바로 열기]로 열어 줘요.', where: '왼쪽 세로 도구바 ❓ 도움말', act: function () { var i = $('#v8hInput'); if (i) i.focus(); } },
     { id: 'fullscreen', ico: '⛶', title: '전체화면', keys: '전체화면 풀스크린 크게', desc: '화면을 꽉 채워 도화지를 더 크게 써요.', where: '🛠️ 도구 → ⛶ 전체화면', act: function () { try { A.toggleFullscreen(); } catch (e) { /* ignore */ } } },
     { id: 'aspect', ico: '📐', title: '도화지 비율 (화면 꽉 채움 ↔ 4:3)', keys: '비율 꽉차게 4:3 도화지 크기', desc: '기본은 화면에 꽉 차게 자동 비율! 4:3을 누르면 원래 4:3 도화지로 돌아가요.', where: '⋯ 더보기 → 📐 4:3 / 🖥️ 꽉 차게', act: function () { try { V6.toggleAspect(); } catch (e) { /* ignore */ } } },
     { id: 'minibar', ico: '🎨', title: '오른쪽 색 6개 미니바', keys: '미니바 색 빨리 색고르기 오른쪽 색', desc: '자주 쓰는 6색을 오른쪽에 세로로! 1탭으로 색이 바뀌어요.', where: '화면 오른쪽 가운데 세로 색 바', act: function () { openSettings('#v72SetSection'); setTimeout(function () { flash($('#v72SetMinibar')); }, 250); } },
@@ -18074,7 +18886,7 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
 })();
 
 /* ============================================================
-   꾸물꾸물 색칠 스튜디오 [v8.0]
+   꾸물꾸물 색칠 스튜디오 [v8.1]
      · 상·하단 아이콘 재배치 (핵심만 큼직하게 + ⋯ 더보기 팝오버)
      · ✍️ 한자 · ❓ 스마트 도움말 버튼
      · ⚙️ 설정: 한자 공부 / 한자 게임 / 스마트 도움말 개별 ON/OFF
@@ -18082,7 +18894,7 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
 (function () {
   'use strict';
   var A = window.__app, V5 = window.__v5, V6 = window.__v6, V71 = window.__v71, V72 = window.__v72, doc = document;
-  if (!A || !V5 || !V6) { console.warn('[v8.0] app not ready'); return; }
+  if (!A || !V5 || !V6) { console.warn('[v8.1] app not ready'); return; }
   var $ = function (s, r) { return (r || doc).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
   function mk(tag, cls, html) { var e = doc.createElement(tag); if (cls) e.className = cls; if (html !== undefined && html !== null) e.innerHTML = html; return e; }
@@ -18164,7 +18976,7 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
     });
   }
 
-  /* ---------- 2) 설정 모달 v8.0 섹션 ---------- */
+  /* ---------- 2) 설정 모달 v8.1 섹션 ---------- */
   var settingsCard = $('#settingsModal .settings-card');
   if (settingsCard) {
     var sec8 = mk('div', 'set-section'); sec8.id = 'v8SetSection';
@@ -18175,7 +18987,7 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
         '<span class="switch-track"><span class="switch-knob"></span></span></button>';
     }
     sec8.innerHTML =
-      '<div class="v72-set-head"><span class="v72-pill">v8.0</span> 새 기능 <span class="v72-set-hint">이 기기에 자동 저장</span></div>' +
+      '<div class="v72-set-head"><span class="v72-pill">v8.1</span> 새 기능 <span class="v72-set-hint">이 기기에 자동 저장</span></div>' +
       '<div class="v72-set-grid">' +
         tog('v8SetHanja', '✍️', '한자 공부 (기초 50자)', '한자 선택 → 획순·따라쓰기·읽어주기', true) +
         tog('v8SetHanjaGames', '🎮', '한자 게임 4종', '짝맞추기·소리퀴즈·별모으기·풍선') +
@@ -18213,6 +19025,240 @@ body.v8-off-hanja-games .v8-tab-btn[data-tab="games"] { display: none !important
 
   doc.body.classList.add('v80');
   applyV8();
+})();
+
+/* ============================================================
+   꾸물꾸물 색칠 스튜디오 [v8.1]
+     · ⑥ 도구상자·아이콘을 화면 가장자리 세로 1열 레일로 꺼내기
+         (왼쪽: 도구·빠른 도구 6종·되돌리기·도안·한자·도움말·더보기 / 오른쪽: 팔레트 + 색 6개)
+     · 도화지 자리(월드 비율·fitPaper)에 왼쪽 레일 폭 반영
+     · ⑤ ASMR 강제 정지 트리거(모달·도구 클릭·드로어 열림 등)
+   ============================================================ */
+(function () {
+  'use strict';
+  var A = window.__app, V5 = window.__v5, V6 = window.__v6, V71 = window.__v71, doc = document;
+  if (!A || !V5 || !V6) { console.warn('[v8.1] app not ready'); return; }
+  var $ = function (s, r) { return (r || doc).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
+  function mk(tag, cls, html) { var e = doc.createElement(tag); if (cls) e.className = cls; if (html !== undefined && html !== null) e.innerHTML = html; return e; }
+
+  /* ============================================================
+     1) 세로 레일 구성
+     ============================================================ */
+  var QUICK = [
+    { t: 'crayon', ico: '🖍️', lbl: '크레파스' },
+    { t: 'pen', ico: '🖊️', lbl: '매직펜' },
+    { t: 'pencil', ico: '✏️', lbl: '색연필' },
+    { t: 'watercolor', ico: '💧', lbl: '수채화' },
+    { t: 'eraser', ico: '🧽', lbl: '지우개' },
+    { t: 'fill', ico: '🪣', lbl: '채우기' }
+  ];
+  var dock = mk('div', null, null); dock.id = 'v81Dock';
+  var railL = mk('div', 'v81-rail'); railL.id = 'v81RailL'; railL.setAttribute('role', 'toolbar'); railL.setAttribute('aria-label', '왼쪽 세로 도구 바');
+  var railR = mk('div', 'v81-rail-r'); railR.id = 'v81RailR';
+  dock.appendChild(railL); dock.appendChild(railR);
+  doc.body.appendChild(dock);
+
+  function labelBtn(el, ico, lbl) {
+    if (!el) return;
+    el.classList.add('v81-rbtn');
+    el.innerHTML = '<span class="v81-ico">' + ico + '</span><span class="v81-lbl">' + lbl + '</span>';
+  }
+  // 기존 v6/v7/v8 플로팅 버튼을 레일로 이동 (이벤트 리스너는 노드와 함께 유지됨)
+  var fabTools = $('#v6FabTools'), fabPal = $('#v6FabPalette'), fabUndo = $('#v6FabUndo'), fabPages = $('#v6FabPages');
+  var fabHanja = $('#v8FabHanja'), fabHelp = $('#v8FabHelp'), fabMore = $('#v8FabMore'), morePop = $('#v8MorePop');
+  if (fabTools) {
+    fabTools.innerHTML = '<span class="v81-ico">🛠️</span><span class="v81-lbl" id="v81ToolsLbl">도구</span><small id="v6FabToolTxt">채우기</small>';
+    fabTools.classList.add('v81-rbtn', 'v81-rbtn-tools');
+    railL.appendChild(fabTools);
+  }
+  var qgroup = mk('div', 'v81-qgroup');
+  QUICK.forEach(function (q) {
+    var b = mk('button', 'v6-fab v81-rbtn v81-qbtn');
+    b.type = 'button'; b.dataset.tool = q.t; b.id = 'v81Q_' + q.t;
+    b.title = q.lbl + (q.t === 'fill' ? ' — 물감통으로 선 안쪽을 콕 채우기' : ' 도구로 바로 그리기');
+    b.innerHTML = '<span class="v81-ico">' + q.ico + '</span><span class="v81-lbl">' + q.lbl + '</span>';
+    b.addEventListener('click', function () {
+      killAsmr('tool-switch');
+      try { if (V71 && V71.selectTool) V71.selectTool(q.t); else { A.state.tool = q.t; A.state.special = null; A.syncUI(); } } catch (e) { A.state.tool = q.t; A.state.special = null; A.syncUI(); }
+      try { if (V6.closePal) V6.closePal(); } catch (e2) { /* ignore */ }
+      syncRail();
+    });
+    qgroup.appendChild(b);
+  });
+  railL.appendChild(qgroup);
+  railL.appendChild(mk('div', 'v81-sep'));
+  labelBtn(fabUndo, '↩', '되돌리기'); if (fabUndo) { fabUndo.classList.add('v81-rbtn'); railL.appendChild(fabUndo); }
+  labelBtn(fabPages, '📚', '도안'); if (fabPages) { fabPages.classList.add('v81-rbtn'); railL.appendChild(fabPages); }
+  if (fabHanja) {
+    fabHanja.classList.add('v81-rbtn');
+    fabHanja.innerHTML = '<span class="v81-ico">✍️</span><span class="v81-lbl">한자</span>';
+    railL.appendChild(fabHanja);
+  }
+  if (fabHelp) {
+    fabHelp.classList.add('v81-rbtn');
+    fabHelp.innerHTML = '<span class="v81-ico">❓</span><span class="v81-lbl">도움말</span>';
+    railL.appendChild(fabHelp);
+  }
+  railL.appendChild(mk('div', 'v81-grow'));
+  if (fabMore) {
+    fabMore.classList.add('v81-rbtn');
+    fabMore.innerHTML = '<span class="v81-ico">⋯</span><span class="v81-lbl">더보기</span>';
+    railL.appendChild(fabMore);
+  }
+  if (morePop) railL.appendChild(morePop);   // 팝오버는 레일 오른쪽으로 펼쳐짐 (CSS)
+
+  if (fabPal) {
+    fabPal.classList.add('v81-rbtn');
+    fabPal.innerHTML = '<span id="v6PalDot" class="v6-pal-dot"></span><span class="v81-lbl" id="v81PalLbl">팔레트</span><small id="v6FabSizeTxt">18px</small>';
+    railR.appendChild(fabPal);
+  }
+  // 기존 v6Fabs 는 비워 두고 숨김 (옛 빈 컨테이너)
+  var oldFabs = $('#v6Fabs'); if (oldFabs) oldFabs.setAttribute('aria-hidden', 'true');
+
+  // 더보기 팝오버: 레일의 다른 버튼을 누르면 닫기 (v80 리스너는 옛 #v6Fabs 에 붙어 있어 동작하지 않음)
+  function closeMore() {
+    if (morePop) morePop.hidden = true;
+    if (fabMore) fabMore.classList.remove('on');
+  }
+  dock.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (b && b.id !== 'v8FabMore') closeMore();
+  });
+  doc.addEventListener('pointerdown', function (e) {
+    if (!morePop || morePop.hidden) return;
+    if (e.target && e.target.closest && (e.target.closest('#v8MorePop') || e.target.closest('#v8FabMore'))) return;
+    closeMore();
+  }, true);
+
+  /* ---------- 상태 동기화 ---------- */
+  function syncRail() {
+    var st = A.state;
+    $$('.v81-qbtn', qgroup).forEach(function (b) {
+      var on = (st.tool === b.dataset.tool) && !st.special;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (fabUndo) fabUndo.classList.toggle('v81-disabled', A.undoCount === 0);
+    var tl = $('#v81ToolsLbl');
+    if (tl) tl.textContent = st.special ? '특수' : ({ fill: '도구', crayon: '도구', pen: '도구', eraser: '도구', smudge: '도구' }[st.tool] || '도구');
+  }
+  var origSyncUI = A.syncUI;
+  A.syncUI = function () { var r = origSyncUI.apply(this, arguments); try { syncRail(); } catch (e) { /* ignore */ } return r; };
+  var origV6Sync = window.__v6Sync;
+  if (origV6Sync) window.__v6Sync = function () { var r = origV6Sync.apply(this, arguments); try { syncRail(); } catch (e) { /* ignore */ } return r; };
+
+  /* ============================================================
+     2) 도화지 자리 계산 — 왼쪽 레일 + 오른쪽 미니바 폭 예약
+     ============================================================ */
+  function railVisible() { return !!V6.store.collapsed && railL.getBoundingClientRect().width > 0; }
+  function leftReserve() {
+    if (!V6.store.collapsed) return 0;
+    var r = railL.getBoundingClientRect();
+    if (!r.width) return 0;
+    return Math.ceil(r.right + 4);
+  }
+  var origBounds = window.__v6Bounds;
+  window.__v6Bounds = function (vw, vh, port) {
+    var b = origBounds ? origBounds(vw, vh, port) : null;
+    var lb = leftReserve();
+    if (b) return [b[0] + lb, b[1], b[2], b[3]];
+    if (lb) return [lb, vw - 4, 4, vh - 4];
+    return b;
+  };
+  window.__v73WorldSpec = function (port, wide) {
+    if (!wide) return null;
+    var vw = Math.max(1, window.innerWidth), vh = Math.max(1, window.innerHeight);
+    var rb = 0;
+    try { rb = (window.__v73 && window.__v73.reserve && window.__v73.reserve()) || (window.__v73 && window.__v73.barGeom && window.__v73.barGeom().reserve) || 0; } catch (e) { rb = 0; }
+    var lb = leftReserve();
+    var INSET = 2;
+    var aw = Math.max(260, vw - lb - rb - INSET * 2), ah = Math.max(260, vh - INSET * 2);
+    if (port) {
+      var pw = 1000;
+      var ph = Math.round(pw * ah / aw / 2) * 2;
+      ph = Math.max(1300, Math.min(3200, ph));
+      return { w: pw, h: ph, port: true, wide: true };
+    }
+    var lh = 1200;
+    var lw = Math.round(lh * aw / ah / 2) * 2;
+    lw = Math.max(1400, Math.min(2800, lw));
+    return { w: lw, h: lh, port: false, wide: true };
+  };
+
+  /* ============================================================
+     3) ⑤ ASMR 강제 정지 트리거
+     ============================================================ */
+  function killAsmr(why) {
+    try { if (window.__v73Asmr && window.__v73Asmr.killAll) window.__v73Asmr.killAll(why || 'ui'); } catch (e) { /* ignore */ }
+    // 그리던 중이던 포인터 상태도 정리 (창 포커스 상실 · 백그라운드 · 모달 열림 · 도구 전환)
+    try { if (A.v5CancelActive) A.v5CancelActive(); } catch (e2) { /* ignore */ }
+    try { if (A.endStroke) A.endStroke(); } catch (e3) { /* ignore */ }
+  }
+  // 모달·드로어·전체화면 뷰가 열리는 순간
+  try {
+    var mo = new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var el = muts[i].target;
+        if (el && el.hidden === false) { killAsmr('modal-open'); break; }
+      }
+    });
+    $$('.modal-backdrop, #pagesPanel, #drawerBackdrop, #v4SaldoView, #v4TogetherView, #v5EyeRest, #refPip').forEach(function (el) {
+      mo.observe(el, { attributes: true, attributeFilter: ['hidden', 'class'] });
+    });
+  } catch (e) { /* ignore */ }
+  // 도구·버튼을 누르는 순간 (그리기 캔버스는 제외)
+  doc.addEventListener('pointerdown', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#v81Dock, #v6Fabs, #toolbar, #toolsPanel, #topbar, .modal-backdrop, #pagesPanel, #drawerBackdrop, #v72MiniBar, #v5SpecialPop')) killAsmr('ui-pointer');
+  }, true);
+  // 탭 가리기 / 창 포커스 잃음 / 페이지 이탈
+  doc.addEventListener('visibilitychange', function () { if (doc.hidden) killAsmr('hidden'); });
+  window.addEventListener('blur', function () { killAsmr('blur'); });
+  window.addEventListener('pagehide', function () { killAsmr('pagehide'); });
+  // 캔버스가 놓친 pointerup/pointercancel(밖에서 뗌·캡처 실패) → 잔류 스트로크 상태도 정리
+  function cleanupLost(e) {
+    var pid = e ? e.pointerId : undefined;
+    setTimeout(function () {
+      try { if (A.endStroke) A.endStroke({ pointerId: pid }); } catch (err) { /* ignore */ }
+      try { if (A.v5CancelActive) A.v5CancelActive(pid); } catch (err2) { /* ignore */ }
+    }, 70);
+  }
+  window.addEventListener('pointerup', cleanupLost, true);
+  window.addEventListener('pointercancel', cleanupLost, true);
+
+  /* ============================================================
+     4) 초기화 · 리사이즈 시 재맞춤
+     ============================================================ */
+  doc.body.classList.add('v81');
+  syncRail();
+  function refit() { try { if (window.__v73 && window.__v73.refit) window.__v73.refit(); else if (V5.fitPaper) V5.fitPaper(); } catch (e) { /* ignore */ } }
+  // 레일 폭이 잡힌 뒤 한 번 더 맞춤
+  requestAnimationFrame(function () { refit(); });
+  setTimeout(refit, 80);
+  setTimeout(refit, 420);
+  window.addEventListener('resize', function () { setTimeout(refit, 60); });
+  window.addEventListener('orientationchange', function () { setTimeout(refit, 300); });
+
+  // 워치독·강제 종료 시 앱의 잔류 스트로크 상태 정리 콜백 (v73 추적기에서 호출)
+  window.__v81OnLost = function (pid) {
+    try { if (A.endStroke) A.endStroke({ pointerId: pid }); } catch (e) { /* ignore */ }
+    try { if (A.v5CancelActive) A.v5CancelActive(pid); } catch (e2) { /* ignore */ }
+  };
+
+  window.__v81 = {
+    ready: true,
+    leftReserve: leftReserve, railVisible: railVisible, refit: refit, closeMore: closeMore, killAsmr: killAsmr,
+    railInfo: function () {
+      var rl = railL.getBoundingClientRect(), rr = railR.getBoundingClientRect();
+      var btns = $$('#v81Dock button').filter(function (b) { return b.offsetParent !== null; }).map(function (b) {
+        var r = b.getBoundingClientRect();
+        return { id: b.id, t: b.textContent.trim().slice(0, 16), x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), on: b.classList.contains('on') };
+      });
+      return { left: [Math.round(rl.x), Math.round(rl.y), Math.round(rl.width), Math.round(rl.height)], right: [Math.round(rr.x), Math.round(rr.y), Math.round(rr.width), Math.round(rr.height)], buttons: btns };
+    }
+  };
 })();
 
 </script>
