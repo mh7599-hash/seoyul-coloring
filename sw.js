@@ -9,7 +9,7 @@
      activate 에서 옛 shell 캐시 삭제 → clients.claim (고착 버그 방지)
    ============================================================ */
 'use strict';
-var VERSION = '9.1.0';
+var VERSION = '9.1.1';
 var SHELL_PREFIX = 'seoyul-coloring-shell-v';
 var SHELL = SHELL_PREFIX + VERSION;
 var HANJA = 'seoyul-hanja-audio-v1';

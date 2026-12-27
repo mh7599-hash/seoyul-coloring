@@ -21510,6 +21510,13 @@ body.v91-skin-wood #v9TopBar .v81-rbtn.v6-fab { border-color: #e6c9a4 !important
 body.v91-skin-glitter #v81Dock .v81-qbtn { border-color: #f3c6ea !important; background: linear-gradient(180deg, #fff 0%, #ffe9fb 100%) !important; box-shadow: 0 3px 0 #ecb8e0, 0 6px 14px rgba(180, 90, 160, .22) !important; }
 body.v91-skin-water #v81Dock .v81-qbtn { border-color: #bfe0f5 !important; background: linear-gradient(180deg, #fff 0%, #e6f5ff 100%) !important; box-shadow: 0 3px 0 #a9d3ee !important; }
 
+/* ---------- 실기기 제보 수정 (v9.1.1): 🛠️ 도구 버튼 아래 "크레파스" 글자 겹침 제거 ---------- */
+body.v9.v6-collapsed #v81Dock #v81RailL #v6FabTools { height: 50px; min-height: 50px; gap: 1px; overflow: hidden; }
+body.v9.v6-collapsed #v81Dock #v81RailL #v6FabTools small,
+body.v9.v6-collapsed #v81Dock #v81RailL #v6FabTools #v6FabToolTxt { display: none !important; }
+body.v9.v6-collapsed #v81Dock #v81RailL #v6FabTools .v81-ico { font-size: 19px; line-height: 20px; height: 20px; }
+body.v9.v6-collapsed #v81Dock #v81RailL #v6FabTools .v81-lbl { font-size: 10.5px; line-height: 1.15; }
+
 </style>
 <script id="v91a-script">
 /* ============================================================
@@ -22411,13 +22418,48 @@ body.v91-skin-water #v81Dock .v81-qbtn { border-color: #bfe0f5 !important; backg
   hubItem('app', { id: 'v91F8', num: '⑧', ico: '📲', name: 'PWA 홈 화면 설치 · 오프라인 빠른 열기', desc: 'sw.js 버전 키로 새 버전 즉시 갱신 (옛 캐시 고착 없음)', run: function () { registerSW(); A.showToast('📲 ' + (PWA.state === 'registered' ? ('Service Worker 등록됨 · ' + (PWA.controlled ? '제어 중' : '다음 열기부터 적용')) : ('상태: ' + PWA.state)), 2000); } });
 
   /* ============================================================
+     15) 되돌리기 · 다시하기 버튼 상태 100% 동기화
+         (실기기 제보 수정: 되돌릴 작업이 있는데도 도크의 '되돌리기'가 회색으로 보이던 버그)
+         · 진실의 원천 = #undoBtn(.disabled) ← updateUndoBtn() 이 undoStack 을 보고 즉시 갱신
+         · 도크 버튼 #v6FabUndo 는 syncUI 때만 갱신돼서 되돌리기/그리기 직후 낡은 값이 남았음
+         → 클래스 변화를 MutationObserver 로 감지해 도크 버튼(.v81-disabled/.disabled/aria-disabled)을
+           항상 실제 스택과 100% 일치시킨다.
+     ============================================================ */
+  function syncUndoRedo() {
+    try {
+      var u = doc.getElementById('v6FabUndo'), r = doc.getElementById('v5RedoBtn'), base = doc.getElementById('undoBtn');
+      if (u && base) {
+        var uOff = base.classList.contains('disabled');
+        if (u.classList.contains('v81-disabled') !== uOff) u.classList.toggle('v81-disabled', uOff);
+        if (u.classList.contains('disabled') !== uOff) u.classList.toggle('disabled', uOff);
+        var a1 = uOff ? 'true' : 'false';
+        if (u.getAttribute('aria-disabled') !== a1) u.setAttribute('aria-disabled', a1);
+        if (u.title && u.title.indexOf('되돌리기') === 0) { /* title 유지 */ }
+      }
+      if (r) {
+        var rOff = r.classList.contains('disabled');
+        if (r.classList.contains('v81-disabled') !== rOff) r.classList.toggle('v81-disabled', rOff);
+        var a2 = rOff ? 'true' : 'false';
+        if (r.getAttribute('aria-disabled') !== a2) r.setAttribute('aria-disabled', a2);
+      }
+    } catch (e) { /* ignore */ }
+  }
+  try {
+    var undoOb = new MutationObserver(syncUndoRedo);
+    ['undoBtn', 'v5RedoBtn', 'v6FabUndo'].forEach(function (id) { var el = doc.getElementById(id); if (el) undoOb.observe(el, { attributes: true, attributeFilter: ['class'] }); });
+  } catch (eOb) { /* ignore */ }
+  doc.addEventListener('pointerup', function () { setTimeout(syncUndoRedo, 0); }, true);
+  doc.addEventListener('click', function () { setTimeout(syncUndoRedo, 0); }, true);
+  setInterval(syncUndoRedo, 400);
+
+  /* ============================================================
      14) 초기화 · 테스트 핸들
      ============================================================ */
   function boot() {
     mountQuick();
     buildReco();
     doc.body.classList.toggle('v91-no-quick', !store.quick);
-    updateZoomBadge(); syncToneBtns();
+    updateZoomBadge(); syncToneBtns(); syncUndoRedo();
     if (window.__v91OnBoot) { try { window.__v91OnBoot(); } catch (e) { /* ignore */ } }
   }
   requestAnimationFrame(function () { setTimeout(boot, 30); });
@@ -22437,7 +22479,8 @@ body.v91-skin-water #v81Dock .v81-qbtn { border-color: #bfe0f5 !important; backg
     reco: { palettes: PALETTES, forPage: paletteForPage, render: renderReco, nearest: nearestColorIdx, el: function () { return recoSec; } },
     mp3: { info: function () { return { supported: MP3.supported, state: MP3.state, total: MP3.total, cached: MP3.cached, busy: MP3.busy, err: MP3.err, cacheName: HANJA_CACHE, started: MP3.started }; }, precache: precacheHanja, urls: hanjaUrls },
     pwa: { info: function () { return { supported: PWA.supported, state: PWA.state, err: PWA.err, controlled: PWA.controlled, updateReady: PWA.updateReady, controller: !!(navigator.serviceWorker && navigator.serviceWorker.controller) }; }, register: registerSW },
-    ymd: ymd, hexToRgb: hexToRgb, mixHex: mixHex, esc: esc, mk: mk, $: $, $$: $$
+    ymd: ymd, hexToRgb: hexToRgb, mixHex: mixHex, esc: esc, mk: mk, $: $, $$: $$,
+    undoRedo: { sync: syncUndoRedo, state: function () { var u = doc.getElementById('v6FabUndo'), r = doc.getElementById('v5RedoBtn'); return { undoCount: A.undoCount, undoOff: !!(u && (u.classList.contains('v81-disabled') || u.classList.contains('disabled'))), redoOff: !!(r && r.classList.contains('disabled')), undoOpacity: u ? parseFloat(getComputedStyle(u).opacity) : null, redoOpacity: r ? parseFloat(getComputedStyle(r).opacity) : null }; } }
   };
   console.log('[v9.1a] ready');
 })();
