@@ -1,5 +1,5 @@
 /* ============================================================
-   꾸물꾸물 색칠 스튜디오 — Service Worker (v9.4)
+   꾸물꾸물 색칠 스튜디오 — Service Worker (v9.5)
    · 앱 껍데기(HTML·manifest·아이콘): 캐시 우선 + 뒤에서 조용히 새 버전 확인
    · 문서(index.html): 캐시 즉시 실행(0.2초 목표) → 온라인일 때 새 내용이면
      캐시 교체 + 열린 페이지에 "새 버전 준비됨" 알림
@@ -9,10 +9,12 @@
      activate 에서 옛 shell 캐시 삭제 → clients.claim (고착 버그 방지)
    ============================================================ */
 'use strict';
-var VERSION = '9.4.0';
+var VERSION = '9.5.0';
 var SHELL_PREFIX = 'seoyul-coloring-shell-v';
 var SHELL = SHELL_PREFIX + VERSION;
 var HANJA = 'seoyul-hanja-audio-v1';
+var SHARE_CACHE = 'seoyul-share-v1';
+var SHARE_KEY = './__v95-share-item';
 var HANJA_PATH = '/seoyul-media/hanja-audio/';
 var SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './icon.svg'];
 
@@ -54,11 +56,45 @@ function isHanja(url) {
   try { return new URL(url).pathname.indexOf(HANJA_PATH) === 0; } catch (err) { return false; }
 }
 
+
+/* ---- Share Target: 안드로이드 '공유하기'로 들어온 그림을 임시 저장 → 앱 열면 자동 도안 변환 ---- */
+function isShareTarget(rawUrl) {
+  try {
+    var u = new URL(rawUrl);
+    if (u.origin !== self.location.origin) return false;
+    var base = new URL('./', self.location.href).pathname;
+    return u.pathname === base + 'share-target' || u.pathname === base + 'share-target/';
+  } catch (e) { return false; }
+}
+function handleShare(req) {
+  var appUrl = new URL('./?share=1', self.location.href).href;
+  return req.formData().then(function (fd) {
+    var files = [];
+    try { files = fd.getAll('files') || []; } catch (e1) { var one = fd.get('files'); if (one) files = [one]; }
+    var file = null;
+    for (var i = 0; i < files.length; i++) { if (files[i] && typeof files[i] === 'object' && files[i].size) { file = files[i]; break; } }
+    if (!file) return Response.redirect(new URL('./?share=nofile', self.location.href).href, 303);
+    var name = '';
+    try { name = encodeURIComponent(file.name || '공유한그림'); } catch (e2) { name = ''; }
+    return caches.open(SHARE_CACHE).then(function (c) {
+      return c.put(new Request(SHARE_KEY, { method: 'GET' }), new Response(file, {
+        headers: {
+          'Content-Type': file.type || 'application/octet-stream',
+          'X-Share-Name': name,
+          'X-Share-Time': String(Date.now())
+        }
+      }));
+    }).then(function () { return Response.redirect(appUrl, 303); });
+  }).catch(function () { return Response.redirect(new URL('./?share=err', self.location.href).href, 303); });
+}
+
 self.addEventListener('fetch', function (ev) {
   var req = ev.request;
+  if (req.method === 'POST' && isShareTarget(req.url)) { ev.respondWith(handleShare(req)); return; }
   if (req.method !== 'GET') return;
   var url;
   try { url = new URL(req.url); } catch (err) { return; }
+  if (url.pathname.slice(-6) === '/sw.js') return; // 버전 확인용 sw.js 요청은 캐시·가로채기 없이 항상 네트워크로
 
   /* ---- 1) 한자 MP3/인덱스: 캐시에 '이미 있으면'만 캐시에서 응답, 없으면 일반 네트워크로 ---- */
   if (isHanja(req.url)) {
