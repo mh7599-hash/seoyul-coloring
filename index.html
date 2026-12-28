@@ -25250,6 +25250,18 @@ body.v9 #toolsPanel .v5-special-wrap #v93StickerQuick.flash { animation: v93Flas
   .v8h-item { align-items: flex-start; }
 }
 
+/* ---------- 가족 토큰 상태 칩 (갤러리 NAS 설정 패널) ---------- */
+.v93-tok-row { margin-top: -2px; min-height: 0; }
+.v93-tok-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 34px; max-width: 100%;
+  padding: 4px 12px; border-radius: 999px; border: 2px solid #d8e6d2; background: #f2f9ef; color: #2f6b3a;
+  font-size: 12.5px; font-weight: 800; line-height: 1.25; word-break: keep-all; white-space: normal;
+}
+.v93-tok-chip.off { border-color: #e8e0d4; background: #faf6ef; color: #7a6a58; }
+.v93-tok-chip.wait { border-color: #f0e0b8; background: #fff8e6; color: #7a5a17; }
+.v93-tok-chip.bad { border-color: #f2c9c9; background: #fdf1f1; color: #9a3232; }
+@media (max-width: 560px) { .v93-tok-chip { font-size: 12px; min-height: 36px; padding: 5px 11px; } }
+
 </style>
 <script id="v93-script">
 /* ============================================================
@@ -25810,6 +25822,7 @@ body.v9 #toolsPanel .v5-special-wrap #v93StickerQuick.flash { animation: v93Flas
     try { setupUploadName(); } catch (e1) { console.warn('[v9.3] upload name', e1); }
     try { setupStickerQuick(); } catch (e2) { console.warn('[v9.3] sticker quick', e2); }
     try { setupBlankDedupe(); } catch (e3) { /* ignore */ }
+    try { setupTokChip(); } catch (e7) { /* ignore */ }
 
     // v9.2 삭제 위임 감싸기 — 도안 삭제 시 보관함 그림·스냅샷도 함께 정리
     try {
@@ -25842,6 +25855,52 @@ body.v9 #toolsPanel .v5-special-wrap #v93StickerQuick.flash { animation: v93Flas
     }).catch(function () { pendingEnd(); });
   }
 
+  /* ---------- 핵심 개선안: 가족 토큰 상태 칩 — 저장 후 입력칸이 비어도 저장됨·끝 4자리·마지막 동기화 시각 표시 ---------- */
+  var TOK_KEY = 'seoyul_coloring_nas_token', NAS_LAST_KEY = 'seoyul_coloring_nas_last_sync';
+  function fmtHM(ts) { var d = new Date(ts); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function updateTokChip() {
+    var panel = document.getElementById('galleryNasPanel');
+    if (!panel) return;
+    var row = document.getElementById('v93TokChipRow');
+    if (!row) {
+      row = doc.createElement('div'); row.className = 'g82-nas-row v93-tok-row'; row.id = 'v93TokChipRow';
+      row.innerHTML = '<span class="v93-tok-chip" id="v93TokChip" role="status" aria-live="polite"></span>';
+      var first = panel.querySelector('.g82-nas-row');
+      if (first && first.parentNode) first.parentNode.insertBefore(row, first.nextSibling);
+    }
+    var chip = document.getElementById('v93TokChip'); if (!chip) return;
+    var tk = '', last = 0;
+    try { tk = (localStorage.getItem(TOK_KEY) || '').trim(); } catch (e0) { tk = ''; }
+    try { last = parseInt(localStorage.getItem(NAS_LAST_KEY) || '0', 10) || 0; } catch (e1) { last = 0; }
+    var dotEl = document.getElementById('galleryNasDot');
+    var d = dotEl ? String(dotEl.textContent || '⚪').trim() : '⚪';
+    var status = (document.getElementById('galleryNasStatus') || {}).textContent || '';
+    var cls = 'v93-tok-chip';
+    if (!tk) {
+      chip.textContent = '⚪ 가족 토큰 없음 — 이 기기에만 보관';
+      cls += ' off';
+    } else {
+      var tail = tk.slice(-4).replace(/[<>]/g, '');
+      var when = last ? ('마지막 동기화 ' + fmtHM(last)) : '아직 동기화 전';
+      chip.textContent = d + ' 저장됨 ••••' + tail + ' · ' + when;
+      if (/401|맞지 않|실패/.test(status) || d === '🔴') cls += ' bad';
+      else if (d === '🟢') cls += ' ok';
+      else cls += ' wait';
+      chip.title = status;
+    }
+    chip.className = cls;
+    window.__v93tokChipText = chip.textContent;
+  }
+  var tokTimer = 0;
+  function setupTokChip() {
+    updateTokChip();
+    if (!tokTimer) tokTimer = setInterval(function () { var p = document.getElementById('galleryNasPanel'); if (p && !p.hidden) updateTokChip(); }, 700);
+    ['galleryNasSave', 'galleryNasClear', 'galleryNasSyncBtn', 'galleryNasBtn'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b && !b.__v93tok) { b.__v93tok = 1; b.addEventListener('click', function () { setTimeout(updateTokChip, 30); setTimeout(updateTokChip, 450); }); }
+    });
+  }
+
   window.__v93Name = uploadName;
   window.__v93GalleryDelete = galleryDelete;
   window.__v93DrawerDelete = drawerDelete;
@@ -25864,6 +25923,7 @@ body.v9 #toolsPanel .v5-special-wrap #v93StickerQuick.flash { animation: v93Flas
     last: { load: loadLast, save: saveLastNow, apply: applyLastState, key: LS_KEY },
     galleryDelete: galleryDelete, drawerDelete: drawerDelete,
     uploadName: uploadName, deleteTemplate: deleteTemplateSafe,
+    tokChip: updateTokChip,
     whenIdle: whenIdle,
     state: function () {
       return { booted: !!window.__v93.booted, db: DB.mode, archCount: Object.keys(DB.index).length, keys: Object.keys(DB.index),
