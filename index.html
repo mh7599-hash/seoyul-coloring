@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>문서율의 꾸물꾸물 색칠 스튜디오 · v9.3</title>
+<title>문서율의 꾸물꾸물 색칠 스튜디오 · v9.4</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -853,11 +853,11 @@ body.no-number #uploadAddNumberBtn, body.no-number .up-num, body.no-number #numb
       </button>
       <div class="brand-text">
         <h1 id="brandTitle">문서율의 꾸물꾸물 색칠 스튜디오</h1>
-        <p id="brandSub">S펜으로 쓱쓱 · 물감으로 콕! · v9.3</p>
+        <p id="brandSub">S펜으로 쓱쓱 · 물감으로 콕! · v9.4</p>
       </div>
     </div>
     <div class="top-chips">
-      <div class="chip v3chip"><span class="led" style="background:#e6789a"></span>v9.3</div>
+      <div class="chip v3chip"><span class="led" style="background:#e6789a"></span>v9.4</div>
       <div class="chip" id="pressureChip"><span class="led"></span><span class="chip-txt" id="pressureTxt">S펜 필압 지원</span></div>
       <div class="chip hide-md"><span class="led" style="background:#3ec36a"></span>완전 오프라인</div>
       <div class="chip palm-chip" id="palmChip" hidden><span class="led" style="background:#ef8fb0"></span>🖐️ S펜 전용</div>
@@ -955,7 +955,7 @@ body.no-number #uploadAddNumberBtn, body.no-number .up-num, body.no-number #numb
   <div class="modal-card v3-card">
     <div class="modal-head v3-head">
       <div>
-        <h2>🖼️ 내 도안 만들기 <span class="v3-badge">v9.3</span></h2>
+        <h2>🖼️ 내 도안 만들기 <span class="v3-badge">v9.4</span></h2>
         <p id="uploadSub">사진에서 색깔을 지우고 깔끔한 선화 도안을 만들어요</p>
       </div>
       <div class="v3-filebadge" id="uploadFileBadge">PNG · sample.png</div>
@@ -1074,7 +1074,7 @@ body.no-number #uploadAddNumberBtn, body.no-number .up-num, body.no-number #numb
         <h2>⚙️ 설정</h2>
         <p>바꾼 테마·사진·이름·기능은 이 기기에만 <b>자동 저장</b>돼요 (오프라인 · localStorage)</p>
       </div>
-      <span class="v3-filebadge">v9.3 · 자동 저장 · 오프라인</span>
+      <span class="v3-filebadge">v9.4 · 자동 저장 · 오프라인</span>
     </div>
     <div class="set-top">
       <div class="set-section">
@@ -2008,7 +2008,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
       card.appendChild(thumb);
       const nm = document.createElement('div'); nm.className = 'page-name'; nm.textContent = pg.name; card.appendChild(nm);
       if (pg.custom) {
-        const del = document.createElement('span'); del.className = 'page-del'; del.setAttribute('role', 'button'); del.setAttribute('aria-label', '이 도안 지우기 (두 번 눌러 확인)'); del.textContent = '🗑'; del.title = '이 도안 지우기 (두 번 눌러 확인)';
+        const del = document.createElement('span'); del.className = 'page-del'; del.setAttribute('role', 'button'); del.setAttribute('aria-label', '이 도안 지우기 (두 번 눌러 확인)'); del.innerHTML = '<span class="v94-del-x" aria-hidden="true">×</span>'; del.title = '이 도안 지우기 (두 번 눌러 확인)';
         del.addEventListener('click', (ev) => { ev.stopPropagation(); ev.preventDefault(); if (window.__v93DrawerDelete) window.__v93DrawerDelete(del, i); else deletePage(i); });
         card.appendChild(del);
       }
@@ -3705,7 +3705,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
     const ai = document.getElementById('avatarImg'), sp = document.getElementById('setAvatarPreview');
     if (ai) ai.src = settings.face; if (sp) sp.src = settings.face;
     const bt = document.getElementById('brandTitle'); if (bt) bt.textContent = settings.name;
-    document.title = settings.name + ' · v9.3';
+    document.title = settings.name + ' · v9.4';
     const ni = document.getElementById('nameInput'); if (ni && document.activeElement !== ni) ni.value = settings.name;
     document.querySelectorAll('#themeGrid .theme-card').forEach((c) => c.classList.toggle('active', c.dataset.theme === settings.theme));
     document.querySelectorAll('#themeDots .theme-dot').forEach((c) => c.classList.toggle('active', c.dataset.theme === settings.theme));
@@ -4560,7 +4560,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
     if (__v92title) {
       let __hx = 'FEFF';
       for (let __k = 0; __k < __v92title.length; __k++) __hx += __v92title.charCodeAt(__k).toString(16).toUpperCase().padStart(4, '0');
-      beginObj(6); add('<< /Title <' + __hx + '> /Creator (Seoyul Coloring Studio v9.3) >>\nendobj\n');
+      beginObj(6); add('<< /Title <' + __hx + '> /Creator (Seoyul Coloring Studio v9.4) >>\nendobj\n');
       __v92info = 1;
     }
     const xrefPos = len;
@@ -7341,9 +7341,9 @@ body.has-v4 .v4-grid .v4-btn { height: 31px; }
   if (sBtn) sBtn.addEventListener('click', function () { setTimeout(function () { syncV4Settings(); applySettingsExtra(); }, 0); });
   function applySettingsExtra() {
     var badge = $('#settingsModal .v3-filebadge');
-    if (badge) badge.textContent = 'v9.3 · 자동 저장 · 오프라인';
+    if (badge) badge.textContent = 'v9.4 · 자동 저장 · 오프라인';
     var sub = $('#brandSub'); if (sub) sub.textContent = sub.textContent.replace(/v[0-9]/g, 'v7');
-    var vchip = $('.v3chip'); if (vchip) vchip.lastChild.textContent = 'v9.3';
+    var vchip = $('.v3chip'); if (vchip) vchip.lastChild.textContent = 'v9.4';
   }
 
   /* ============================================================
@@ -21145,10 +21145,12 @@ body.v9.v6-collapsed.v6-pal-open.v5-landscape #v5SpecialPop {
     var mins = Math.max(0, Math.round((Date.now() - rec.ts) / 60000));
     var when = mins < 1 ? '방금 전' : (mins < 60 ? mins + '분 전' : Math.round(mins / 60) + '시간 전');
     restoreBar.innerHTML = '<span>🔄 지난번에 그리던 그림이 있어요 (' + when + ')</span>' +
-      '<button type="button" class="v9-primary" id="v9RestoreGo">이어 그리기</button>' +
-      '<button type="button" id="v9RestoreNew">새로 시작</button>';
+      '<button type="button" class="v9-primary" id="v9RestoreGo">↩️ 이어하기</button>' +
+      '<button type="button" id="v9RestoreRandom">🎲 랜덤 도안</button>' +
+      '<button type="button" id="v9RestoreNew">새로</button>';
     restoreBar.hidden = false;
     $('#v9RestoreGo').addEventListener('click', function () { draftRestore(rec); });
+    $('#v9RestoreRandom').addEventListener('click', function () { if (window.__v94 && window.__v94.randomFromRestoreBar) window.__v94.randomFromRestoreBar(rec); else hideRestoreBar(); });
     $('#v9RestoreNew').addEventListener('click', function () { hideRestoreBar(); dbDel('current'); if (window.__v93DiscardDraft) { try { window.__v93DiscardDraft(rec); } catch (e93f) { /* ignore */ } } try { A.showToast('🆕 새로 시작해요!', 1300); } catch (e) { /* ignore */ } });
   }
   function draftRestore(rec) {
@@ -24573,7 +24575,7 @@ body.v9.v6-collapsed #v81Dock #v81RailL #v6FabTools .v81-lbl { font-size: 10.5px
     if (!allBtnEl) return;
     var c = countByCat();
     allBtnEl.textContent = '🖼️ 전체 도안 보기 (' + c.all + '개)';
-    if (listNoteEl) listNoteEl.textContent = '도안 ' + mainIndices().length + '개 표시 · 내 도안 우선 (전체 ' + c.all + '개)';
+    if (listNoteEl) listNoteEl.textContent = (window.__v94ListNote ? window.__v94ListNote(mainIndices().length, c.all) : ('도안 ' + mainIndices().length + '개 표시 · 내 도안 우선 (전체 ' + c.all + '개)'));
     var tot = doc.getElementById('v92TplTotal'); if (tot) tot.textContent = c.all + '개';
   }
 
@@ -25935,6 +25937,487 @@ body.v9 #toolsPanel .v5-special-wrap #v93StickerQuick.flash { animation: v93Flas
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);
   else boot();
   console.log('[v9.3] ready');
+})();
+
+</script>
+
+<style id="v94-style">
+/* ============================================================
+   꾸물꾸물 색칠 스튜디오 [v9.4] 스타일
+     · 도안 드로어: 상단 2×2 컴팩트 격자(빈 도화지·내 도안·원본 그대로·전체 도안 보기)
+       + 도안 검색창은 헤더 🔍 아이콘 버튼으로 슬림화
+     · 요약 1줄 + 🎲 섞기 아이콘 버튼
+     · 💡 놀이 팁 기본 접힘 토글
+     · 내 도안 삭제 버튼: 작은 원형 × (시각 24px · 투명 터치 44px) + 2단계 확인 유지
+     · 복구 바: [↩️ 이어하기] [🎲 랜덤 도안] [새로]
+   ============================================================ */
+
+/* ---------- 1) 도안 드로어 헤더: 검색 🔍 아이콘 버튼 ---------- */
+#pagesPanel .drawer-head > span:first-child { margin-right: auto; }
+#pagesPanel .drawer-head .v94-head-ico {
+  width: 34px; height: 34px; min-height: 0; min-width: 0; flex: 0 0 34px;
+  margin: 0; padding: 0; border-radius: 50%;
+  border: 2px solid #cfe3f7; background: linear-gradient(180deg, #f5fbff 0%, #d8ecff 100%);
+  box-shadow: 0 2px 0 #b9d5f0; color: #3d6a99;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: inherit; font-size: 16px; line-height: 1; font-weight: 900;
+  cursor: pointer; touch-action: manipulation; box-sizing: border-box;
+}
+#pagesPanel .drawer-head .v94-head-ico:active { transform: translateY(1px); box-shadow: 0 1px 0 #b9d5f0; }
+
+/* ---------- 2) 상단 2×2 컴팩트 격자 ---------- */
+#v94QuickGrid {
+  flex: 0 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  margin: 0 0 6px; min-width: 0;
+}
+#v94QuickGrid > button {
+  width: 100%; min-width: 0; height: 46px; min-height: 46px; margin: 0; padding: 0 5px;
+  border-radius: 13px; border: 2px dashed #e98e57;
+  background: linear-gradient(135deg, #fff1c9 0%, #ffd6b8 100%);
+  color: #7a4316; box-shadow: 0 2px 0 #f0b98d;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  font-family: inherit; cursor: pointer; box-sizing: border-box;
+  overflow: hidden; white-space: normal; word-break: keep-all; line-height: 1.1;
+  touch-action: manipulation;
+}
+#v94QuickGrid > button:active { transform: translateY(1px); box-shadow: 0 1px 0 #f0b98d; }
+#v94QuickGrid > button .add-txt { display: flex; align-items: center; min-width: 0; }
+#v94QuickGrid > button .add-txt b { font-size: 12px; font-weight: 900; letter-spacing: -0.3px; line-height: 1.12; white-space: normal; }
+#v94QuickGrid > button .add-txt small { display: none !important; }
+#v94QuickGrid > button .add-ico {
+  width: 22px; height: 22px; flex: 0 0 22px; border-radius: 50%;
+  font-size: 14px; font-weight: 900; line-height: 22px; text-align: center;
+  background: linear-gradient(135deg, #ffa258, #ff7f6e); color: #fff;
+  box-shadow: 0 1.5px 0 #d96f45;
+}
+#v94QuickGrid > #v7DrawerBlank { background: linear-gradient(180deg, #fffbe8 0%, #ffefb8 100%); border-color: #ecc35e; box-shadow: 0 2px 0 #e3c270; }
+#v94QuickGrid > #v5DirectBtn {
+  border-style: solid; border-color: #f0b03c;
+  background: linear-gradient(135deg, #fff6d6 0%, #ffe0a6 100%); box-shadow: 0 2px 0 #ecc27d;
+}
+#v94QuickGrid > #v5DirectBtn .add-ico { background: linear-gradient(135deg, #ffd24d, #ff9f43); box-shadow: 0 1.5px 0 #d98a2b; }
+#v94QuickGrid > #v92AllBtn {
+  width: 100%; height: 46px; min-height: 46px; padding: 0 4px; margin: 0;
+  border-radius: 13px; border: 2px solid #e98e57;
+  background: linear-gradient(180deg, #fff3d6 0%, #ffdcc0 100%);
+  color: #7a4316; box-shadow: 0 2px 0 #f0b98d;
+  font-size: 10.5px; font-weight: 900; letter-spacing: -0.4px; line-height: 1.12;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  white-space: normal; word-break: keep-all; overflow: hidden;
+}
+
+/* ---------- 3) 요약 1줄 + 🎲 섞기 ---------- */
+#v92ListBar.v94-listbar {
+  flex-direction: row; align-items: center; gap: 5px;
+  margin: 0 0 6px; min-width: 0;
+}
+#v92ListBar.v94-listbar .v92-list-note {
+  flex: 1 1 auto; min-width: 0; font-size: 10.5px; line-height: 1.2;
+  padding: 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#v94ShuffleBtn {
+  flex: 0 0 32px; width: 32px; height: 32px; padding: 0; margin: 0;
+  border-radius: 50%; border: 2px solid #e8c9a8; background: #fff6e6; color: #8a5a2b;
+  font-family: inherit; font-size: 16px; line-height: 1; font-weight: 900;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; box-shadow: 0 1.5px 0 #e8c9a8; touch-action: manipulation;
+}
+#v94ShuffleBtn:active { transform: translateY(1px); box-shadow: 0 1px 0 #e8c9a8; }
+#v94ShuffleBtn.on { background: linear-gradient(180deg, #ffe6a8 0%, #ffc46b 100%); border-color: #e8a13e; color: #6b3c12; }
+
+/* ---------- 4) 💡 놀이 팁: 기본 접힘 토글 ---------- */
+#pagesPanel .tip-card.v94-collapsed { margin-top: 4px; padding: 4px 8px; gap: 0; min-height: 0; }
+#pagesPanel .tip-card.v94-collapsed #v94TipBody { display: none; }
+#pagesPanel .tip-card #v94TipBody { display: flex; flex-direction: column; gap: 3px; }
+#pagesPanel .v94-tip-toggle {
+  width: 100%; display: flex; align-items: center; gap: 4px;
+  padding: 2px 0; margin: 0; border: 0; background: transparent;
+  font-family: inherit; font-size: 11.5px; font-weight: 900; color: var(--accent-lo, #b06a3c);
+  cursor: pointer; text-align: left; line-height: 1.25; touch-action: manipulation;
+}
+#pagesPanel .v94-tip-toggle::after { content: '▸'; margin-left: auto; font-size: 10px; opacity: .8; }
+#pagesPanel .tip-card:not(.v94-collapsed) .v94-tip-toggle::after { content: '▾'; }
+
+/* ---------- 5) 내 도안 카드 삭제: 작은 원형 × + 투명 터치 44px + 2단계 확인 ---------- */
+.page-card .page-del {
+  position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; box-shadow: none;
+  display: flex; align-items: flex-start; justify-content: flex-end;
+  cursor: pointer; z-index: 2; user-select: none; -webkit-tap-highlight-color: transparent;
+  font-size: inherit;
+}
+.page-card .page-del .v94-del-x {
+  width: 24px; height: 24px; margin: 3px 3px 0 0; box-sizing: border-box;
+  border-radius: 50%; background: rgba(255, 255, 255, .93);
+  border: 1.5px solid #ff9a9a; box-shadow: 0 1.5px 0 rgba(217, 106, 106, .5);
+  color: #e0556a; font-size: 15px; font-weight: 900; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+.page-card .page-del:active .v94-del-x { transform: scale(.92); }
+.page-card .page-del.confirm {
+  left: 4px; right: 4px; top: 4px; width: auto; height: 44px; padding: 0 4px;
+  border: 2px solid #fff; border-radius: 12px;
+  background: #e04862; color: #fff; box-shadow: 0 2px 0 #b8324a;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 900; line-height: 1; box-sizing: border-box;
+}
+
+/* ---------- 6) 복구 바: [↩️ 이어하기] [🎲 랜덤 도안] [새로] ---------- */
+#v9RestoreBar #v9RestoreRandom {
+  border-color: #f0c98b; background: linear-gradient(180deg, #fff8e3 0%, #ffe3ad 100%); color: #7a4c12;
+}
+#v9RestoreBar button { min-width: 72px; white-space: nowrap; }
+@media (max-width: 420px) {
+  #v9RestoreBar { gap: 6px; padding: 7px 9px; }
+  #v9RestoreBar button { height: 44px; min-width: 64px; padding: 0 10px; font-size: 12.5px; }
+}
+
+</style>
+<script id="v94-script">
+/* ============================================================
+   꾸물꾸물 색칠 스튜디오 [v9.4] — 도안 고르기 창 컴팩트 + 🎲 랜덤 도안
+     1) 내 도안 카드 삭제 버튼: 작은 원형 × (시각 24px · 투명 터치 44px)
+        · v9.3 2단계 확인('정말 지우기?' → 삭제) 그대로 유지
+     2) 도안 드로어 상단: 빈 도화지 · 내 도안 · 원본 그대로 · 전체 도안 보기
+        → 컴팩트 2×2 격자 (긴 부제 제거 · 높이 절반 이하)
+        · 도안 검색창은 헤더의 🔍 아이콘 버튼으로 슬림화 (ID·리스너 그대로)
+     3) 요약 줄 1줄 + 🎲 섞기 아이콘 버튼 (내 도안 포함 랜덤 10개)
+     4) 💡 놀이 팁 기본 접힘 토글
+     5) 복구 바 [↩️ 이어하기] [🎲 랜덤 도안] [새로]
+        · 🎲 랜덤 도안 = 내 도안(userTpl / seoyul_coloring_v92) + 기본·테마 도안 전체
+          에서 현재와 다른 도안 1장을 골라 도화지에 바로 열고 복구 바를 닫음
+   ============================================================ */
+(function () {
+  'use strict';
+  var A = window.__app, V92 = window.__v92;
+  var doc = document;
+  if (!A || !V92) { console.warn('[v9.4] app not ready'); return; }
+  if (window.__v94Booted) { console.warn('[v9.4] already loaded'); return; }
+  window.__v94Booted = true;
+
+  function toast(m, ms) { try { A.showToast(m, ms || 1600); } catch (e) { /* ignore */ } }
+  function renderNow() {
+    try {
+      if (window.__v9RenderPagesNow) window.__v9RenderPagesNow();
+      else if (V92.refresh) V92.refresh();
+    } catch (e) { /* ignore */ }
+  }
+
+  /* ============================================================
+     1) 삭제 버튼: 작은 원형 × + 2단계 확인 (v9.3 동작 유지)
+     ============================================================ */
+  var DEL_X = '<span class="v94-del-x" aria-hidden="true">×</span>';
+  var delState = { el: null, timer: 0 };
+  function resetDelBtn(btn) {
+    if (!btn) return;
+    try {
+      btn.dataset.confirm = '0';
+      btn.classList.remove('confirm');
+      btn.innerHTML = DEL_X;
+    } catch (e) { /* ignore */ }
+  }
+  function resetDel() {
+    clearTimeout(delState.timer);
+    if (delState.el) resetDelBtn(delState.el);
+    delState.el = null;
+  }
+  function drawerDelete(btn, i) {
+    var pg = A.pages[i]; if (!pg || !btn) return;
+    if (btn.dataset.confirm === '1') {
+      clearTimeout(delState.timer); delState.el = null;
+      try { A.snd.undo(); } catch (e) { /* ignore */ }
+      try {
+        if (window.__v93 && typeof window.__v93.deleteTemplate === 'function') window.__v93.deleteTemplate(i);
+        else if (window.__v92 && window.__v92.deletePage) window.__v92.deletePage(i);
+        else if (A.deletePage) A.deletePage(i);
+      } catch (e2) { /* ignore */ }
+      return;
+    }
+    if (delState.el && delState.el !== btn) resetDel();
+    btn.dataset.confirm = '1';
+    btn.classList.add('confirm');
+    btn.textContent = '정말 지우기?';
+    delState.el = btn;
+    delState.timer = setTimeout(resetDel, 4500);
+    try { A.snd.click(); } catch (e3) { /* ignore */ }
+  }
+  window.__v93DrawerDelete = drawerDelete;
+
+  /* ============================================================
+     2) 드로어 컴팩트화 — 2×2 격자 · 검색 아이콘 · 요약 1줄 + 🎲
+     ============================================================ */
+  function setupQuickGrid() {
+    var panel = doc.getElementById('pagesPanel');
+    if (!panel || doc.getElementById('v94QuickGrid')) return;
+    var blank = doc.getElementById('v7DrawerBlank');
+    var add = doc.getElementById('addPageBtn');
+    var direct = doc.getElementById('v5DirectBtn');
+    var all = doc.getElementById('v92AllBtn');
+    var list = doc.getElementById('pageList');
+    if (!blank || !add || !direct || !all || !list) return;
+
+    // 라벨 슬림화 — 부제 제거, 요소·ID·이벤트 리스너는 그대로
+    blank.innerHTML = '<span class="add-ico">📄</span><span class="add-txt"><b>빈 도화지</b></span>';
+    add.innerHTML = '<span class="add-ico">＋</span><span class="add-txt"><b>내 도안</b></span>';
+    direct.innerHTML = '<span class="add-ico">⚡</span><span class="add-txt"><b>원본 그대로</b></span>';
+
+    var grid = doc.createElement('div');
+    grid.id = 'v94QuickGrid';
+    grid.setAttribute('role', 'group');
+    grid.setAttribute('aria-label', '도안 빠른 메뉴');
+    var bar = doc.getElementById('v92ListBar');
+    panel.insertBefore(grid, bar || list);
+    grid.appendChild(blank);
+    grid.appendChild(add);
+    grid.appendChild(direct);
+    grid.appendChild(all);
+
+    // 도안 검색창 → 도안 고르기 헤더의 🔍 아이콘 버튼
+    var search = doc.getElementById('v7DrawerSearch');
+    var head = panel.querySelector('.drawer-head');
+    if (search && head) {
+      search.className = 'v94-head-ico';
+      search.innerHTML = '<span aria-hidden="true">🔍</span>';
+      search.title = '도안 검색창 열기 (구글 이미지 검색 · 붙여넣기 · 파일 불러오기)';
+      search.setAttribute('aria-label', '도안 검색창 열기');
+      var close = doc.getElementById('drawerCloseBtn');
+      if (close && close.parentNode === head) head.insertBefore(search, close);
+      else head.appendChild(search);
+    }
+
+    // 요약 줄 1줄 + 🎲 섞기 아이콘
+    if (bar) {
+      bar.classList.add('v94-listbar');
+      if (!doc.getElementById('v94ShuffleBtn')) {
+        var sh = doc.createElement('button');
+        sh.type = 'button'; sh.id = 'v94ShuffleBtn';
+        sh.textContent = '🎲';
+        sh.title = '도안 목록을 내 도안 포함 랜덤 10개로 섞어 보기';
+        sh.setAttribute('aria-label', '도안 목록 섞기');
+        bar.appendChild(sh);
+        sh.addEventListener('click', onShuffle);
+      }
+    }
+  }
+
+  /* ============================================================
+     3) 💡 놀이 팁 — 기본 접힘 토글
+     ============================================================ */
+  function setupTipCollapse() {
+    var panel = doc.getElementById('pagesPanel'); if (!panel) return;
+    var tip = panel.querySelector('.tip-card'); if (!tip || tip.dataset.v94 === '1') return;
+    tip.dataset.v94 = '1';
+    var body = doc.createElement('div'); body.id = 'v94TipBody';
+    var kids = [].slice.call(tip.children);
+    var bEl = null;
+    kids.forEach(function (n) {
+      if (n.tagName === 'B') bEl = n;
+      else body.appendChild(n);
+    });
+    var btn = doc.createElement('button');
+    btn.type = 'button'; btn.id = 'v94TipToggle'; btn.className = 'v94-tip-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = '💡 놀이 팁';
+    if (bEl && bEl.parentNode === tip) tip.replaceChild(btn, bEl);
+    else tip.insertBefore(btn, tip.firstChild);
+    tip.appendChild(body);
+    tip.classList.add('v94-collapsed');
+    btn.addEventListener('click', function () {
+      var collapsed = tip.classList.toggle('v94-collapsed');
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      try { A.snd.click(); } catch (e) { /* ignore */ }
+    });
+  }
+
+  /* ============================================================
+     4) 랜덤 도안 — 내 도안(userTpl) + 기본·테마 도안 전체
+     ============================================================ */
+  function catOf(p) { try { return (V92 && V92.catOf) ? V92.catOf(p) : null; } catch (e) { return null; } }
+  function templatePool() {
+    var out = [], pages = A.pages || [];
+    for (var i = 0; i < pages.length; i++) {
+      var p = pages[i]; if (!p) continue;
+      var c = catOf(p);
+      // 계절·테마 도안은 평소 hidden 이지만 랜덤 풀에는 포함 (열 때 자동 해제)
+      if (c === 'season') { out.push({ idx: i, id: p.id || ('idx' + i), name: p.name || '도안', cat: c }); continue; }
+      if (p.hidden) continue;
+      if (c === 'mine' || c === 'base') {
+        out.push({ idx: i, id: p.id || ('idx' + i), name: p.name || '도안', cat: c });
+      }
+    }
+    return out;
+  }
+  var lastRandId = '';
+  var lastRandomInfo = null;
+  function pickRandom() {
+    var cur = A.pages[A.state.pageIndex];
+    var curId = cur && cur.id;
+    var pool = templatePool();
+    var cand = pool.filter(function (x) { return x.id !== curId; });
+    if (cand.length > 1 && lastRandId) {
+      var c2 = cand.filter(function (x) { return x.id !== lastRandId; });
+      if (c2.length) cand = c2;
+    }
+    if (!cand.length) cand = pool;
+    if (!cand.length) return null;
+    var pick = cand[Math.floor(Math.random() * cand.length)];
+    lastRandId = pick.id;
+    return pick;
+  }
+  function randomFromRestoreBar(rec) {
+    var bar = doc.getElementById('v9RestoreBar'); if (bar) bar.hidden = true;
+    var pick = pickRandom();
+    if (!pick) { toast('열 수 있는 도안이 없어요', 1500); return null; }
+    // 이전 초안은 버리고 랜덤 도안을 바로 연다 — 복구 바 닫힘 · 다음 실행에 다시 뜨지 않게
+    try { if (window.__v9 && window.__v9.draft && window.__v9.draft.clear) window.__v9.draft.clear(); } catch (e0) { /* ignore */ }
+    try { if (window.__v93DiscardDraft) window.__v93DiscardDraft(rec); } catch (e1) { /* ignore */ }
+    try { if (A.closeDrawer) A.closeDrawer(); } catch (e2) { /* ignore */ }
+    var idx = A.pages.findIndex(function (p) { return p && p.id === pick.id; });
+    if (idx < 0) idx = pick.idx;
+    var pgo = A.pages[idx];
+    if (pgo && pgo.seasonal && pgo.hidden) pgo.hidden = false;
+    try { A.selectPage(idx); } catch (e3) { /* ignore */ }
+    lastRandomInfo = { id: pick.id, name: pick.name, cat: pick.cat, idx: idx, ts: Date.now() };
+    toast('🎲 랜덤 도안 — ' + pick.name, 1800);
+    try { A.snd.sticker(); } catch (e4) { /* ignore */ }
+    return lastRandomInfo;
+  }
+
+  /* ============================================================
+     5) 🎲 목록 섞기 — 내 도안 포함 랜덤 10개
+     ============================================================ */
+  var shuffleIds = null;
+  function poolIds() {
+    var mp = [];
+    try { mp = V92.modalPages ? V92.modalPages() : []; } catch (e) { mp = []; }
+    var out = [];
+    // 목록에 보이는 도안만 섞는다 (평소 숨김인 계절 도안은 이미 열어 본 것만 포함)
+    mp.forEach(function (x) { if (x && x.pg && x.pg.id && !x.pg.hidden) out.push(x.pg.id); });
+    return out;
+  }
+  function buildShuffle() {
+    var ids = poolIds();
+    for (var i = ids.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)); var t = ids[i]; ids[i] = ids[j]; ids[j] = t;
+    }
+    var cur = A.pages[A.state.pageIndex]; var curId = cur && cur.id;
+    var out = [];
+    if (curId && ids.indexOf(curId) >= 0) out.push(curId);
+    for (var k = 0; k < ids.length && out.length < 10; k++) if (out.indexOf(ids[k]) < 0) out.push(ids[k]);
+    return out;
+  }
+  function shuffleIndices() {
+    if (!shuffleIds || !shuffleIds.length) return null;
+    var out = [];
+    shuffleIds.forEach(function (id) {
+      var idx = A.pages.findIndex(function (p) { return p && p.id === id && !p.hidden; });
+      if (idx >= 0) out.push(idx);
+    });
+    var need = Math.min(10, poolIds().length);
+    if (out.length < need) {
+      var haveIds = {};
+      out.forEach(function (i) { haveIds[A.pages[i].id] = 1; });
+      var rest = poolIds().filter(function (id) { return !haveIds[id]; });
+      for (var i = rest.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1)); var t = rest[i]; rest[i] = rest[j]; rest[j] = t;
+      }
+      for (var k = 0; k < rest.length && out.length < need; k++) {
+        var ix = A.pages.findIndex(function (p) { return p && p.id === rest[k] && !p.hidden; });
+        if (ix >= 0) out.push(ix);
+      }
+      shuffleIds = out.map(function (i) { return A.pages[i].id; });
+    }
+    return out.slice(0, 10);
+  }
+  window.__v94ListNote = function (shown, total) {
+    if (shuffleIds) return '🎲 섞은 도안 ' + shown + '개 · 전체 ' + total + '개';
+    return '도안 ' + shown + '개 · 전체 ' + total + '개';
+  };
+  function onShuffle() {
+    shuffleIds = buildShuffle();
+    var btn = doc.getElementById('v94ShuffleBtn'); if (btn) btn.classList.add('on');
+    try { A.snd.click(); } catch (e) { /* ignore */ }
+    try { if (V92 && V92.refresh) V92.refresh(); else renderNow(); } catch (e2) { renderNow(); }
+    renderNow();
+    toast('🎲 도안 10개를 섞었어요!', 1500);
+  }
+  function resetShuffle() {
+    shuffleIds = null;
+    var btn = doc.getElementById('v94ShuffleBtn'); if (btn) btn.classList.remove('on');
+  }
+
+  // renderPages 가 부르는 메인 목록 인덱스 가로채기 (섞기 상태일 때만)
+  var origMainIndices = window.__v92MainIndices;
+  window.__v92MainIndices = function () {
+    if (shuffleIds) {
+      var r = shuffleIndices();
+      if (r && r.length) return r;
+    }
+    return origMainIndices ? origMainIndices.apply(this, arguments) : [];
+  };
+
+  /* ============================================================
+     6) 초기화 · 테스트 핸들
+     ============================================================ */
+  function setupListSeasonFix() {
+    var list = doc.getElementById('pageList'); if (!list || list.__v94fix) return;
+    list.__v94fix = 1;
+    list.addEventListener('click', function (ev) {
+      var card = ev.target && ev.target.closest ? ev.target.closest('.page-card') : null;
+      if (!card) return;
+      var i = parseInt(card.dataset.i, 10);
+      var pg = A.pages[i];
+      if (pg && pg.seasonal && pg.hidden) pg.hidden = false;
+    }, true);
+  }
+
+  function boot() {
+    try { setupQuickGrid(); } catch (e1) { console.warn('[v9.4] quick grid', e1); }
+    try { setupListSeasonFix(); } catch (e0) { console.warn('[v9.4] list season', e0); }
+    try { setupTipCollapse(); } catch (e2) { console.warn('[v9.4] tip', e2); }
+    // 목록 바가 조금 늦게 생기는 경우 대비 1회 재시도
+    if (!doc.getElementById('v94QuickGrid')) {
+      setTimeout(function () { try { setupQuickGrid(); setupTipCollapse(); } catch (e3) { /* ignore */ } }, 350);
+    }
+    window.__v94.booted = true;
+  }
+
+  window.__v94 = {
+    ready: true, version: '9.4', booted: false,
+    drawerDelete: drawerDelete,
+    templatePool: templatePool,
+    pickRandom: pickRandom,
+    randomFromRestoreBar: randomFromRestoreBar,
+    shuffle: onShuffle,
+    resetShuffle: function () { resetShuffle(); try { if (V92 && V92.refresh) V92.refresh(); } catch (e) { /* ignore */ } renderNow(); },
+    isShuffled: function () { return !!shuffleIds; },
+    shuffledIds: function () { return shuffleIds ? shuffleIds.slice() : null; },
+    lastRandom: function () { return lastRandomInfo; },
+    state: function () {
+      var panel = doc.getElementById('pagesPanel');
+      var tip = panel && panel.querySelector('.tip-card');
+      var del = doc.querySelector('#pageList .page-del');
+      var badge = doc.querySelector('#pageList .page-del .v94-del-x');
+      var br = badge ? badge.getBoundingClientRect() : null;
+      var dr = del ? del.getBoundingClientRect() : null;
+      return {
+        booted: !!window.__v94.booted,
+        quickGrid: !!doc.getElementById('v94QuickGrid'),
+        gridButtons: doc.querySelectorAll('#v94QuickGrid > button').length,
+        searchInHead: !!doc.querySelector('#pagesPanel .drawer-head #v7DrawerSearch'),
+        tipCollapsed: !!(tip && tip.classList.contains('v94-collapsed')),
+        shuffle: !!shuffleIds,
+        shuffleOn: !!(doc.getElementById('v94ShuffleBtn') && doc.getElementById('v94ShuffleBtn').classList.contains('on')),
+        delBadge: br ? [Math.round(br.width), Math.round(br.height)] : null,
+        delHit: dr ? [Math.round(dr.width), Math.round(dr.height)] : null
+      };
+    }
+  };
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  console.log('[v9.4] ready');
 })();
 
 </script>
