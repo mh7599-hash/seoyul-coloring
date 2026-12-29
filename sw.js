@@ -1,5 +1,5 @@
 /* ============================================================
-   꾸물꾸물 색칠 스튜디오 — Service Worker (v9.7)
+   꾸물꾸물 색칠 스튜디오 — Service Worker (v9.7.1)
    · 앱 껍데기(HTML·manifest·아이콘): 캐시 우선 + 뒤에서 조용히 새 버전 확인
    · 문서(index.html): 캐시 즉시 실행(0.2초 목표) → 온라인일 때 새 내용이면
      캐시 교체 + 열린 페이지에 "새 버전 준비됨" 알림
@@ -9,7 +9,7 @@
      activate 에서 옛 shell 캐시 삭제 → clients.claim (고착 버그 방지)
    ============================================================ */
 'use strict';
-var VERSION = '9.7.0';
+var VERSION = '9.7.1';
 var SHELL_PREFIX = 'seoyul-coloring-shell-v';
 var SHELL = SHELL_PREFIX + VERSION;
 var HANJA = 'seoyul-hanja-audio-v1';

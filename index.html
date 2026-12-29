@@ -18,7 +18,8 @@ html.v95-boot body > *:not(#v95Splash) { visibility:hidden !important; }
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>문서율의 꾸물꾸물 색칠 스튜디오 · v9.7</title>
+<meta name="color-scheme" content="light only">
+<title>문서율의 꾸물꾸물 색칠 스튜디오 · v9.7.1</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -831,6 +832,9 @@ body.no-number #uploadAddNumberBtn, body.no-number .up-num, body.no-number #numb
 @keyframes partyPop { 0% { transform: translate(-50%, -50%) scale(.4); opacity: 0; } 60% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
 
 </style>
+<style id="v971-color-scheme-style">
+:root, html, body { color-scheme: light only; }
+</style>
 </head>
 <body data-theme="pink">
 <div id="v96Home" role="main" aria-label="서율이 간단 모드" hidden>
@@ -889,11 +893,11 @@ body.no-number #uploadAddNumberBtn, body.no-number .up-num, body.no-number #numb
       </button>
       <div class="brand-text">
         <h1 id="brandTitle">문서율의 꾸물꾸물 색칠 스튜디오</h1>
-        <p id="brandSub">S펜으로 쓱쓱 · 물감으로 콕! · v9.7</p>
+        <p id="brandSub">S펜으로 쓱쓱 · 물감으로 콕! · v9.7.1</p>
       </div>
     </div>
     <div class="top-chips">
-      <div class="chip v3chip"><span class="led" style="background:#e6789a"></span>v9.7</div>
+      <div class="chip v3chip"><span class="led" style="background:#e6789a"></span>v9.7.1</div>
       <div class="chip" id="pressureChip"><span class="led"></span><span class="chip-txt" id="pressureTxt">S펜 필압 지원</span></div>
       <div class="chip hide-md"><span class="led" style="background:#3ec36a"></span>완전 오프라인</div>
       <div class="chip palm-chip" id="palmChip" hidden><span class="led" style="background:#ef8fb0"></span>🖐️ S펜 전용</div>
@@ -991,7 +995,7 @@ body.no-number #uploadAddNumberBtn, body.no-number .up-num, body.no-number #numb
   <div class="modal-card v3-card">
     <div class="modal-head v3-head">
       <div>
-        <h2>🖼️ 내 도안 만들기 <span class="v3-badge">v9.7</span></h2>
+        <h2>🖼️ 내 도안 만들기 <span class="v3-badge">v9.7.1</span></h2>
         <p id="uploadSub">사진에서 색깔을 지우고 깔끔한 선화 도안을 만들어요</p>
       </div>
       <div class="v3-filebadge" id="uploadFileBadge">PNG · sample.png</div>
@@ -1110,7 +1114,7 @@ body.no-number #uploadAddNumberBtn, body.no-number .up-num, body.no-number #numb
         <h2>⚙️ 설정</h2>
         <p>바꾼 테마·사진·이름·기능은 이 기기에만 <b>자동 저장</b>돼요 (오프라인 · localStorage)</p>
       </div>
-      <span class="v3-filebadge">v9.7 · 자동 저장 · 오프라인</span>
+      <span class="v3-filebadge">v9.7.1 · 자동 저장 · 오프라인</span>
     </div>
     <div class="set-top">
       <div class="set-section">
@@ -3766,7 +3770,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
     const ai = document.getElementById('avatarImg'), sp = document.getElementById('setAvatarPreview');
     if (ai) ai.src = settings.face; if (sp) sp.src = settings.face;
     const bt = document.getElementById('brandTitle'); if (bt) bt.textContent = settings.name;
-    document.title = settings.name + ' · v9.7';
+    document.title = settings.name + ' · v9.7.1';
     const ni = document.getElementById('nameInput'); if (ni && document.activeElement !== ni) ni.value = settings.name;
     document.querySelectorAll('#themeGrid .theme-card').forEach((c) => c.classList.toggle('active', c.dataset.theme === settings.theme));
     document.querySelectorAll('#themeDots .theme-dot').forEach((c) => c.classList.toggle('active', c.dataset.theme === settings.theme));
@@ -4621,7 +4625,7 @@ window.__PDF_WORKER_SRC__ = "/**\n * @licstart The following is the entire licen
     if (__v92title) {
       let __hx = 'FEFF';
       for (let __k = 0; __k < __v92title.length; __k++) __hx += __v92title.charCodeAt(__k).toString(16).toUpperCase().padStart(4, '0');
-      beginObj(6); add('<< /Title <' + __hx + '> /Creator (Seoyul Coloring Studio v9.7) >>\nendobj\n');
+      beginObj(6); add('<< /Title <' + __hx + '> /Creator (Seoyul Coloring Studio v9.7.1) >>\nendobj\n');
       __v92info = 1;
     }
     const xrefPos = len;
@@ -7402,9 +7406,9 @@ body.has-v4 .v4-grid .v4-btn { height: 31px; }
   if (sBtn) sBtn.addEventListener('click', function () { setTimeout(function () { syncV4Settings(); applySettingsExtra(); }, 0); });
   function applySettingsExtra() {
     var badge = $('#settingsModal .v3-filebadge');
-    if (badge) badge.textContent = 'v9.7 · 자동 저장 · 오프라인';
+    if (badge) badge.textContent = 'v9.7.1 · 자동 저장 · 오프라인';
     var sub = $('#brandSub'); if (sub) sub.textContent = sub.textContent.replace(/v[0-9]/g, 'v7');
-    var vchip = $('.v3chip'); if (vchip) vchip.lastChild.textContent = 'v9.7';
+    var vchip = $('.v3chip'); if (vchip) vchip.lastChild.textContent = 'v9.7.1';
   }
 
   /* ============================================================
@@ -18205,6 +18209,7 @@ body.v6-collapsed.v5-max #v81RailR .v81-rbtn.v6-fab #v6PalDot { width: 15px; hei
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
     state.openCount = Math.max(0, state.openCount - 1);
     modal.hidden = true;
+    try { if (window.__v96PlayroomHideBack) window.__v96PlayroomHideBack(); } catch (e) { /* ignore */ }
   }
 
   window.__v8Hanja = {
@@ -28098,6 +28103,7 @@ body:has(#v95UpdateBanner:not([hidden])) #v95ClipBanner { top: calc(env(safe-are
     if (!study.modal) return;
     cancelAnim(); stopAllSpeech();
     study.modal.hidden = true;
+    try { if (window.__v96PlayroomHideBack) window.__v96PlayroomHideBack(); } catch (e) { /* ignore */ }
   }
   NS.study = { open: openStudy, close: closeStudy, setTab: setTab, isOpen: function () { return !!(study.modal && !study.modal.hidden); },
     state: function () { return { tab: study.tab, enCur: study.enCur, koCur: study.koCur, opened: study.opened, repeatOn: study.repeatOn, animRunning: !!(study.anim && study.anim.raf), animProg: study.animProg }; },
@@ -28140,7 +28146,7 @@ body:has(#v95UpdateBanner:not([hidden])) #v95ClipBanner { top: calc(env(safe-are
     gm.stop = null; gm.kind = ''; gm.info = null;
     cancelAnimationFrame(gm.confRAF); if (gm.confCtx) gm.confCtx.clearRect(0, 0, gm.confCv.width, gm.confCv.height);
   }
-  function closeGame() { stopGame(); if (gm.modal) gm.modal.hidden = true; if (gm.kind === 'enHub' || !gm.kind) { /* noop */ } }
+  function closeGame() { stopGame(); if (gm.modal) gm.modal.hidden = true; try { if (window.__v96PlayroomHideBack) window.__v96PlayroomHideBack(); } catch (e) { /* ignore */ } if (gm.kind === 'enHub' || !gm.kind) { /* noop */ } }
   function openGame(kind) {
     if (!gm.modal) buildGame();
     stopGame(); gm.modal.hidden = false; gm.kind = kind;
@@ -29160,7 +29166,7 @@ body:has(#v95UpdateBanner:not([hidden])) #v95ClipBanner { top: calc(env(safe-are
   'use strict';
   var doc = document;
   var NS = window.__v95NS = window.__v95NS || {};
-  var APP_VER = String(window.__APP_VER__ || '9.7.0');
+  var APP_VER = String(window.__APP_VER__ || '9.7.1');
   var CHECK_EVERY_MS = 30 * 60 * 1000;
   var REVISIT_MIN_MS = 20 * 1000;
 
@@ -30952,6 +30958,13 @@ body.v9 #v96BackPlayroom.v9-press { transform: translateX(-50%) scale(.94) !impo
   function isOpen() { return !!(P.modal && !P.modal.hidden); }
   function hideBack() { if (P.backBtn) P.backBtn.hidden = true; }
   function showBack() { if (P.backBtn) P.backBtn.hidden = false; }
+  window.__v96PlayroomHideBack = function () {
+    try {
+      var c = document.getElementById('v96BackPlayroom'); if (!c) return;
+      if (document.querySelector('.modal-backdrop:not([hidden])')) return;
+      c.hidden = true;
+    } catch (e) { /* ignore */ }
+  };
   function closeAllSub() {
     try { if (NS95.study && NS95.study.isOpen && NS95.study.isOpen()) NS95.study.close(); } catch (e) { /* ignore */ }
     try { if (NS95.games && NS95.games.isOpen && NS95.games.isOpen()) NS95.games.close(); } catch (e1) { /* ignore */ }
@@ -31990,9 +32003,6 @@ body.v9 #v96BackPlayroom.v9-press { transform: translateX(-50%) scale(.94) !impo
 
 /* ---------- 4) 좁은 화면 (980px 이하 · 폰) ---------- */
 @media (max-width: 560px) {
-  /* 놀이방에서 들어왔을 때 상단 가운데 '← 놀이방으로' 칩이 모달 제목을 가리지 않도록 제목 아래로 내림 */
-  body:has(#v96BackPlayroom:not([hidden])) #v97StudyModal .modal-card,
-  body:has(#v96BackPlayroom:not([hidden])) #v97GameModal .modal-card { padding-top: 54px; }
   /* S23 폰 폭(≤560px): 놀이방 허브 타일 글자 세로 쪼개짐 방지 — 스페인어 섹션과 같은 카드 안이라 함께 정돈 */
   #v96Playroom .v96-play-grid.three { grid-template-columns: 1fr; }
   #v96Playroom .v96-play-tile { min-height: 64px; }
@@ -32859,6 +32869,7 @@ body.v9 #v96BackPlayroom.v9-press { transform: translateX(-50%) scale(.94) !impo
     if (!study.modal) return;
     cancelAnim(); stopSpeechOnly(); setStatus('');
     study.modal.hidden = true;
+    try { if (window.__v96PlayroomHideBack) window.__v96PlayroomHideBack(); } catch (e) { /* ignore */ }
   }
 
   SP.study = {
@@ -32964,7 +32975,7 @@ body.v9 #v96BackPlayroom.v9-press { transform: translateX(-50%) scale(.94) !impo
     cancelAnimationFrame(gm.confRAF); if (gm.confCtx) gm.confCtx.clearRect(0, 0, gm.confCv.width, gm.confCv.height);
   }
   function isOpen() { return !!(gm.modal && !gm.modal.hidden); }
-  function closeGame() { if (gm.modal) gm.modal.hidden = true; var k = gm.kind; stopGame(); gm.kind = k; }
+  function closeGame() { if (gm.modal) gm.modal.hidden = true; try { if (window.__v96PlayroomHideBack) window.__v96PlayroomHideBack(); } catch (e) { /* ignore */ } var k = gm.kind; stopGame(); gm.kind = k; }
   function openGame(kind) {
     if (!gm.modal) buildGame();
     stopGame(); gm.modal.hidden = false; gm.kind = kind || 'hub'; gm.opened++;
@@ -33469,5 +33480,130 @@ body.v9 #v96BackPlayroom.v9-press { transform: translateX(-50%) scale(.94) !impo
 })();
 
 </script>
+<style id="v97-1-fix-style">
+/* ============================================================
+   꾸물꾸물 색칠 스튜디오 [v9.7.1] — 전수 점검 버그 9건 수정 (레이아웃·닫기)
+   H1 폰 가로(≤560px) 도크  · H2 폰 세로(≤480px) 도크 · H3 놀이방 복귀 칩 잔류
+   H4 칭찬 배너 폭 · M1 풍선 캔버스 · M2 갤러리 목록 · M3 확대 바 · M4 칩-모달 제목 · M5 토스트
+   ============================================================ */
+
+/* ---------- H1. 폰 가로(높이 ≤560px) 그리기 — 도크가 위 기능 바 아래·화면 안에 ---------- */
+@media (orientation: landscape) and (max-height: 560px) {
+  /* 왼쪽 도구 도크 : 도구 6종 2열 격자 + 되돌리기/다시하기 가로 + 🛠️ 도구 */
+  body.v9.v6-collapsed #v96HomeBtn { left: 96px; }
+  body.v9.v6-collapsed #v81RailL {
+    width: 84px; gap: 4px; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding: 0;
+  }
+  body.v9.v6-collapsed #v81RailL::-webkit-scrollbar { display: none; }
+  body.v9.v6-collapsed #v81RailL .v81-qgroup {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; flex: 0 0 auto; align-items: stretch;
+  }
+  body.v9.v6-collapsed #v81Dock #v81RailL .v81-qbtn {
+    width: 100%; max-width: none; min-width: 0; height: 42px; min-height: 42px; padding: 2px 1px; gap: 0; border-radius: 13px;
+  }
+  body.v9.v6-collapsed #v81Dock #v81RailL .v81-qbtn .v9-ico { width: 18px; height: 18px; }
+  body.v9.v6-collapsed #v81Dock #v81RailL .v81-qbtn .v81-lbl { font-size: 8px; letter-spacing: -.6px; line-height: 1.05; white-space: nowrap; }
+  body.v9.v6-collapsed #v81RailL .v81-sep { display: none; }
+  body.v9.v6-collapsed #v81RailL .v81-grow { display: none; }
+  body.v9.v6-collapsed #v81RailL #v9Undo { flex-direction: row; gap: 3px; flex: 0 0 auto; }
+  body.v9.v6-collapsed #v81Dock #v9Undo .v81-rbtn {
+    flex: 1 1 0; width: auto; min-width: 0; height: 34px; min-height: 34px; padding: 1px 2px; border-radius: 11px; flex-direction: column; gap: 0;
+  }
+  body.v9.v6-collapsed #v9Undo .v9-ico { width: 14px; height: 14px; }
+  body.v9.v6-collapsed #v9Undo .v81-lbl { font-size: 8px; letter-spacing: -.6px; line-height: 1.05; }
+  body.v9.v6-collapsed #v81Dock #v81RailL #v6FabTools {
+    width: 100%; height: 34px; min-height: 34px; padding: 1px 2px; flex-direction: row; gap: 4px; border-radius: 11px;
+  }
+  body.v9.v6-collapsed #v81Dock #v81RailL #v6FabTools .v81-ico { font-size: 14px; line-height: 15px; height: 15px; }
+  body.v9.v6-collapsed #v81Dock #v81RailL #v6FabTools .v81-lbl { font-size: 9px; line-height: 1.05; }
+
+  /* 오른쪽 색 도크 : 위 기능 바 아래(66px)부터, 색 8개 2열 격자 */
+  body.v9.v6-collapsed #v81RailR {
+    top: 66px; bottom: 6px; transform: none; justify-content: flex-start; gap: 4px;
+    width: 78px; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding: 0;
+  }
+  body.v9.v6-collapsed #v81RailR::-webkit-scrollbar { display: none; }
+  body.v9.v6-collapsed #v81RailR #v6FabPalette { flex: 0 0 auto; width: 54px; height: 50px; min-height: 50px; }
+  body.v9.v6-collapsed #v81RailR #v72MiniBar {
+    display: grid; grid-template-columns: repeat(2, 34px); gap: 3px; padding: 4px 3px; border-radius: 18px;
+    flex: 0 0 auto; align-content: start; justify-content: center;
+  }
+  body.v9.v6-collapsed #v81RailR #v72MiniBar button { width: 34px; height: 34px; flex: 0 0 34px; border-width: 2px; }
+}
+
+/* ---------- H2. 폰 세로(≤480px) 그리기 — 왼쪽 도크 겹침·잘림 0 ---------- */
+@media (orientation: portrait) and (max-width: 480px) {
+  body.v9.v6-collapsed #v81RailL .v81-qgroup { justify-content: flex-start; }
+  body.v9.v6-collapsed #v81Dock #v81RailL .v81-qbtn { min-width: 38px; }
+}
+@media (orientation: portrait) and (max-width: 340px) {
+  body.v9.v6-collapsed #v81RailL .v81-qgroup { gap: 1px; }
+  body.v9.v6-collapsed #v81Dock #v81RailL .v81-qbtn { min-width: 33px; }
+  body.v9.v6-collapsed #v81Dock #v9Undo .v81-rbtn { width: 38px; min-width: 38px; }
+}
+
+/* ---------- H3. 놀이방에서 연 모달을 닫으면 '← 🎮 놀이방으로' 칩 숨김 ---------- */
+body:not(:has(.modal-backdrop:not([hidden]))) #v96BackPlayroom { display: none !important; }
+
+/* ---------- H4. 칭찬 배너(#partyBanner) 폭 — 세로 폰에서도 한 줄에 넉넉히 ---------- */
+#partyBanner {
+  width: max-content; max-width: calc(100vw - 24px);
+  text-align: center; word-break: keep-all; line-height: 1.25;
+  font-size: clamp(20px, 5.2vw, 34px); box-sizing: border-box;
+}
+
+/* ---------- M1. 풍선 터뜨리기 캔버스 — 폰 가로에서 최소 320px 이상, 화면 안에 ---------- */
+@media (orientation: landscape) and (max-height: 560px) {
+  .modal-backdrop:has(> .modal-card.v8g-card .v8b-stage) { padding: 4px; }
+  #v97GameModal .modal-card.v8g-card:has(.v8b-stage),
+  #v95GameModal .modal-card.v8g-card:has(.v8b-stage),
+  #v8GameModal .modal-card.v8g-card:has(.v8b-stage) {
+    max-height: calc(100dvh - 8px); padding: 6px 10px 4px; gap: 4px;
+  }
+  #v97GameModal .modal-card.v8g-card:has(.v8b-stage) .v8-head h2,
+  #v95GameModal .modal-card.v8g-card:has(.v8b-stage) .v8-head h2,
+  #v8GameModal .modal-card.v8g-card:has(.v8b-stage) .v8-head h2 { font-size: 17px; line-height: 1.15; }
+  #v97GameModal .modal-card.v8g-card:has(.v8b-stage) .v8-head p,
+  #v95GameModal .modal-card.v8g-card:has(.v8b-stage) .v8-head p,
+  #v8GameModal .modal-card.v8g-card:has(.v8b-stage) .v8-head p { display: none; }
+  .modal-card.v8g-card:has(.v8b-stage) .v8-head .v72-x-btn { width: 34px; height: 34px; min-height: 34px; }
+  .modal-card.v8g-card:has(.v8b-stage) .v8g-body { gap: 4px; }
+  .modal-card.v8g-card:has(.v8b-stage) .v8g-bar { gap: 4px; }
+  .modal-card.v8g-card:has(.v8b-stage) .v8g-stat { font-size: 11px; padding: 2px 8px; }
+  .modal-card.v8g-card:has(.v8b-stage) .v8g-chip { height: 28px; font-size: 11px; padding: 0 8px; }
+  .modal-card.v8g-card:has(.v8b-stage) > .modal-actions { display: none !important; }
+  .v8b-stage {
+    max-width: max(320px, min(880px, calc((100dvh - 100px) * 1.6), calc(100vw - 48px)));
+  }
+}
+
+/* ---------- M2. 완성작 갤러리 목록 — 짧은 화면에서도 140px 이상 + 카드 전체 스크롤 ---------- */
+.gallery-body { flex: 1 1 auto; min-height: 140px; }
+@media (orientation: landscape) and (max-height: 560px) {
+  #galleryModal .modal-card.gallery-card { padding: 10px 14px 8px; gap: 6px; max-height: calc(100dvh - 8px); }
+  #galleryModal .gallery-body { max-height: none; overflow-y: visible; flex: 0 0 auto; min-height: 140px; }
+}
+
+/* ---------- M3. 팔레트 패널 열림 시 떠 있는 확대 바 → 패널 안 흐름 배치(겹침 0) ---------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  body.v6-collapsed.v6-pal-open.v5-max #v5ZoomBar {
+    position: static; left: auto; right: auto; top: auto; bottom: auto; transform: none;
+    box-shadow: none; margin-top: 3px; width: auto;
+    flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px;
+  }
+}
+
+/* ---------- (보너스) S9 울트라 세로(≥860px) — 팔레트/도구 패널이 아래 도크(74+70px)와 4px 겹치던 것 보정 ---------- */
+@media (orientation: portrait) and (min-width: 860px) {
+  body.v9.v6-collapsed.v6-pal-open.v5-max.v5-portrait #toolsPanel { bottom: calc(148px + env(safe-area-inset-bottom, 0px)); }
+  body.v9.v6-collapsed.v6-tool-open.v5-max.v5-portrait #toolbar { bottom: calc(148px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ---------- M4. '← 놀이방으로' 칩이 모달 헤더 제목·배지를 가리지 않게 (전 모달 공통) ---------- */
+body:has(#v96BackPlayroom:not([hidden])) .modal-card { padding-top: 56px; }
+
+/* ---------- M5. 토스트 — 좁은 폰(360·320)에서 양쪽 잘림 0 ---------- */
+.toast { width: max-content; max-width: calc(100vw - 16px); white-space: normal; text-align: center; }
+</style>
 </body>
 </html>
