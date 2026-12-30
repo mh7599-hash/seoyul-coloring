@@ -310,3 +310,15 @@
   - 수정 도안 스크린샷 직접 눈 검수: `work/coloring_v9_8/shots/pages_sheet_1..6.png` 재촬영 + `shots/crops/*.png` · 시안 `downloads/coloring_v9_8_mockup/03_sample_shiba_canvas.png`·`05_new_dot_butterfly_canvas.png` 갱신.
 - 🔧 **보완 2 — 점잇기 상단 안내 바 ↔ `#v96HomeBtn` 겹침 해소**: 안내 바가 퍼즐 레이어(`#v95PuzzleLayer` canvas)에 직접 그려지므로 `draw()`에서 `#v96HomeBtn.getBoundingClientRect()`의 오른쪽 + `fs*0.6`까지 `bx`를 밀고(버튼과 y가 겹칠 때만), 좁은 화면에서 글자 폭이 캔버스보다 넓으면 글자 크기를 자동 축소(360×780 배너 11.0~349.0px 화면 안). 실측 1280×800 배너 좌 164.2px(≥164) gap 14.2px·겹침 0px².
 - 실기기 유의사항: 이미 앱을 켜 둔 태블릿·폰에서는 새 버전 배너(`🔄 업데이트 새로고침`) 또는 **새로고침 1회** 후 v9.8 적용. `SALDO_PLAN.md` 미추적 파일은 건드리지 않았습니다.
+
+## ✅ v9.8.1 배포 완료 (2026-12-30 · 전체 도안 보기 모달 탭 6개 분리 · 커밋 `32317b1` · 라이브 200 · 3자 SHA 일치)
+> ✅ 2026-12-30 홍일님 **그림앱 v9.8.1 바로 수정·검증·배포 승인**(전체 도안 보기 상단 탭에서 점잇기·숨은그림을 기본 도안과 분리) → `mh7599-hash/seoyul-coloring` `main`·`gh-pages` 배포 (배포 커밋 `32317b1`). `index.html` **3,743,146 bytes** · sha256 `ae8e0a6b54ee0f083003bde285b9540e48308adc7dcb6fb9015a3fbd7e2a776a` (`ae8e0a6b…a776a`), `sw.js` **7,566 bytes** · VERSION `9.8.1` · sha256 `9abe87faa94edb56db45020c19fec98d9bd91b9eeffe6d79594763a472b9e3ec`, `manifest.webmanifest` 변경 없음(`5e692888…1cd4`).
+- 🗂️ **상단 탭 6개 분리**: `전체 175` · `내 도안` · `기본 도안 90`(색칠 전용) · `점잇기 77` · `숨은그림 4` · `계절 4` — 각 탭 숫자 = 실제 필터 카드 수와 100% 일치. 카드 배지도 `점잇기`(주황)·`숨은그림`(보라)로 구분.
+- 🏷️ **하위 카테고리 칩 연동**: `기본 도안` → `전체 90 · 🐾 동물 23 · 🌊 바다/공룡 10 · 🧚 동화/마법 9 · 🍰 간식/과일 9 · 🚀 탈것/우주 18 · 🌸 자연/계절/놀이 21` / `점잇기` → `전체 77 · 🐾 동물/곤충 18 · 🌊 바다/공룡 14 · 🚗 탈것 11 · 🍎 과일/간식 12 · 🌙 자연/우주 11 · 🏠 생활/장난감 11` / `전체`·`내 도안`·`숨은그림`·`계절` → 하위 칩 숨김. 탭 전환 시 하위 선택은 `전체`로 자동 초기화.
+- 🖱️ **카드 클릭**: 점잇기 카드 → 점잇기 퍼즐(`kind: dot`, 예: `v98-dot-cat` 12점) 정상 열림 · 숨은그림 카드 → 숨은그림 퍼즐(`kind: hid`, 예: `v95-hid-forest` 5개) 정상 열림 · 기본 도안 카드 → 도화지 정상 열림(기존 동작 유지).
+- 🌐 **GitHub Pages**: `https://mh7599-hash.github.io/seoyul-coloring/` HTTP 200 · index/sw/manifest 3파일 바이트·SHA-256 일치 · shell 캐시 `seoyul-coloring-shell-v9.8.1` 생성.
+- 🏠 **NAS 동기화**: `https://mhi78.synology.me/seoyul-coloring/` HTTP 200 · 3파일 SHA-256 일치 · `sw.js` VERSION `9.8.1` (배포 후 약 5분 뒤 23:20 반영 확인).
+- 🧪 **라이브 스모크 23/23 PASS** (`work/coloring_v9_8_1/smoke_live_v981.py` · `smoke_live_v981_report.json`, 읽기 전용): 3자 SHA-256 일치 / GP 1280×800 v9.8.1·도안 175·탭 6개 카운트·기본 90·점잇기 77+전용 칩 7개·동물/곤충 18·카드 클릭 점잇기/숨은그림 퍼즐 열림·계절 4·SW shell v9.8.1 / GP 360×780 탭 6·가로 넘침 0 / NAS 1280×800 v9.8.1·점잇기 77·전용 칩 7개 / 콘솔·JS 에러 0·외부 요청 0.
+- ✅ **로컬 검증 19/19 PASS** (`work/coloring_v9_8_1/verify_v981.py` · `verify_v981_result.json`): 3뷰포트(1280×800 · 1280×640 · 360×780) × 5탭 레이아웃 — 가로 스크롤 0·겹침 0·잘림 0·도구↔그리드 겹침 0 · 콘솔 0·JS 예외 0·외부 요청 0. 시안 스크린샷: `downloads/coloring_v9_8_1/01_v981_modal_dot77_1280x800.png`·`02_v981_modal_dot77_360x780.png`·`03_v981_modal_dot77_1280x640.png` (점잇기 77 선택 화면 눈 검수 완료).
+- 🔧 빌드: `work/coloring_v9_8_1/build_v981.py` (베이스 v9.8.0 `base_v980.html`/`sw_v980.js`, `catOf`는 랜덤 도안 등 기존 기능 보호를 위해 그대로 두고 모달 전용 `modalCatOf` 추가, `dotCatOf` 신설, 버전 `9.8.1`). `manifest.webmanifest`·`icon-*`·`SALDO_PLAN.md` 무접촉.
+- 실기기 유의사항: 이미 앱을 켜 둔 태블릿·폰에서는 새 버전 배너(`🔄 업데이트 새로고침`) 또는 **새로고침 1회** 후 v9.8.1 적용. 실기기 터치·S펜 필압·오프라인 PWA 재실행은 샌드박스(Playwright) 밖이라 미검증.
