@@ -287,3 +287,26 @@
 - 🎨 **color-scheme light only (삼성 브라우저 다크 모드 대응)**: `<head>`에 `<meta name="color-scheme" content="light only">` + CSS `:root, html, body { color-scheme: light only; }`. Playwright `color_scheme="dark"` 에뮬레이션(1280×800·360×780 로컬 + 924×1480 라이브)에서 html/body `color-scheme: light only` · 흰 도화지 `rgb(255,255,255)` · 파스텔 배경 `rgb(255,245,250)` · 버튼 색상 light와 100% 동일 확인(라이트 테마 색·기능 무변경).
 - 증거 스크린샷: `downloads/coloring_v9_7_1_verify/` (`after_740x310_simple_draw.png` · `after_844x340_simple_draw.png` · `after_360x780_draw_H2.png` · `after_360x780_party_H4.png` · `after_360x780_toast_M5.png` · `after_360x780_chip_modal_M4.png` · `after_360x780_chip_gone_H3.png` · `after_740x310_balloon_M1.png` · `after_740x310_gallery_M2.png` · `after_740x310_palette_zoom_M3.png` · `after_1280x800_dark_home_CS.png` · `after_1280x800_dark_draw_CS.png` · 7뷰포트 스캔 shot). 전 점검 리포트: `work/coloring_v9_7_audit/REPORT.md`.
 - 실기기 유의사항: 이미 앱을 켜 둔 태블릿·폰에서는 새 버전 배너(`🔄 업데이트 새로고침`) 또는 **새로고침 1회** 후 v9.7.1 적용. **삼성 브라우저 '웹사이트 다크 모드'의 실제 반전 해제**는 이 샌드박스(Chromium `color_scheme=dark` 에뮬레이션) 밖이라 실기기 S9 울트라 삼성 브라우저에서 1회 확인 필요 — 특히 브라우저 자체 '어두운 모드로 웹사이트 반전' 옵션이 켜져 있는 경우 `color-scheme`로 해제되는지 확인. 실기기 삼성 브라우저 주소창 가변 높이(키보드·툴바 접힘)와 S펜 필압·실제 터치는 실기기 미검증.
+
+## 📋 v9.8 예정 (홍일님 확정 `2026-12-30 21:04` → ✅ `2026-12-30` v9.8 배포 완료)
+- [x] **정밀 버그 검사(`downloads/coloring_full_audit_20261230/BUG_LIST.md`) 결과 버그 수정 일괄 반영** (검사 완료 후 리스트 먼저 승인) — ✅ v9.8 반영·배포 완료
+- [x] **기본 도안 '점잇기' 5종 → 77종 확장 (+ 카테고리 필터)** (`2026-12-30 21:03` 홍일님 요청 · `21:04` v9.8 통합 승인) — ✅ v9.8 반영·배포 완료
+  - 기존 5종(별·하트·물고기·로켓·공룡) 유지 + 신규 72종(동물·곤충 18 / 바다·공룡 12 / 탈것 10 / 과일·간식 12 / 자연·우주 10 / 생활·장난감 10, `800×600` 좌표 방식 ~30~40KB 증가)
+  - 서율이가 쉽게 고를 수 있도록 카테고리 필터(전체/동물/탈것 등) 함께 추가
+- [x] **신규 기본 색칠 도안 70종 추가 (+ 카테고리 필터)** (`2026-12-30 21:05~21:06` 홍일님 요청·확정) — ✅ v9.8 반영·배포 완료
+  - 동물·곤충 10 / 바다·공룡 8 / 동화·마법 판타지 8 / 간식·과일 8 / 탈것·직업 8 / 계절·생활·놀이 8 (피아노·바이올린 포함) + 추가 20종(귀여운 동물 6 · 로봇/우주/액션 5 · 자연/날씨 5 · 놀이/기념일 4)
+  - 기존 기본 도안(공룡·고양이·유니콘·로켓·자동차·집 등)과 중복 0, 큰 색칠 칸·귀여운 표정·카테고리 필터 제공
+
+## ✅ v9.8 배포 완료 (2026-12-30 · 점잇기 77종 + 기본 도안 70종 + 카테고리 필터 + 보완 2건(눈 대칭·안내 바 겹침 0) · 커밋 `4f127e1` · 라이브 200 · 3자 SHA 일치)
+> ✅ 2026-12-30 홍일님 v9.8 시안 검토 후 **2건 보완 + 검증 통과 시 바로 배포** 승인 → `mh7599-hash/seoyul-coloring` `main`·`gh-pages` 배포 (배포 커밋 `4f127e1`). `index.html` **3,740,066 bytes** · sha256 `426e7d2510ea4393705c0d70dc93e1d654035cba3aa674aae219b8f4af2025e7` (`426e7d25…025e7`), `sw.js` **7,566 bytes** · VERSION `9.8.0` · sha256 `905e2142634a69c42f50b59d49bc78a20bdb606e4166472a47424c0043fc1611` (`905e2142…1611`), `manifest.webmanifest` **1,264 bytes** · sha256 `5e692888a0a4cb695e2648140bcaba9996aa345f4c8e457e37cf5efc3eb91cd4` (v9.7.2와 동일 · `share_target` 유지).
+- 🌐 **GitHub Pages**: `https://mh7599-hash.github.io/seoyul-coloring/` HTTP 200 · index/sw/manifest 3파일 바이트·SHA-256 로컬과 일치 · shell 캐시 `seoyul-coloring-shell-v9.8.0` 생성·제어(옛 `v9.7.2` 자동 삭제).
+- 🏠 **NAS 동기화**: `https://mhi78.synology.me/seoyul-coloring/` HTTP 200 · 3파일 SHA-256 일치 · `sw.js` VERSION `9.8.0` (배포 후 1분 내 반영 확인).
+- 🧪 **라이브 스모크 22/22 PASS** (`work/coloring_v9_8/smoke_live_v98.py` · `smoke_live_v98_report.json`, 읽기 전용): 3자 SHA-256 일치 / GP 1280×800 v9.8 · 도안 175 · 점잇기 77 · 신규 도안 70 · 신규 점잇기 72 · 중복 ID 0 / 시바견 눈 350·450(중심 400) · 굴착기 눈 257·323(중심 290) · 카피바라 340·460 · 도넛 348·452 / 점잇기 나비 상단 안내 바↔홈 버튼 겹침 0px²(gap 14.2px · 배너 좌 164.2px) / 놀이방 점잇기 동물/곤충 필터 칩 7·타일 18 / 도안 모달 기본 필터 하위 칩 7·신규 70·시바견 항목 / 시바견 그리기 화면 열림 / SW shell v9.8.0 / GP 360×780 겹침 0px²(배너 y 78.9~101.7 · 홈 버튼 bottom 54) / NAS 1280×800 v9.8 · 175/77/70/72 / 전 실행 콘솔 에러 0·JS 예외 0·외부 요청 0.
+- ✅ **자동 검수(로컬 빌드, `work/coloring_v9_8/`)**: `verify_bugs.py` **27/27 PASS** (`verify_bugs_result.json`) + `verify_features.py` **9/9 PASS** (`verify_features_result.json`) + `verify_layout.py` **7뷰포트×9화면=63화면** 콘솔 에러 0·외부 요청 0 (`verify_layout_result.json` — 남은 표시는 v9.7.1 베이스라인과 동일: 장식 `canvas#partyCanvas` 잘림·924×1480 다크 놀이방 접힘 4건) + `verify_puzzle_banner.py` **7/7 PASS** (`verify_puzzle_banner_result.json`: 1280×800 gap 14.2 · 1280×640 gap 85.4 · 360×780 gapY 24.9 · 740×310 gap 19.1 · 1280×600 gap 112.2 · 1480×820 gap 103.9 · 924×1480 gapY 47.5 — 전부 겹침 0px²·화면 안).
+- 🔧 **보완 1 — 신규 도안 눈 대칭 전수 점검·교정**: `work/coloring_v9_8/gen_pages_a..d.py` → `gen_all.py` → `build_v98.py` 재빌드.
+  - **웃는 시바견**: 눈 `eyes(332→400, 250, 100)` (머리 중심 400) · **토끼와 당근**: `292→330` · **꿀벌과 벌집**: `166→190` · **바다거북과 산호**: `676→668` · **공사장 굴착기**: `420→290`(오른쪽 눈이 몸통 밖 430 초과 → 몸통 중심 290 · 양쪽 볼 추가).
+  - **카피바라 온천**: `happy_eyes` 2회 호출(아치 4개) → 중심 400 기준 좌우 340·460 1쌍 · **스프링클 도넛**: 같은 오류(아치 4개) → 좌우 348·452 1쌍.
+  - 볼 대칭 보강: **칙칙폭폭 꼬마 기차** 오른쪽 볼(260,330) · **도토리 안은 다람쥐** 오른쪽 볼(382,302) 추가. 나머지 신규 70종 눈·홍조 중심 전수 확인 완료.
+  - 수정 도안 스크린샷 직접 눈 검수: `work/coloring_v9_8/shots/pages_sheet_1..6.png` 재촬영 + `shots/crops/*.png` · 시안 `downloads/coloring_v9_8_mockup/03_sample_shiba_canvas.png`·`05_new_dot_butterfly_canvas.png` 갱신.
+- 🔧 **보완 2 — 점잇기 상단 안내 바 ↔ `#v96HomeBtn` 겹침 해소**: 안내 바가 퍼즐 레이어(`#v95PuzzleLayer` canvas)에 직접 그려지므로 `draw()`에서 `#v96HomeBtn.getBoundingClientRect()`의 오른쪽 + `fs*0.6`까지 `bx`를 밀고(버튼과 y가 겹칠 때만), 좁은 화면에서 글자 폭이 캔버스보다 넓으면 글자 크기를 자동 축소(360×780 배너 11.0~349.0px 화면 안). 실측 1280×800 배너 좌 164.2px(≥164) gap 14.2px·겹침 0px².
+- 실기기 유의사항: 이미 앱을 켜 둔 태블릿·폰에서는 새 버전 배너(`🔄 업데이트 새로고침`) 또는 **새로고침 1회** 후 v9.8 적용. `SALDO_PLAN.md` 미추적 파일은 건드리지 않았습니다.
